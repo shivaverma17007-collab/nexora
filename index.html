@@ -3214,56 +3214,37 @@
       document.getElementById("homeWaterBar").style.width = Math.min(100, Math.round((wMl / wGoal) * 100)) + "%";
     }
 
-    (async function initNexora() {
+    (function initNexora() {
       applyTheme(state.profile.theme || "dark");
       renderDrawer();
       renderHomeTrackers();
       updateTimerDisplay();
       if (sb) {
-        // Subscribe first so OAuth callback and restored sessions are never missed.
-        sb.auth.onAuthStateChange((_ev, session) => {
+        // Supabase emits INITIAL_SESSION after it has loaded persisted auth storage.
+        // Use that single event source so a parallel getSession() cannot overwrite
+        // a newer OAuth/refresh session with an older result.
+        sb.auth.onAuthStateChange((event, session) => {
           currentUser = session?.user || null;
           const authDiagnostic = document.getElementById("authRestoreDiagnostic");
           if (authDiagnostic) {
             authDiagnostic.dataset.detail = "1";
-            authDiagnostic.textContent = "Auth event: " + _ev + " · " + (session?.user ? "session received" : "no session");
+            authDiagnostic.textContent = "Auth event: " + event + " · " + (session?.user ? "session received" : "no session");
           }
           renderSettings();
-          // Defer quiz loading until Supabase finishes its auth callback.
           if (session?.user) {
             setTimeout(() => {
               if (typeof window.NEXORA_MOUNT_QUIZ === "function") window.NEXORA_MOUNT_QUIZ();
             }, 0);
           }
         });
-        try {
-          const { data, error } = await sb.auth.getSession();
-          if (error) throw error;
-          currentUser = data?.session?.user || null;
-          const authDiagnostic = document.getElementById("authRestoreDiagnostic");
-          if (authDiagnostic) {
-            authDiagnostic.dataset.detail = "1";
-            authDiagnostic.textContent = currentUser ? "Session restore: saved session found" : "Session restore: no saved session found";
-          }
-          renderSettings();
-          if (currentUser) {
-            setTimeout(() => {
-              if (typeof window.NEXORA_MOUNT_QUIZ === "function") window.NEXORA_MOUNT_QUIZ();
-            }, 0);
-          }
-        } catch (e) {
-          console.warn("NEXORA auth session restore failed:", e);
-          currentUser = null;
-          const authDiagnostic = document.getElementById("authRestoreDiagnostic");
-          if (authDiagnostic) {
-            authDiagnostic.dataset.detail = "1";
-            authDiagnostic.textContent = "Session restore error: " + (e?.message || "unknown error");
-          }
-          renderSettings();
+      } else {
+        const authDiagnostic = document.getElementById("authRestoreDiagnostic");
+        if (authDiagnostic) {
+          authDiagnostic.dataset.detail = "1";
+          authDiagnostic.textContent = "Supabase client unavailable";
         }
       }
-    })();
-  </script>
+    })();  </script>
   <script src="./assets/nexora-polish.js"></script>
   <script src="./assets/nexora-quiz-v2.js"></script>
 </body>
