@@ -1287,6 +1287,7 @@
             <div class="card-sub">Guest-first exploration • Google &amp; Email Sign-In with Safe Guest Data Merge</div>
           </div>
           <span class="streak-pill" id="authStatusBadge">Guest Mode</span>
+          <div id="authRestoreDiagnostic" class="card-sub" style="margin-top:6px;font-size:.78rem;">Checking saved account session…</div>
         </div>
 
         <!-- Account Sign-In / Connected Card (NO Apple, NO Phone) -->
@@ -2919,6 +2920,10 @@
       document.getElementById("profileNameInput").value = state.profile.name || "";
       document.getElementById("profileGoalInput").value = state.profile.goal || "";
       const signedIn = Boolean(currentUser);
+      const authDiagnostic = document.getElementById("authRestoreDiagnostic");
+      if (authDiagnostic && !authDiagnostic.dataset.detail) {
+        authDiagnostic.textContent = signedIn ? "Session active: " + (currentUser.email || "account connected") : "No active session detected";
+      }
       document.getElementById("guestAuthControls").style.display = signedIn ? "none" : "block";
       document.getElementById("signedInControls").style.display = signedIn ? "block" : "none";
       document.getElementById("authStatusBadge").textContent = signedIn ? "Cloud Connected" : "Guest Mode";
@@ -3218,6 +3223,11 @@
         // Subscribe first so OAuth callback and restored sessions are never missed.
         sb.auth.onAuthStateChange((_ev, session) => {
           currentUser = session?.user || null;
+          const authDiagnostic = document.getElementById("authRestoreDiagnostic");
+          if (authDiagnostic) {
+            authDiagnostic.dataset.detail = "1";
+            authDiagnostic.textContent = "Auth event: " + _ev + " · " + (session?.user ? "session received" : "no session");
+          }
           renderSettings();
           // Defer quiz loading until Supabase finishes its auth callback.
           if (session?.user) {
@@ -3230,6 +3240,11 @@
           const { data, error } = await sb.auth.getSession();
           if (error) throw error;
           currentUser = data?.session?.user || null;
+          const authDiagnostic = document.getElementById("authRestoreDiagnostic");
+          if (authDiagnostic) {
+            authDiagnostic.dataset.detail = "1";
+            authDiagnostic.textContent = currentUser ? "Session restore: saved session found" : "Session restore: no saved session found";
+          }
           renderSettings();
           if (currentUser) {
             setTimeout(() => {
@@ -3239,6 +3254,11 @@
         } catch (e) {
           console.warn("NEXORA auth session restore failed:", e);
           currentUser = null;
+          const authDiagnostic = document.getElementById("authRestoreDiagnostic");
+          if (authDiagnostic) {
+            authDiagnostic.dataset.detail = "1";
+            authDiagnostic.textContent = "Session restore error: " + (e?.message || "unknown error");
+          }
           renderSettings();
         }
       }
