@@ -2939,9 +2939,10 @@
 
     async function signInWithGoogle() {
       if (!sb) { showToast("Supabase client unavailable"); return; }
+      const callbackUrl = new URL(window.location.pathname, window.location.origin).toString();
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: window.location.origin + window.location.pathname }
+        options: { redirectTo: callbackUrl }
       });
       if (error) showToast(error.message);
     }
@@ -2953,8 +2954,16 @@
       if (!email || !password) { showToast("Enter email and password"); return; }
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) { showToast(error.message); return; }
-      currentUser = data.user;
+      const session = data?.session;
+      if (!session?.user) {
+        showToast("Login completed but session was not created. Please try again.");
+        return;
+      }
+      currentUser = session.user;
       renderSettings();
+      if (typeof window.NEXORA_MOUNT_QUIZ === "function") {
+        setTimeout(() => window.NEXORA_MOUNT_QUIZ(), 0);
+      }
       promptSafeGuestMerge();
     }
 
@@ -3210,12 +3219,23 @@
         sb.auth.onAuthStateChange((_ev, session) => {
           currentUser = session?.user || null;
           renderSettings();
+          // Defer quiz loading until Supabase finishes its auth callback.
+          if (session?.user) {
+            setTimeout(() => {
+              if (typeof window.NEXORA_MOUNT_QUIZ === "function") window.NEXORA_MOUNT_QUIZ();
+            }, 0);
+          }
         });
         try {
           const { data, error } = await sb.auth.getSession();
           if (error) throw error;
           currentUser = data?.session?.user || null;
           renderSettings();
+          if (currentUser) {
+            setTimeout(() => {
+              if (typeof window.NEXORA_MOUNT_QUIZ === "function") window.NEXORA_MOUNT_QUIZ();
+            }, 0);
+          }
         } catch (e) {
           console.warn("NEXORA auth session restore failed:", e);
           currentUser = null;
