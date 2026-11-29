@@ -3215,10 +3215,18 @@
     }
 
     (function initNexora() {
-      applyTheme(state.profile.theme || "dark");
-      renderDrawer();
-      renderHomeTrackers();
-      updateTimerDisplay();
+      // Mark auth boot immediately, before any optional UI rendering can fail.
+      const bootDiagnostic = document.getElementById("authRestoreDiagnostic");
+      if (bootDiagnostic) {
+        bootDiagnostic.dataset.detail = "1";
+        bootDiagnostic.textContent = "Auth startup: initializing";
+      }
+
+      // Keep one non-critical UI renderer from preventing authentication startup.
+      try { applyTheme(state.profile.theme || "dark"); } catch (e) { console.error("NEXORA theme init:", e); }
+      try { renderDrawer(); } catch (e) { console.error("NEXORA drawer init:", e); }
+      try { renderHomeTrackers(); } catch (e) { console.error("NEXORA home init:", e); }
+      try { updateTimerDisplay(); } catch (e) { console.error("NEXORA timer init:", e); }
 
       if (!sb) {
         const diagnostic = document.getElementById("authRestoreDiagnostic");
