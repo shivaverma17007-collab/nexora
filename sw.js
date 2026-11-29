@@ -1,11 +1,14 @@
 /* NEXORA Rebuild v2 — versioned PWA cache */
-const CACHE = "nexora-rebuild-v2.1-flow-20261122";
+const CACHE = "nexora-rebuild-v2.2-auth-20261129";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.json",
   "./assets/nexora.css",
   "./assets/nexora.js",
+  "./assets/nexora-polish.css",
+  "./assets/nexora-polish.js",
+  "./assets/nexora-quiz-v2.js",
   "./icon-192.png",
   "./icon-512.png",
   "./nexora-home-scene.jpg",
