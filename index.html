@@ -3219,31 +3219,68 @@
       renderDrawer();
       renderHomeTrackers();
       updateTimerDisplay();
-      if (sb) {
-        // Supabase emits INITIAL_SESSION after it has loaded persisted auth storage.
-        // Use that single event source so a parallel getSession() cannot overwrite
-        // a newer OAuth/refresh session with an older result.
-        sb.auth.onAuthStateChange((event, session) => {
-          currentUser = session?.user || null;
-          const authDiagnostic = document.getElementById("authRestoreDiagnostic");
-          if (authDiagnostic) {
-            authDiagnostic.dataset.detail = "1";
-            authDiagnostic.textContent = "Auth event: " + event + " · " + (session?.user ? "session received" : "no session");
-          }
-          renderSettings();
-          if (session?.user) {
-            setTimeout(() => {
-              if (typeof window.NEXORA_MOUNT_QUIZ === "function") window.NEXORA_MOUNT_QUIZ();
-            }, 0);
-          }
-        });
-      } else {
-        const authDiagnostic = document.getElementById("authRestoreDiagnostic");
-        if (authDiagnostic) {
-          authDiagnostic.dataset.detail = "1";
-          authDiagnostic.textContent = "Supabase client unavailable";
+
+      if (!sb) {
+        const diagnostic = document.getElementById("authRestoreDiagnostic");
+        if (diagnostic) {
+          diagnostic.dataset.detail = "1";
+          diagnostic.textContent = "Supabase client unavailable";
         }
+        return;
       }
+
+      // Track auth events so a slower initial getSession() result can never
+      // replace a newer sign-in, sign-out, token refresh, or OAuth callback.
+      let authEventRevision = 0;
+      const applyAuthSession = (session, source) => {
+        currentUser = session?.user || null;
+        const diagnostic = document.getElementById("authRestoreDiagnostic");
+        if (diagnostic) {
+          diagnostic.dataset.detail = "1";
+          let saved = "unknown";
+          try {
+            saved = window.localStorage.getItem("nexora-supabase-auth") ? "present" : "missing";
+          } catch (_) {}
+          diagnostic.textContent = source + ": " + (session?.user ? "session restored" : "no active session") + " · saved login data " + saved;
+        }
+        try {
+          renderSettings();
+        } catch (error) {
+          if (diagnostic) diagnostic.textContent = "Session received, but account UI failed: " + (error?.message || "unknown error");
+          console.error("NEXORA auth UI error:", error);
+        }
+        if (session?.user) {
+          setTimeout(() => {
+            if (typeof window.NEXORA_MOUNT_QUIZ === "function") window.NEXORA_MOUNT_QUIZ();
+          }, 0);
+        }
+      };
+
+      sb.auth.onAuthStateChange((event, session) => {
+        authEventRevision += 1;
+        applyAuthSession(session, "Auth " + event);
+      });
+
+      const revisionAtRestoreStart = authEventRevision;
+      sb.auth.getSession().then(({ data, error }) => {
+        if (authEventRevision !== revisionAtRestoreStart) return;
+        if (error) {
+          const diagnostic = document.getElementById("authRestoreDiagnostic");
+          if (diagnostic) {
+            diagnostic.dataset.detail = "1";
+            diagnostic.textContent = "Session restore error: " + error.message;
+          }
+          return;
+        }
+        applyAuthSession(data?.session || null, "Saved-session check");
+      }).catch(error => {
+        const diagnostic = document.getElementById("authRestoreDiagnostic");
+        if (diagnostic) {
+          diagnostic.dataset.detail = "1";
+          diagnostic.textContent = "Session restore failed: " + (error?.message || "unknown error");
+        }
+        console.error("NEXORA session restore failed:", error);
+      });
     })();  </script>
   <script src="./assets/nexora-polish.js"></script>
   <script src="./assets/nexora-quiz-v2.js"></script>
