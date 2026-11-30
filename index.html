@@ -3025,7 +3025,7 @@
         if (mergeWithCloud) {
           const { data } = await sb.from("nexora_user_data").select("data").eq("user_id", currentUser.id).maybeSingle();
           if (data && data.data) {
-            const c = data.payload;
+            const c = data.data;
             const seenTrk = new Set(state.trackers.map(t => t.id));
             (c.trackers || []).forEach(t => { if (!seenTrk.has(t.id)) state.trackers.push(t); });
             const seenStudy = new Set(state.study.history.map(s => s.id));
