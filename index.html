@@ -2942,14 +2942,17 @@
     }
 
     function showSignupVerification(email) {
-      const safeEmail = String(email || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[ch]));
-      openModal('<div style="max-width:440px;margin:auto;text-align:center;"><h3 style="margin-bottom:8px;">Verify your email</h3><p class="card-sub" style="margin-bottom:8px;">NEXORA has requested an email verification message for:</p><p style="font-weight:700;word-break:break-word;margin-bottom:14px;">'+safeEmail+'</p><p class="card-sub" style="margin-bottom:16px;">Check Inbox, Spam and Promotions. The current Supabase template sends a verification link (not a 6-digit OTP).</p><button class="btn btn-primary" style="width:100%;" onclick="resendSignupVerification(\\''+safeEmail.replace(/'/g,"\\\\'")+'\\')">Resend verification email</button><button class="btn" style="width:100%;margin-top:10px;" onclick="openAuthDialog(\\'signup\\')">Back</button></div>');
+      window.nexoraPendingVerificationEmail = String(email || "").trim();
+      const safeEmail = typeof escapeHtml === "function"
+        ? escapeHtml(window.nexoraPendingVerificationEmail)
+        : window.nexoraPendingVerificationEmail.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+      openModal('<div style="max-width:440px;margin:auto;text-align:center;"><h3 style="margin-bottom:8px;">Verify your email</h3><p class="card-sub" style="margin-bottom:8px;">NEXORA has requested an email verification message for:</p><p style="font-weight:700;word-break:break-word;margin-bottom:14px;">'+safeEmail+'</p><p class="card-sub" style="margin-bottom:16px;">Check Inbox, Spam and Promotions. The current Supabase template sends a verification link (not a 6-digit OTP).</p><button class="btn btn-primary" style="width:100%;" onclick="resendSignupVerification()">Resend verification email</button><button class="btn" style="width:100%;margin-top:10px;" onclick="openAuthDialog(\\'signup\\')">Back</button></div>');
     }
 
-    async function resendSignupVerification(emailOverride) {
+    async function resendSignupVerification() {
       if (!sb) return;
-      const email = String(emailOverride || "").trim();
-      if (!email) { showToast("Enter your signup email again."); return; }
+      const email = String(window.nexoraPendingVerificationEmail || "").trim();
+      if (!email) { showToast("Please enter your signup email again."); return; }
       const { error } = await sb.auth.resend({ type: "signup", email });
       if (error) {
         showToast(error.message);
