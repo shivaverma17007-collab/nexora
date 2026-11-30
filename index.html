@@ -3023,8 +3023,8 @@
       localStorage.setItem("nexora_pre_merge_snapshot", JSON.stringify(state));
       try {
         if (mergeWithCloud) {
-          const { data } = await sb.from("nexora_user_data").select("payload").eq("user_id", currentUser.id).maybeSingle();
-          if (data && data.payload) {
+          const { data } = await sb.from("nexora_user_data").select("data").eq("user_id", currentUser.id).maybeSingle();
+          if (data && data.data) {
             const c = data.payload;
             const seenTrk = new Set(state.trackers.map(t => t.id));
             (c.trackers || []).forEach(t => { if (!seenTrk.has(t.id)) state.trackers.push(t); });
@@ -3047,7 +3047,7 @@
       try {
         const { error } = await sb.from("nexora_user_data").upsert({
           user_id: currentUser.id,
-          payload: state,
+          data: state,
           updated_at: new Date().toISOString()
         });
         if (error) throw error;
