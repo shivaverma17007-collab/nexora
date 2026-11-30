@@ -40,7 +40,12 @@ Model: `openai/gpt-oss-20b`
 
 ## Deployment boundary
 
-The current NEXORA testing and production frontends use the same Supabase project. Deploying `nexora-ai` to that project replaces the live Edge Function for both frontends. Do not deploy the staged function until the owner explicitly approves that shared-backend change or a separate safe testing backend is available.
+- [x] Owner approved updating the shared Supabase backend.
+- [x] Edge Function `nexora-ai` is active at version 12 with JWT verification enabled; admin bypass and regular-user quota checks are present in the deployed source.
+- [x] The additive conversation-history migration is applied to the shared Supabase project.
+- [ ] The `testing` frontend is still awaiting authenticated end-to-end checks; do not treat the AI as fully frozen until these pass.
+
+The testing and production frontends share this Supabase project, so the Edge Function and database schema changes apply to both. No frontend deployment to production was performed.
 
 ## Freeze rule
 
