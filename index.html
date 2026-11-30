@@ -3095,20 +3095,43 @@
     let novaMessages = [];
     let novaBusy = false;
     function novaMarkdown(text) {
-      const safe = escapeHtml(String(text || ''));
-      return safe.split('\n').map(function(line) {
-        let x = line.trim();
-        if (!x) return '<div style="height:5px"></div>';
+      const lines = String(text || '').replace(/\r/g, '').split('\n');
+      const inline = function(value) {
+        return escapeHtml(value)
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.+?)\*/g, '<em>$1</em>');
+      };
+      const isTableRow = function(line) { return /^\s*\|.*\|\s*$/.test(line); };
+      const isTableDivider = function(line) { return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line); };
+      const out = [];
+      for (let i = 0; i < lines.length;) {
+        const line = lines[i];
+        if (isTableRow(line) && i + 1 < lines.length && isTableDivider(lines[i + 1])) {
+          const cells = function(row) { return row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim()); };
+          const headers = cells(line);
+          i += 2;
+          let rows = '';
+          while (i < lines.length && isTableRow(lines[i])) {
+            const values = cells(lines[i]);
+            rows += '<tr>' + headers.map((_, n) => '<td style="padding:8px;border:1px solid var(--border-subtle)">' + inline(values[n] || '') + '</td>').join('') + '</tr>';
+            i++;
+          }
+          out.push('<div style="max-width:100%;overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;width:100%;min-width:420px;font-size:.9em"><thead><tr>' + headers.map(c => '<th style="text-align:left;padding:8px;border:1px solid var(--border-subtle);background:var(--bg-card-strong)">' + inline(c) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>');
+          continue;
+        }
+        const x = line.trim();
+        if (!x) { out.push('<div style="height:5px"></div>'); i++; continue; }
         const h = x.match(/^(#{1,3})\s+(.+)$/);
-        if (h) return '<h' + h[1].length + ' style="margin:8px 0 4px">' + h[2] + '</h' + h[1].length + '>';
-        if (/^[-*+]\s+/.test(x)) return '<div style="margin:3px 0 3px 12px">• ' + x.replace(/^[-*+]\s+/, '') + '</div>';
-        if (/^\d+[.)]\s+/.test(x)) return '<div style="margin:3px 0 3px 12px">' + x + '</div>';
-        if (x.indexOf('|') >= 0) return '<div style="overflow-x:auto;white-space:pre">' + x + '</div>';
-        return '<p style="margin:4px 0">' + x + '</p>';
-      }).join('')
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.+?)\*/g, '<em>$1</em>')
-        .replace(/`([^`]+)`/g, '<code>$1</code>');
+        if (h) { out.push('<h' + h[1].length + ' style="margin:8px 0 4px">' + inline(h[2]) + '</h' + h[1].length + '>'); i++; continue; }
+        if (/^[-*+]\s+/.test(x)) { out.push('<div style="margin:3px 0 3px 12px">• ' + inline(x.replace(/^[-*+]\s+/, '')) + '</div>'); i++; continue; }
+        if (/^\d+[.)]\s+/.test(x)) { out.push('<div style="margin:3px 0 3px 12px">' + inline(x) + '</div>'); i++; continue; }
+        if (x.startsWith('>')) { out.push('<blockquote style="margin:6px 0;padding:6px 10px;border-left:3px solid var(--accent-primary);opacity:.92">' + inline(x.replace(/^>\s?/, '')) + '</blockquote>'); i++; continue; }
+        if (/^---+$/.test(x)) { out.push('<hr style="border:0;border-top:1px solid var(--border-subtle);margin:10px 0">'); i++; continue; }
+        out.push('<p style="margin:4px 0">' + inline(x) + '</p>');
+        i++;
+      }
+      return out.join('');
     }
     let novaHistoryLoaded = false;
     async function loadNovaHistory() {
