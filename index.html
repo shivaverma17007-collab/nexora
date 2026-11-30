@@ -2938,7 +2938,24 @@
 
     function openAuthDialog(mode) {
       const signup = mode === "signup";
-      openModal('<div style="max-width:440px;margin:auto;"><h3 style="margin-bottom:6px;">'+(signup?'Create your NEXORA account':'Welcome back')+'</h3><p class="card-sub" style="margin-bottom:16px;">'+(signup?'Create an account to keep your progress synced across devices.':'Sign in to continue your NEXORA journey.')+'</p><form id="nexoraAuthForm" onsubmit="event.preventDefault();'+(signup?'signUpWithEmail()':'signInWithEmail()')+'"><label class="card-sub" for="authEmailInput">Email address</label><input type="email" id="authEmailInput" class="input" autocomplete="email" required placeholder="you@example.com" style="margin:6px 0 12px;"><label class="card-sub" for="authPasswordInput">Password</label><input type="password" id="authPasswordInput" class="input" minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" required placeholder="'+(signup?'At least 6 characters':'Your password')+'" style="margin:6px 0 14px;"><button class="btn btn-primary" type="submit" style="width:100%;">'+(signup?'Create Account':'Sign In')+'</button></form><button class="btn" style="width:100%;margin-top:10px;" onclick="signInWithGoogle()">Continue with Google</button><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;"><button class="text-btn" onclick="openAuthDialog(\'signin\')">Sign In</button><button class="text-btn" onclick="openAuthDialog(\'signup\')">Create Account</button><button class="text-btn" onclick="sendPasswordReset()">Forgot password?</button></div><p class="card-sub" style="margin-top:14px;">'+(signup?'Email verification is required before cloud access is connected.':'Your guest progress stays on this device.')+'</p></div>');
+      openModal('<div style="max-width:440px;margin:auto;"><h3 style="margin-bottom:6px;">'+(signup?'Create your NEXORA account':'Welcome back')+'</h3><p class="card-sub" style="margin-bottom:16px;">'+(signup?'Create an account to keep your progress synced across devices.':'Sign in to continue your NEXORA journey.')+'</p><form id="nexoraAuthForm" onsubmit="event.preventDefault();'+(signup?'signUpWithEmail()':'signInWithEmail()')+'"><label class="card-sub" for="authEmailInput">Email address</label><input type="email" id="authEmailInput" class="input" autocomplete="email" required placeholder="you@example.com" style="margin:6px 0 12px;"><label class="card-sub" for="authPasswordInput">Password</label><input type="password" id="authPasswordInput" class="input" minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" required placeholder="'+(signup?'At least 6 characters':'Your password')+'" style="margin:6px 0 14px;"><button class="btn btn-primary" type="submit" style="width:100%;">'+(signup?'Create Account':'Sign In')+'</button></form><button class="btn" style="width:100%;margin-top:10px;" onclick="signInWithGoogle()">Continue with Google</button><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;"><button class="text-btn" onclick="openAuthDialog(\'signin\')">Sign In</button><button class="text-btn" onclick="openAuthDialog(\'signup\')">Create Account</button><button class="text-btn" onclick="sendPasswordReset()">Forgot password?</button></div><p class="card-sub" style="margin-top:14px;">'+(signup?'We will email you a verification message. If it does not arrive, you can resend it.':'Your guest progress stays on this device.')+'</p></div>');
+    }
+
+    function showSignupVerification(email) {
+      const safeEmail = String(email || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#39;"}[ch]));
+      openModal('<div style="max-width:440px;margin:auto;text-align:center;"><h3 style="margin-bottom:8px;">Verify your email</h3><p class="card-sub" style="margin-bottom:8px;">NEXORA has requested an email verification message for:</p><p style="font-weight:700;word-break:break-word;margin-bottom:14px;">'+safeEmail+'</p><p class="card-sub" style="margin-bottom:16px;">Check Inbox, Spam and Promotions. The current Supabase template sends a verification link (not a 6-digit OTP).</p><button class="btn btn-primary" style="width:100%;" onclick="resendSignupVerification(\\''+safeEmail.replace(/'/g,"\\\\'")+'\\')">Resend verification email</button><button class="btn" style="width:100%;margin-top:10px;" onclick="openAuthDialog(\\'signup\\')">Back</button></div>');
+    }
+
+    async function resendSignupVerification(emailOverride) {
+      if (!sb) return;
+      const email = String(emailOverride || "").trim();
+      if (!email) { showToast("Enter your signup email again."); return; }
+      const { error } = await sb.auth.resend({ type: "signup", email });
+      if (error) {
+        showToast(error.message);
+        return;
+      }
+      showToast("Verification email requested. Check Inbox, Spam and Promotions.");
     }
 
     async function signInWithGoogle() {
@@ -2986,9 +3003,7 @@
         promptSafeGuestMerge();
       } else {
         currentUser = null;
-        closeModal();
-        renderSettings();
-        showToast("Account created. Check your email and verify the address before signing in.");
+        showSignupVerification(email);
       }
     }
 
