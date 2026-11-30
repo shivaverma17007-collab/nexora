@@ -3149,17 +3149,36 @@
       return out.join('');
     }
     let novaHistoryLoaded = false;
+    let novaHistoryUserId = null;
     async function loadNovaHistory() {
-      if (novaHistoryLoaded || !sb) return;
-      const r = await sb.from('nova_chat_history').select('messages').maybeSingle();
-      if (!r.error && Array.isArray(r.data && r.data.messages)) novaMessages = r.data.messages.slice(-100);
+      if (!sb) return false;
+      const auth = await sb.auth.getUser();
+      const uid = auth.data && auth.data.user && auth.data.user.id;
+      if (auth.error || !uid) return false;
+      if (novaHistoryLoaded && novaHistoryUserId === uid) return true;
+      if (novaHistoryUserId !== uid) {
+        novaMessages = [];
+        novaHistoryLoaded = false;
+        novaHistoryUserId = uid;
+      }
+      const result = await sb.from('nova_chat_history').select('messages').eq('user_id', uid).maybeSingle();
+      if (result.error) {
+        console.error('NOVA history load failed:', result.error);
+        renderNovaMessages();
+        return false;
+      }
+      if (currentUser?.id && currentUser.id !== uid) return false;
+      novaMessages = Array.isArray(result.data && result.data.messages) ? result.data.messages.slice(-100) : [];
+      novaHistoryUserId = uid;
       novaHistoryLoaded = true;
       renderNovaMessages();
+      return true;
     }
     async function saveNovaHistory() {
       const a = await sb.auth.getUser();
       const uid = a.data && a.data.user && a.data.user.id;
       if (!uid) throw new Error('Sign in again to save chat history.');
+      if (!novaHistoryLoaded || novaHistoryUserId !== uid) throw new Error('Chat history is not ready. Please reopen NOVA and try again.');
       const r = await sb.from('nova_chat_history').upsert({user_id:uid,messages:novaMessages.filter(function(m){return m.content !== 'NOVA is thinking…';}).slice(-100),updated_at:new Date().toISOString()},{onConflict:'user_id'});
       if (r.error) throw r.error;
     }
@@ -3217,6 +3236,11 @@
       } catch (e) {}
       if (!session?.access_token) {
         showToast("Please sign in again to use NOVA.");
+        return;
+      }
+      const historyReady = await loadNovaHistory();
+      if (!historyReady) {
+        showToast("NOVA chat history could not be loaded. Please try again.");
         return;
       }
       novaMessages.push({ role: "user", content: message });
@@ -3336,6 +3360,14 @@
       // replace a newer sign-in, sign-out, token refresh, or OAuth callback.
       let authEventRevision = 0;
       const applyAuthSession = (session, source) => {
+        const previousUserId = currentUser?.id || null;
+        const nextUserId = session?.user?.id || null;
+        if (previousUserId !== nextUserId) {
+          novaMessages = [];
+          novaHistoryLoaded = false;
+          novaHistoryUserId = nextUserId;
+          renderNovaMessages();
+        }
         currentUser = session?.user || null;
         const diagnostic = document.getElementById("authRestoreDiagnostic");
         if (diagnostic) {
