@@ -23,19 +23,21 @@ Model: `openai/gpt-oss-20b`
 - [x] Add the conversation list, new-chat flow, open/delete actions and per-message persistence in the testing frontend.
 - [x] Reset in-memory conversation state on account switch.
 - [x] Verify existing migration produced 2 conversations and 30 messages, with no sequence-order mismatches.
-- [x] Verify frontend script parses successfully.
+- [x] Public testing site smoke check: page loads, NOVA entry point is visible, and no visible runtime/console errors were reported.
 
 ## Still requires live verification
 
 - [ ] Open the testing deployment and confirm the conversation list renders for both existing accounts.
 - [ ] Send a new prompt, refresh, reopen the chat and verify both messages persist.
 - [ ] Create a second topic, switch between conversations, and delete a test conversation.
-- [ ] Verify the 20-conversation and 100-message limits through authenticated user sessions.
+- [x] Verify database-side 20-conversation and 100-message limits with temporary test data; rejected over-limit inserts and confirmed all temporary test rows were removed.
+- [ ] Verify the same limits through authenticated user sessions.
 - [ ] Verify account switching cannot expose the previous account's chat list or messages.
 - [ ] Test Hindi (Devanagari), Hinglish and English responses.
 - [ ] Test a multi-step SSC CHSL question, a calculation, a follow-up and a timetable with internally consistent durations.
 - [ ] Verify regular-user 20/day quota and configured owner unlimited quota through real authenticated sessions.
 - [ ] Test provider timeout, rate-limit and invalid-session error handling.
+- [x] Public testing deployment smoke check passed on browser: dashboard and NOVA entry point visible.
 - [ ] Verify the testing deployment on an actual mobile browser.
 
 ## Deployment boundary
