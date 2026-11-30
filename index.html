@@ -7,12 +7,13 @@
   <meta name="description" content="NEXORA — Personal Growth, Discipline, Study Space, Mindful Moments & NEXORA Flow Sanctuary" />
   <title>NEXORA — Personal Growth &amp; Discipline Sanctuary</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./nexora-premium-logo.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/nexora-polish.css" />
+  <link rel="stylesheet" href="./assets/nexora-redesign.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -775,7 +776,7 @@
 
   <section class="nexora-entry-gate open" id="nexoraEntryGate" aria-label="Welcome to NEXORA">
     <div class="nexora-entry-panel">
-      <div class="nexora-entry-brand"><span class="nexora-entry-mark">N</span><span>NEXORA</span></div>
+      <div class="nexora-entry-brand"><span class="nexora-entry-mark" aria-hidden="true">N</span><span>NEXORA</span></div>
       <span class="nexora-entry-eyebrow">A space to become your next self</span>
       <h1>Grow with purpose.</h1>
       <p>Build discipline, find focus, study with intention and make room for mindful moments.</p>
@@ -793,7 +794,7 @@
     <div class="topbar-left">
       <button class="icon-btn" id="openDrawerBtn" aria-label="Open Navigation Menu" title="All Modules">☰</button>
       <div class="brand-cluster" onclick="navigateTo('home')">
-        <img src="./icon-192.png" alt="NEXORA" class="brand-logo" onerror="this.style.display='none'" />
+        <img src="./nexora-premium-logo.svg" alt="NEXORA" class="brand-logo" onerror="this.style.display='none'" />
         <span class="brand-title">NEXORA</span>
       </div>
     </div>
@@ -3588,7 +3589,7 @@
 
     async function deleteNovaConversation(conversationId) {
       const selected = novaConversations.find(function(c) { return c.id === conversationId; });
-      if (!selected || !confirm('Delete "' + selected.title + '" and its messages? This cannot be undone.')) return;
+      if (!selected || !(await window.nexoraConfirm('Delete "' + selected.title + '" and its messages? This cannot be undone.', "Delete conversation?"))) return;
       const uid = novaHistoryUserId;
       const result = await sb.from("nova_conversations").delete().eq("id", conversationId).eq("user_id", uid);
       if (result.error) {
@@ -3757,6 +3758,11 @@
     }
 
     function openNovaAssistant() {
+      if (!currentUser) {
+        showToast("NOVA AI is available after you sign in.");
+        openAuthDialog("signin");
+        return;
+      }
       const todayMins = state.study.history.filter(s => s.date === todayStr()).reduce((a, b) => a + (b.minutes || 0), 0);
       openModal(
         '<section class="nova-panel">' +
@@ -3906,5 +3912,6 @@
     })();  </script>
   <script src="./assets/nexora-polish.js"></script>
   <script src="./assets/nexora-quiz-v2.js"></script>
+  <script src="./assets/nexora-redesign.js"></script>
 </body>
 </html>
