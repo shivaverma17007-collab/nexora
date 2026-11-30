@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .nexora-entry-mark,.nexora-auth-mark{
   display:inline-grid!important;place-items:center!important;
   overflow:hidden!important;font-size:0!important;color:transparent!important;
-  background:url("./nexora-premium-logo.svg") center/cover no-repeat!important;
+  background:url("../nexora-premium-logo.svg") center/cover no-repeat!important;
   border:1px solid rgba(98,224,231,.34)!important;
   box-shadow:0 8px 26px rgba(17,179,195,.22)!important
 }
