@@ -3503,11 +3503,17 @@
         const nextUserId = session?.user?.id || null;
         if (previousUserId !== nextUserId) {
           novaMessages = [];
-          novaHistoryLoaded = false;
+          novaConversations = [];
+          novaConversationsLoaded = false;
+          novaActiveConversationId = null;
           novaHistoryUserId = nextUserId;
-          renderNovaMessages();
         }
         currentUser = session?.user || null;
+        if (previousUserId !== nextUserId && document.getElementById("novaConversationList")) {
+          showNovaChatView(false);
+          renderNovaConversationList();
+          if (nextUserId) loadNovaConversations(true);
+        }
         const diagnostic = document.getElementById("authRestoreDiagnostic");
         if (diagnostic) {
           diagnostic.dataset.detail = "1";
