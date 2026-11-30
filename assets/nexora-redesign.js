@@ -243,8 +243,8 @@
     const checkboxes = Array.from(list.querySelectorAll(".tracker-card input[type=checkbox]"));
     const done = checkboxes.filter(function(input){return input.checked;}).length;
     const total = checkboxes.length;
-    const title = panel.querySelector("strong");
-    const copy = panel.querySelector("p");
+    const title = $("nxTrackerSummaryTitle");
+    const copy = $("nxTrackerSummaryCopy");
     if (title) title.textContent = cards.length + (cards.length === 1 ? " active tracker" : " active trackers");
     if (copy) copy.textContent = total ? done + " of " + total + " tasks checked across your trackers." : "Add your first tracker and break a goal into manageable actions.";
   }
@@ -258,9 +258,10 @@
     intro.className = "nx-tracking-intro";
     intro.innerHTML = '<span class="nx-eyebrow">UNIFIED OVERVIEW · INDIVIDUAL DETAIL</span><h2>Make progress visible.</h2><p>See every goal together, then filter by Sprint, Freestyle or End-Date mode to focus on one kind of work.</p><strong id="nxTrackerSummaryTitle" style="display:block;margin-top:10px;font-size:.84rem"></strong><p id="nxTrackerSummaryCopy">Your tracker summary will appear here.</p><button type="button" class="nx-inline-help" id="nxTrackerHelp" aria-label="Explain tracker modes" style="margin-top:10px">?</button>';
     shell.insertBefore(intro, shell.firstChild);
-    const p = intro.querySelector("#nxTrackerSummaryTitle");
-    p.id = "nxTrackerSummary";
-    p.innerHTML = '<strong>0 active trackers</strong><p>Add your first tracker and break a goal into manageable actions.</p>';
+    const summaryTitle = intro.querySelector("#nxTrackerSummaryTitle");
+    const summaryCopy = intro.querySelector("#nxTrackerSummaryCopy");
+    if (summaryTitle) summaryTitle.textContent = "0 active trackers";
+    if (summaryCopy) summaryCopy.textContent = "Add your first tracker and break a goal into manageable actions.";
     $("nxTrackerHelp")?.addEventListener("click", function() { window.navigateTo && window.navigateTo("help"); if ($("nxHelpSearch")) { $("nxHelpSearch").value = "trackers"; window.nexoraFilterHelp("trackers"); } });
   }
 
