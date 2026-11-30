@@ -33,6 +33,33 @@
     if (!trigger || !menu) return;
     trigger.querySelector('.nx-select-label').textContent = selectedText(select);
     menu.innerHTML = '';
+    const heading = document.createElement('div');
+    heading.className = 'nx-select-heading';
+    const title = document.createElement('strong');
+    const priorLabel = wrap.previousElementSibling && wrap.previousElementSibling.matches('label') ? wrap.previousElementSibling.textContent.trim() : '';
+    title.textContent = select.dataset.label || select.getAttribute('aria-label') || priorLabel || 'Choose an option';
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'nx-select-close';
+    closeButton.setAttribute('aria-label', 'Close selection');
+    closeButton.textContent = '✕';
+    closeButton.addEventListener('click', closeOpen);
+    heading.append(title, closeButton);
+    menu.appendChild(heading);
+    if (select.options.length > 8) {
+      const search = document.createElement('input');
+      search.type = 'search';
+      search.className = 'nx-select-search';
+      search.placeholder = 'Search options…';
+      search.setAttribute('aria-label', 'Search options');
+      search.addEventListener('input', () => {
+        const term = search.value.trim().toLowerCase();
+        menu.querySelectorAll('.nx-select-option').forEach(item => {
+          item.hidden = !term || item.textContent.toLowerCase().includes(term);
+        });
+      });
+      menu.appendChild(search);
+    }
     Array.from(select.options).forEach((option, index) => {
       if (option.disabled && !option.value) return;
       const item = document.createElement('button');
@@ -104,7 +131,7 @@
 
     const menu = document.createElement('div');
     menu.className = 'nx-select-menu';
-    menu.setAttribute('role', 'listbox');
+    menu.setAttribute('role', 'dialog');
     menu.setAttribute('aria-multiselectable', select.multiple ? 'true' : 'false');
     wrap.append(trigger, menu);
 
