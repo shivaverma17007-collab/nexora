@@ -3189,6 +3189,7 @@
         novaMessages.pop();
         if (!response.ok) { const d = data.diagnostic; const detail = d ? `Provider HTTP ${d.provider_status}; code: ${d.provider_code}; type: ${d.provider_type}; message: ${d.provider_message}` : (data.error || ("NOVA request failed (" + response.status + ").")); throw new Error(detail); }
         novaMessages.push({ role: "assistant", content: data.answer || "I couldn't form a reply. Please try again." });
+        try { await saveNovaHistory(); } catch (historyError) { console.error('NOVA history save failed:', historyError); }
       } catch (error) {
         novaMessages.pop();
         novaMessages.push({ role: "assistant", content: error.message || "NOVA couldn't connect. Please try again." });
