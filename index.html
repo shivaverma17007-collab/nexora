@@ -2981,11 +2981,14 @@
       if (!email || password.length < 6) { showToast("Enter email and 6+ char password"); return; }
       const { data, error } = await sb.auth.signUp({ email, password });
       if (error) { showToast(error.message); return; }
-      showToast("Account created! Check email if confirmation is enabled.");
-      if (data.user) {
-        currentUser = data.user;
+      if (data?.session?.user) {
+        currentUser = data.session.user;
         renderSettings();
-        syncCloudBackupNow();
+        promptSafeGuestMerge();
+      } else {
+        currentUser = null;
+        renderSettings();
+        showToast("Account created. Verify your email, then sign in to connect cloud backup.");
       }
     }
 
@@ -3017,43 +3020,152 @@
       `);
     }
 
+    function isBackupObject(value) {
+      return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+    }
+
+    function isNexoraV2CloudBackup(value) {
+      return isBackupObject(value) &&
+        Array.isArray(value.tasks) &&
+        Array.isArray(value.trackerLogs) &&
+        Array.isArray(value.trackers) &&
+        Array.isArray(value.study) &&
+        isBackupObject(value.settings);
+    }
+
+    function isCurrentAppBackup(value) {
+      return isBackupObject(value) &&
+        isBackupObject(value.profile) &&
+        isBackupObject(value.discipline) &&
+        isBackupObject(value.study) &&
+        isBackupObject(value.hydration) &&
+        Array.isArray(value.trackers);
+    }
+
+    function mergeBackupValues(remoteValue, localValue) {
+      if (Array.isArray(remoteValue) && Array.isArray(localValue)) {
+        const merged = remoteValue.map(item => item);
+        for (const localItem of localValue) {
+          const localId = isBackupObject(localItem) && localItem.id != null ? String(localItem.id) : null;
+          if (localId !== null) {
+            const existingIndex = merged.findIndex(item => isBackupObject(item) && item.id != null && String(item.id) === localId);
+            if (existingIndex >= 0) merged[existingIndex] = mergeBackupValues(merged[existingIndex], localItem);
+            else merged.push(localItem);
+          } else {
+            const serialized = JSON.stringify(localItem);
+            if (!merged.some(item => JSON.stringify(item) === serialized)) merged.push(localItem);
+          }
+        }
+        return merged;
+      }
+      if (isBackupObject(remoteValue) && isBackupObject(localValue)) {
+        const merged = { ...remoteValue };
+        Object.keys(localValue).forEach(key => {
+          merged[key] = Object.prototype.hasOwnProperty.call(remoteValue, key)
+            ? mergeBackupValues(remoteValue[key], localValue[key])
+            : localValue[key];
+        });
+        return merged;
+      }
+      return localValue === undefined ? remoteValue : localValue;
+    }
+
+    function buildCurrentAppCloudPayload(remoteValue, localValue, mergeExisting) {
+      if (!remoteValue) return localValue;
+      if (isNexoraV2CloudBackup(remoteValue)) {
+        const previousLegacy = isCurrentAppBackup(remoteValue.legacy_v1) ? remoteValue.legacy_v1 : null;
+        const legacy = mergeExisting && previousLegacy
+          ? mergeBackupValues(previousLegacy, localValue)
+          : localValue;
+        return {
+          ...remoteValue,
+          legacy_v1: legacy,
+          __nexoraBackupCompatibility: {
+            version: 2,
+            legacyV1UpdatedAt: new Date().toISOString()
+          }
+        };
+      }
+      if (isCurrentAppBackup(remoteValue)) {
+        return mergeExisting ? mergeBackupValues(remoteValue, localValue) : localValue;
+      }
+      throw new Error("Cloud backup format is not recognized. The existing cloud copy was left untouched.");
+    }
+
+    async function writeVerifiedCloudBackup(payload) {
+      const { error } = await sb.from("nexora_user_data").upsert({
+        user_id: currentUser.id,
+        data: payload,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (error) throw error;
+      const verification = await sb.from("nexora_user_data")
+        .select("updated_at")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+      if (verification.error) throw verification.error;
+      if (!verification.data?.updated_at) throw new Error("Backup write could not be verified.");
+    }
+
     async function executeSafeCloudMerge(mergeWithCloud) {
       closeModal();
       if (!sb || !currentUser) return;
-      localStorage.setItem("nexora_pre_merge_snapshot", JSON.stringify(state));
       try {
-        if (mergeWithCloud) {
-          const { data } = await sb.from("nexora_user_data").select("data").eq("user_id", currentUser.id).maybeSingle();
-          if (data && data.data) {
-            const c = data.data;
-            const seenTrk = new Set(state.trackers.map(t => t.id));
-            (c.trackers || []).forEach(t => { if (!seenTrk.has(t.id)) state.trackers.push(t); });
-            const seenStudy = new Set(state.study.history.map(s => s.id));
-            (c.study?.history || []).forEach(s => { if (!seenStudy.has(s.id)) state.study.history.push(s); });
-            state.discipline.dayHistory = { ...(c.discipline?.dayHistory || {}), ...(state.discipline.dayHistory || {}) };
-            state.hydration.logs = { ...(c.hydration?.logs || {}), ...(state.hydration.logs || {}) };
+        localStorage.setItem("nexora_pre_merge_snapshot", JSON.stringify(state));
+        const sessionResult = await sb.auth.getSession();
+        if (sessionResult.error) throw sessionResult.error;
+        if (sessionResult.data?.session?.user?.id !== currentUser.id) {
+          throw new Error("Your login session is no longer active. Sign in again.");
+        }
+        const cloudResult = await sb.from("nexora_user_data")
+          .select("data")
+          .eq("user_id", currentUser.id)
+          .maybeSingle();
+        if (cloudResult.error) throw cloudResult.error;
+        const remote = cloudResult.data?.data || null;
+
+        if (mergeWithCloud && remote) {
+          const compatibleRemote = isNexoraV2CloudBackup(remote) ? remote.legacy_v1 : remote;
+          if (compatibleRemote && isCurrentAppBackup(compatibleRemote)) {
+            state = mergeBackupValues(compatibleRemote, state);
             saveState();
+          } else if (!isNexoraV2CloudBackup(remote) && !isCurrentAppBackup(remote)) {
+            throw new Error("Cloud data uses an unknown format. Nothing was overwritten.");
           }
         }
-        await syncCloudBackupNow();
+
+        const payload = buildCurrentAppCloudPayload(remote, state, mergeWithCloud);
+        await writeVerifiedCloudBackup(payload);
         renderHomeTrackers();
+        showToast(isNexoraV2CloudBackup(remote)
+          ? "☁️ Device backup verified. Newer cloud data was preserved separately."
+          : "☁️ Guest and cloud data safely merged and verified.");
       } catch (e) {
-        showToast("Merged locally; cloud table sync pending");
+        showToast("Cloud backup was not changed: " + (e?.message || "Please try again."));
       }
     }
 
     async function syncCloudBackupNow() {
       if (!sb || !currentUser) return;
       try {
-        const { error } = await sb.from("nexora_user_data").upsert({
-          user_id: currentUser.id,
-          data: state,
-          updated_at: new Date().toISOString()
-        });
-        if (error) throw error;
-        showToast("☁️ Cloud backup synced safely!");
+        const sessionResult = await sb.auth.getSession();
+        if (sessionResult.error) throw sessionResult.error;
+        if (sessionResult.data?.session?.user?.id !== currentUser.id) {
+          throw new Error("Your login session is no longer active. Sign in again.");
+        }
+        const cloudResult = await sb.from("nexora_user_data")
+          .select("data")
+          .eq("user_id", currentUser.id)
+          .maybeSingle();
+        if (cloudResult.error) throw cloudResult.error;
+        const remote = cloudResult.data?.data || null;
+        const payload = buildCurrentAppCloudPayload(remote, state, true);
+        await writeVerifiedCloudBackup(payload);
+        showToast(isNexoraV2CloudBackup(remote)
+          ? "☁️ Device backup verified. Newer cloud data was preserved separately."
+          : "☁️ Cloud backup synced and verified!");
       } catch (e) {
-        showToast("Cloud sync queued locally");
+        showToast("Cloud backup failed; existing cloud data was kept: " + (e?.message || "Please try again."));
       }
     }
 
