@@ -693,7 +693,9 @@
     }
     .cal-day.done { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.5); color: var(--accent-green); }
     .cal-day.missed { background: rgba(225, 29, 72, 0.18); border-color: rgba(251, 113, 133, 0.45); color: var(--accent-rose); }
-  </style>
+  
+    .nova-table-wrap{max-width:100%;overflow-x:auto;margin:10px 0}.nova-table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9em}.nova-table th,.nova-table td{padding:8px;border:1px solid var(--border-subtle);text-align:left;vertical-align:top}.nova-table th{background:var(--bg-card-strong);font-weight:700}.nova-md-heading{margin:10px 0 5px;line-height:1.3}.nova-md-paragraph{margin:5px 0;white-space:normal}.nova-list-item{margin:4px 0 4px 12px}.nova-quote{margin:8px 0;padding:7px 11px;border-left:3px solid var(--accent-primary);background:var(--bg-card);border-radius:0 8px 8px 0}.nova-md-rule{border:0;border-top:1px solid var(--border-subtle);margin:12px 0}.nova-md-gap{height:5px}.nova-inline-code{padding:2px 5px;border-radius:5px;background:var(--bg-card-strong);font-family:monospace}.nova-code-block{max-width:100%;overflow-x:auto;padding:12px;margin:9px 0;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-input);white-space:pre}.nova-code-language{font-size:11px;color:var(--text-muted);margin-bottom:7px}.nova-formula{overflow-x:auto;padding:8px;margin:7px 0;background:var(--bg-card);border-radius:8px;font-family:serif}.nova-panel a{color:var(--accent-sky);text-decoration:underline}
+</style>
 </head>
 <body>
   <div class="ambient-backdrop"></div>
@@ -3097,38 +3099,51 @@
     function novaMarkdown(text) {
       const lines = String(text || '').replace(/\r/g, '').split('\n');
       const inline = function(value) {
-        return escapeHtml(value)
-          .replace(/`([^`]+)`/g, '<code>$1</code>')
-          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*(.+?)\*/g, '<em>$1</em>');
+        let s = escapeHtml(value);
+        s = s.replace(/\x60([^\x60]+)\x60/g, '<code class="nova-inline-code">$1</code>');
+        s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        s = s.replace(/(^|[\s(])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>');
+        return s;
       };
-      const isTableRow = function(line) { return /^\s*\|.*\|\s*$/.test(line); };
-      const isTableDivider = function(line) { return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line); };
+      const isTableRow = line => /^\s*\|.*\|\s*$/.test(line);
+      const isTableDivider = line => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+      const cells = row => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
       const out = [];
       for (let i = 0; i < lines.length;) {
         const line = lines[i];
+        if (/^\s*\x60\x60\x60/.test(line)) {
+          const lang = line.trim().slice(3).trim();
+          i++;
+          const code = [];
+          while (i < lines.length && !/^\s*\x60\x60\x60\s*$/.test(lines[i])) code.push(lines[i++]);
+          if (i < lines.length) i++;
+          out.push('<pre class="nova-code-block"><div class="nova-code-language">' + escapeHtml(lang || 'code') + '</div><code>' + escapeHtml(code.join('\n')) + '</code></pre>');
+          continue;
+        }
         if (isTableRow(line) && i + 1 < lines.length && isTableDivider(lines[i + 1])) {
-          const cells = function(row) { return row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim()); };
-          const headers = cells(line);
-          i += 2;
-          let rows = '';
+          const headers = cells(line); i += 2; let rows = '';
           while (i < lines.length && isTableRow(lines[i])) {
             const values = cells(lines[i]);
-            rows += '<tr>' + headers.map((_, n) => '<td style="padding:8px;border:1px solid var(--border-subtle)">' + inline(values[n] || '') + '</td>').join('') + '</tr>';
+            rows += '<tr>' + headers.map((_, n) => '<td>' + inline(values[n] || '') + '</td>').join('') + '</tr>';
             i++;
           }
-          out.push('<div style="max-width:100%;overflow-x:auto;margin:8px 0"><table style="border-collapse:collapse;width:100%;min-width:420px;font-size:.9em"><thead><tr>' + headers.map(c => '<th style="text-align:left;padding:8px;border:1px solid var(--border-subtle);background:var(--bg-card-strong)">' + inline(c) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>');
+          out.push('<div class="nova-table-wrap"><table class="nova-table"><thead><tr>' + headers.map(c => '<th>' + inline(c) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>');
           continue;
         }
         const x = line.trim();
-        if (!x) { out.push('<div style="height:5px"></div>'); i++; continue; }
-        const h = x.match(/^(#{1,3})\s+(.+)$/);
-        if (h) { out.push('<h' + h[1].length + ' style="margin:8px 0 4px">' + inline(h[2]) + '</h' + h[1].length + '>'); i++; continue; }
-        if (/^[-*+]\s+/.test(x)) { out.push('<div style="margin:3px 0 3px 12px">• ' + inline(x.replace(/^[-*+]\s+/, '')) + '</div>'); i++; continue; }
-        if (/^\d+[.)]\s+/.test(x)) { out.push('<div style="margin:3px 0 3px 12px">' + inline(x) + '</div>'); i++; continue; }
-        if (x.startsWith('>')) { out.push('<blockquote style="margin:6px 0;padding:6px 10px;border-left:3px solid var(--accent-primary);opacity:.92">' + inline(x.replace(/^>\s?/, '')) + '</blockquote>'); i++; continue; }
-        if (/^---+$/.test(x)) { out.push('<hr style="border:0;border-top:1px solid var(--border-subtle);margin:10px 0">'); i++; continue; }
-        out.push('<p style="margin:4px 0">' + inline(x) + '</p>');
+        if (!x) { out.push('<div class="nova-md-gap"></div>'); i++; continue; }
+        const h = x.match(/^(#{1,4})\s+(.+)$/);
+        if (h) { out.push('<h' + h[1].length + ' class="nova-md-heading">' + inline(h[2]) + '</h' + h[1].length + '>'); i++; continue; }
+        if (/^[-*+]\s+/.test(x)) {
+          const depth = (line.match(/^\s*/) || [''])[0].length;
+          out.push('<div class="nova-list-item" style="margin-left:' + (Math.min(depth, 8) * 12) + 'px">• ' + inline(x.replace(/^[-*+]\s+/, '')) + '</div>'); i++; continue;
+        }
+        if (/^\d+[.)]\s+/.test(x)) { out.push('<div class="nova-list-item">' + inline(x) + '</div>'); i++; continue; }
+        if (x.startsWith('>')) { out.push('<blockquote class="nova-quote">' + inline(x.replace(/^>\s?/, '')) + '</blockquote>'); i++; continue; }
+        if (/^([-*_])\1{2,}$/.test(x)) { out.push('<hr class="nova-md-rule">'); i++; continue; }
+        if (/^\$\$.*\$\$$/.test(x)) { out.push('<div class="nova-formula">' + inline(x.slice(2, -2)) + '</div>'); i++; continue; }
+        out.push('<p class="nova-md-paragraph">' + inline(x) + '</p>');
         i++;
       }
       return out.join('');
