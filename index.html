@@ -695,6 +695,57 @@
     .cal-day.missed { background: rgba(225, 29, 72, 0.18); border-color: rgba(251, 113, 133, 0.45); color: var(--accent-rose); }
   
     .nova-table-wrap{max-width:100%;overflow-x:auto;margin:10px 0}.nova-table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9em}.nova-table th,.nova-table td{padding:8px;border:1px solid var(--border-subtle);text-align:left;vertical-align:top}.nova-table th{background:var(--bg-card-strong);font-weight:700}.nova-md-heading{margin:10px 0 5px;line-height:1.3}.nova-md-paragraph{margin:5px 0;white-space:normal}.nova-list-item{margin:4px 0 4px 12px}.nova-quote{margin:8px 0;padding:7px 11px;border-left:3px solid var(--accent-primary);background:var(--bg-card);border-radius:0 8px 8px 0}.nova-md-rule{border:0;border-top:1px solid var(--border-subtle);margin:12px 0}.nova-md-gap{height:5px}.nova-inline-code{padding:2px 5px;border-radius:5px;background:var(--bg-card-strong);font-family:monospace}.nova-code-block{max-width:100%;overflow-x:auto;padding:12px;margin:9px 0;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-input);white-space:pre}.nova-code-language{font-size:11px;color:var(--text-muted);margin-bottom:7px}.nova-formula{overflow-x:auto;padding:8px;margin:7px 0;background:var(--bg-card);border-radius:8px;font-family:serif}.nova-panel a{color:var(--accent-sky);text-decoration:underline}
+
+    /* NEXORA branded account experience */
+    .modal-box:has(.nexora-auth-modal) { padding:0; max-width:860px; overflow:hidden; }
+    #appModalContent.nexora-auth-modal { padding:0; }
+    .nexora-auth-shell { display:grid; grid-template-columns:.92fr 1.08fr; min-height:560px; background:#100c20; color:#f7f3ff; }
+    .nexora-auth-visual { min-height:560px; position:relative; overflow:hidden; background:#1b1034; }
+    .nexora-auth-visual img,.nexora-otp-art img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+    .nexora-auth-visual-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,6,24,.12),rgba(10,6,24,.18) 35%,rgba(10,6,24,.92)); }
+    .nexora-auth-brand { position:absolute; top:28px; left:28px; display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.18em; }
+    .nexora-auth-mark { display:inline-grid; place-items:center; width:42px; height:42px; border-radius:14px; background:linear-gradient(135deg,#a855f7,#f59e0b); color:white; font-weight:900; box-shadow:0 8px 24px #8b5cf655; }
+    .nexora-auth-quote { position:absolute; left:28px; right:28px; bottom:34px; }
+    .nexora-auth-quote span,.nexora-auth-eyebrow { font-size:.68rem; letter-spacing:.2em; font-weight:800; color:#c4a6ff; }
+    .nexora-auth-quote h2 { font-size:clamp(1.8rem,4vw,2.7rem); margin:10px 0; line-height:1.08; }
+    .nexora-auth-quote p { color:#e1d7f6; font-size:.9rem; line-height:1.6; }
+    .nexora-auth-form { padding:48px 42px 34px; display:flex; flex-direction:column; justify-content:center; }
+    .nexora-auth-form h2,.nexora-otp-content h2 { font-size:1.8rem; margin:12px 0 8px; }
+    .nexora-auth-form form,.nexora-otp-content form { margin-top:26px; display:grid; gap:9px; }
+    .nexora-auth-form label { font-size:.78rem; color:#d7c9f1; font-weight:700; margin-top:7px; }
+    .nexora-auth-form .input,.nexora-otp-content .input { width:100%; min-height:48px; border:1px solid #574275; background:#1a1430; color:#fff; border-radius:12px; padding:12px 14px; }
+    .nexora-auth-submit { width:100%; min-height:50px; display:flex; align-items:center; justify-content:center; gap:16px; margin-top:10px; font-weight:800; }
+    .nexora-auth-divider { display:flex; align-items:center; gap:12px; margin:22px 0 14px; color:#8f82aa; font-size:.62rem; letter-spacing:.14em; font-weight:800; }
+    .nexora-auth-divider:before,.nexora-auth-divider:after { content:""; flex:1; height:1px; background:#392b50; }
+    .nexora-auth-google { width:100%; min-height:48px; display:flex; justify-content:center; align-items:center; gap:12px; border:1px solid #574275; background:#1a1430; color:#fff; border-radius:12px; }
+    .nexora-google-g { font-weight:900; font-size:1.1rem; color:#fff; }
+    .nexora-auth-links { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:20px; }
+    .nexora-auth-links .text-btn,.nexora-otp-content .text-btn { color:#c8aaff; font-size:.78rem; }
+    .nexora-auth-footnote { margin-top:22px; color:#9387aa; font-size:.72rem; line-height:1.5; }
+    .nexora-auth-mobile-brand { display:none; }
+    .nexora-otp-shell { display:grid; grid-template-columns:.75fr 1fr; min-height:450px; background:#100c20; color:#f7f3ff; }
+    .nexora-otp-art { position:relative; min-height:450px; overflow:hidden; }
+    .nexora-otp-content { padding:42px 34px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+    .nexora-otp-content .nexora-auth-eyebrow { margin-top:20px; }
+    .nexora-otp-content .card-sub { line-height:1.6; }
+    .nexora-otp-input { margin-top:10px; text-align:center; font-size:1.7rem; letter-spacing:.45em; font-weight:800; }
+    .nexora-otp-resend { margin-top:18px; }
+    @media(max-width:680px) {
+      .modal-overlay:has(.nexora-auth-modal) { padding:0; align-items:stretch; }
+      .modal-box:has(.nexora-auth-modal) { max-width:none; max-height:100dvh; height:100dvh; border-radius:0; border:0; }
+      .nexora-auth-shell { display:block; min-height:100dvh; }
+      .nexora-auth-visual { min-height:190px; height:30dvh; max-height:240px; }
+      .nexora-auth-brand { top:18px; left:20px; }
+      .nexora-auth-quote { left:20px; bottom:18px; }
+      .nexora-auth-quote h2 { font-size:1.55rem; margin:5px 0; }
+      .nexora-auth-quote p { font-size:.76rem; }
+      .nexora-auth-form { padding:28px 24px 32px; }
+      .nexora-auth-form h2 { font-size:1.55rem; }
+      .nexora-auth-mobile-brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.16em; margin-bottom:22px; }
+      .nexora-otp-shell { display:block; min-height:100dvh; }
+      .nexora-otp-art { height:25dvh; min-height:150px; }
+      .nexora-otp-content { padding:28px 24px; }
+    }
 </style>
 </head>
 <body>
@@ -2938,27 +2989,46 @@
 
     function openAuthDialog(mode) {
       const signup = mode === "signup";
-      openModal('<div style="max-width:440px;margin:auto;"><h3 style="margin-bottom:6px;">'+(signup?'Create your NEXORA account':'Welcome back')+'</h3><p class="card-sub" style="margin-bottom:16px;">'+(signup?'Create an account to keep your progress synced across devices.':'Sign in to continue your NEXORA journey.')+'</p><form id="nexoraAuthForm" onsubmit="event.preventDefault();'+(signup?'signUpWithEmail()':'signInWithEmail()')+'"><label class="card-sub" for="authEmailInput">Email address</label><input type="email" id="authEmailInput" class="input" autocomplete="email" required placeholder="you@example.com" style="margin:6px 0 12px;"><label class="card-sub" for="authPasswordInput">Password</label><input type="password" id="authPasswordInput" class="input" minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" required placeholder="'+(signup?'At least 6 characters':'Your password')+'" style="margin:6px 0 14px;"><button class="btn btn-primary" type="submit" style="width:100%;">'+(signup?'Create Account':'Sign In')+'</button></form><button class="btn" style="width:100%;margin-top:10px;" onclick="signInWithGoogle()">Continue with Google</button><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;"><button class="text-btn" onclick="openAuthDialog(\'signin\')">Sign In</button><button class="text-btn" onclick="openAuthDialog(\'signup\')">Create Account</button><button class="text-btn" onclick="sendPasswordReset()">Forgot password?</button></div><p class="card-sub" style="margin-top:14px;">'+(signup?'We will email you a verification message. If it does not arrive, you can resend it.':'Your guest progress stays on this device.')+'</p></div>');
+      const html = '<div class="nexora-auth-shell"><div class="nexora-auth-visual"><img src="./nexora-home-scene.jpg" alt="NEXORA sanctuary" onerror="this.onerror=null;this.src=\'./nexora-home-scene.png\';"><div class="nexora-auth-visual-shade"></div><div class="nexora-auth-brand"><span class="nexora-auth-mark">N</span><span>NEXORA</span></div><div class="nexora-auth-quote"><span>YOUR SPACE TO</span><h2>Grow with purpose.</h2><p>Build discipline. Find focus. Become your next self.</p></div></div><div class="nexora-auth-form"><div class="nexora-auth-mobile-brand"><span class="nexora-auth-mark">N</span> NEXORA</div><span class="nexora-auth-eyebrow">'+(signup?'START YOUR JOURNEY':'WELCOME BACK')+'</span><h2>'+(signup?'Create your account':'Sign in to NEXORA')+'</h2><p class="card-sub">'+(signup?'Your progress, safely synced across devices.':'Pick up right where you left off.')+'</p><form id="nexoraAuthForm" onsubmit="event.preventDefault();'+(signup?'signUpWithEmail()':'signInWithEmail()')+'"><label for="authEmailInput">Email address</label><input type="email" id="authEmailInput" class="input" autocomplete="email" required placeholder="you@example.com"><label for="authPasswordInput">Password</label><input type="password" id="authPasswordInput" class="input" minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" required placeholder="'+(signup?'Create a password (6+ characters)':'Enter your password')+'"><button class="btn btn-primary nexora-auth-submit" type="submit">'+(signup?'Create account':'Sign in')+' <span>→</span></button></form><div class="nexora-auth-divider"><span>OR CONTINUE WITH</span></div><button class="btn nexora-auth-google" onclick="signInWithGoogle()"><span class="nexora-google-g">G</span> Continue with Google</button><div class="nexora-auth-links"><button class="text-btn" onclick="openAuthDialog(\\''+(signup?'signin':'signup')+'\\')">'+(signup?'Already have an account? Sign in':'Create an account')+'</button>'+(signup?'':'<button class="text-btn" onclick="sendPasswordReset()">Forgot password?</button>')+'</div><p class="nexora-auth-footnote">'+(signup?'We will send a 6-digit verification code to your email.':'Your guest progress stays on this device until you sign in.')+'</p></div></div>';
+      document.getElementById("appModalContent").classList.add("nexora-auth-modal");
+      openModal(html);
     }
 
     function showSignupVerification(email) {
-      window.nexoraPendingVerificationEmail = String(email || "").trim();
-      const safeEmail = typeof escapeHtml === "function"
-        ? escapeHtml(window.nexoraPendingVerificationEmail)
-        : window.nexoraPendingVerificationEmail.replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-      openModal('<div style="max-width:440px;margin:auto;text-align:center;"><h3 style="margin-bottom:8px;">Verify your email</h3><p class="card-sub" style="margin-bottom:8px;">NEXORA has requested an email verification message for:</p><p style="font-weight:700;word-break:break-word;margin-bottom:14px;">'+safeEmail+'</p><p class="card-sub" style="margin-bottom:16px;">Check Inbox, Spam and Promotions. The current Supabase template sends a verification link (not a 6-digit OTP).</p><button class="btn btn-primary" style="width:100%;" onclick="resendSignupVerification()">Resend verification email</button><button class="btn" style="width:100%;margin-top:10px;" onclick="openAuthDialog(&quot;signup&quot;)">Back</button></div>');
+      const safeEmail = escapeHtml(email || "");
+      const html = '<div class="nexora-otp-shell"><div class="nexora-otp-art"><img src="./nexora-home-scene.jpg" alt="NEXORA" onerror="this.onerror=null;this.src=\'./nexora-home-scene.png\';"></div><div class="nexora-otp-content"><div class="nexora-auth-mark">N</div><span class="nexora-auth-eyebrow">ONE LAST STEP</span><h2>Check your inbox</h2><p class="card-sub">Enter the 6-digit code sent to <strong>'+safeEmail+'</strong>.</p><form onsubmit="event.preventDefault();verifySignupOtp()"><input id="signupOtpInput" class="input nexora-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required><button class="btn btn-primary nexora-auth-submit" type="submit">Verify email <span>→</span></button></form><button class="text-btn nexora-otp-resend" onclick="resendSignupVerification()">Resend code</button><button class="text-btn" onclick="openAuthDialog(\\'signup\\')">Change email / go back</button></div></div>';
+      document.getElementById("appModalContent").classList.add("nexora-auth-modal");
+      openModal(html);
+      setTimeout(() => document.getElementById("signupOtpInput")?.focus(), 100);
     }
 
     async function resendSignupVerification() {
       if (!sb) return;
-      const email = String(window.nexoraPendingVerificationEmail || "").trim();
-      if (!email) { showToast("Please enter your signup email again."); return; }
+      const email = String(window.nexoraPendingSignup?.email || "").trim();
+      if (!email) { showToast("Please start signup again."); return; }
       const { error } = await sb.auth.resend({ type: "signup", email });
-      if (error) {
-        showToast(error.message);
-        return;
-      }
-      showToast("Verification email requested. Check Inbox, Spam and Promotions.");
+      if (error) { showToast(error.message); return; }
+      showToast("A fresh code has been requested. Delivery depends on email provider configuration.");
+    }
+
+    async function verifySignupOtp() {
+      if (!sb) return;
+      const pending = window.nexoraPendingSignup;
+      const token = String(document.getElementById("signupOtpInput")?.value || "").trim();
+      if (!pending?.email || !token) { showToast("Enter the 6-digit code."); return; }
+      if (!/^\\d{6}$/.test(token)) { showToast("OTP must be exactly 6 digits."); return; }
+      const { data, error } = await sb.auth.verifyOtp({ email: pending.email, token, type: "signup" });
+      if (error) { showToast(error.message); return; }
+      if (!data?.session?.user) { showToast("Code verified but session was not created. Please sign in."); return; }
+      currentUser = data.session.user;
+      const { error: passwordError } = await sb.auth.updateUser({ password: pending.password });
+      if (passwordError) { showToast("Email verified, but password setup failed: " + passwordError.message); return; }
+      window.nexoraPendingSignup = null;
+      closeModal();
+      document.getElementById("appModalContent").classList.remove("nexora-auth-modal");
+      renderSettings();
+      promptSafeGuestMerge();
+      showToast("Email verified. Your NEXORA account is ready!");
     }
 
     async function signInWithGoogle() {
@@ -2993,20 +3063,27 @@
     }
 
     async function signUpWithEmail() {
-      if (!sb) return;
-      const email = document.getElementById("authEmailInput").value.trim();
+      if (!sb) { showToast("Supabase client unavailable"); return; }
+      const email = document.getElementById("authEmailInput").value.trim().toLowerCase();
       const password = document.getElementById("authPasswordInput").value;
-      if (!email || password.length < 6) { showToast("Enter email and 6+ char password"); return; }
+      if (!email || password.length < 6) { showToast("Enter a valid email and password with at least 6 characters."); return; }
+      window.nexoraPendingSignup = { email, password };
       const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) { showToast(error.message); return; }
+      if (error) {
+        window.nexoraPendingSignup = null;
+        showToast(error.message);
+        return;
+      }
       if (data?.session?.user) {
         currentUser = data.session.user;
+        window.nexoraPendingSignup = null;
         closeModal();
+        document.getElementById("appModalContent").classList.remove("nexora-auth-modal");
         renderSettings();
         promptSafeGuestMerge();
       } else {
-        currentUser = null;
         showSignupVerification(email);
+        showToast("Signup requested. Enter the 6-digit code from your email.");
       }
     }
 
