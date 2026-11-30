@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">NEXORA premium mark</title>
+  <desc id="desc">An angular N wrapped by a luminous orbital ring and a central star.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111a3c"/><stop offset=".55" stop-color="#07152c"/><stop offset="1" stop-color="#07101f"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#1c8fb8" stop-opacity=".34"/><stop offset="1" stop-color="#08152b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="nBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1978d4"/><stop offset=".48" stop-color="#123e86"/><stop offset="1" stop-color="#071d43"/></linearGradient>
+    <linearGradient id="nTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#54f5e5"/><stop offset=".45" stop-color="#12c9c4"/><stop offset="1" stop-color="#087b91"/></linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#075da9"/><stop offset=".42" stop-color="#42c9ee"/><stop offset=".72" stop-color="#22e1d2"/><stop offset="1" stop-color="#d5ffff"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cf9ff"/><stop offset="1" stop-color="#126db1"/></linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="255" cy="250" r="214" fill="url(#halo)"/>
+  <path d="M126 378V158c0-37 43-55 69-27l119 132V167c0-31 39-45 60-19l12 15v212c0 36-42 50-65 22L204 271v107c0 32-37 47-59 24z" fill="url(#nBlue)" stroke="#1680cb" stroke-width="5" filter="url(#shadow)"/>
+  <path d="M176 182c18-14 37-12 55 7l118 136V167c0-31 39-45 60-19l-2 167c0 26-30 38-48 18L244 218c-21-22-42-35-68-36z" fill="url(#nTeal)" opacity=".96"/>
+  <path d="M80 390c82 91 263 62 354-61 37-50 51-105 43-150-7-39-28-68-62-83 59 16 91 62 90 122-2 103-93 217-217 257-91 29-174 8-208-85z" fill="none" stroke="url(#orbit)" stroke-width="20" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M89 387c79 75 246 47 333-68" fill="none" stroke="#8efbff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+  <path d="M255 174l12 38 38 12-38 12-12 38-12-38-38-12 38-12z" fill="#efffff" filter="url(#glow)"/>
+  <path d="M378 92l7 22 22 7-22 7-7 22-7-22-22-7 22-7z" fill="#a8ffff" opacity=".9"/>
+</svg>
