@@ -15,13 +15,26 @@ Model: `openai/gpt-oss-20b`
 - [x] Clear in-memory NOVA messages when the authenticated account changes.
 - [x] Require chat history to load before sending a new message or saving the conversation.
 
+## Conversation history implementation
+
+- [x] Add separate `nova_conversations` and `nova_messages` tables with per-user RLS.
+- [x] Migrate existing history into a `Previous NOVA Chat` conversation for each existing user; retain the legacy table unchanged.
+- [x] Add server-side caps: 20 conversations per user, 100 messages per conversation, and 12,000 characters per message.
+- [x] Add the conversation list, new-chat flow, open/delete actions and per-message persistence in the testing frontend.
+- [x] Reset in-memory conversation state on account switch.
+- [x] Verify existing migration produced 2 conversations and 30 messages, with no sequence-order mismatches.
+- [x] Verify frontend script parses successfully.
+
 ## Still requires live verification
 
-- [ ] Deploy the staged Edge Function and test an ordinary account's quota behavior.
-- [ ] Verify the configured owner account receives unlimited quota.
+- [ ] Open the testing deployment and confirm the conversation list renders for both existing accounts.
+- [ ] Send a new prompt, refresh, reopen the chat and verify both messages persist.
+- [ ] Create a second topic, switch between conversations, and delete a test conversation.
+- [ ] Verify the 20-conversation and 100-message limits through authenticated user sessions.
+- [ ] Verify account switching cannot expose the previous account's chat list or messages.
 - [ ] Test Hindi (Devanagari), Hinglish and English responses.
 - [ ] Test a multi-step SSC CHSL question, a calculation, a follow-up and a timetable with internally consistent durations.
-- [ ] Verify chat history survives refresh and remains isolated when switching accounts.
+- [ ] Verify regular-user 20/day quota and configured owner unlimited quota through real authenticated sessions.
 - [ ] Test provider timeout, rate-limit and invalid-session error handling.
 - [ ] Verify the testing deployment on an actual mobile browser.
 
