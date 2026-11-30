@@ -3101,12 +3101,37 @@
       if (!novaMessages.length) {
         box.innerHTML = '<div class="card-sub" style="text-align:center;padding:22px 8px;">Namaste! Main NOVA hoon. Apna study ya learning question poochho.</div>';
       } else {
-        box.innerHTML = novaMessages.map(m => `
-          <div style="display:flex;justify-content:${m.role === "user" ? "flex-end" : "flex-start"};margin:8px 0;">
+        box.innerHTML = novaMessages.map((m, index) => `
+          <div style="display:flex;flex-direction:column;align-items:${m.role === "user" ? "flex-end" : "flex-start"};margin:8px 0;">
             <div style="max-width:88%;padding:10px 12px;border-radius:14px;background:${m.role === "user" ? "var(--accent-primary)" : "var(--card-bg, rgba(127,127,127,.14))"};color:${m.role === "user" ? "#fff" : "var(--text-primary)"};white-space:pre-wrap;overflow-wrap:anywhere;">${escapeHtml(m.content)}</div>
+            ${m.role === "assistant" && m.content !== "NOVA is thinking…" ? `<button type="button" onclick="copyNovaMessage(${index})" style="margin:6px 0 0 4px;padding:6px 11px;border:1px solid var(--border-color,rgba(255,255,255,.18));border-radius:9px;background:transparent;color:var(--text-secondary,var(--text-primary));font-size:12px;cursor:pointer;">Copy</button>` : ""}
           </div>`).join("");
       }
       box.scrollTop = box.scrollHeight;
+    }
+
+    async function copyNovaMessage(index) {
+      const content = novaMessages[index]?.content;
+      if (!content) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(content);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = content;
+          temp.setAttribute("readonly", "");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          const copied = document.execCommand("copy");
+          temp.remove();
+          if (!copied) throw new Error("Copy unavailable");
+        }
+        showToast("NOVA answer copied.");
+      } catch (error) {
+        showToast("Copy failed. Please try selecting the answer text.");
+      }
     }
 
     async function novaSendMessage() {
