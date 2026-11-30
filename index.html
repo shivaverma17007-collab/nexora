@@ -1295,19 +1295,11 @@
         <!-- Account Sign-In / Connected Card (NO Apple, NO Phone) -->
         <div id="authSectionBox" style="padding:14px;border-radius:14px;background:var(--bg-input);border:1px solid var(--border-subtle);margin-bottom:16px;">
           <div id="guestAuthControls">
-            <div style="font-weight:700;margin-bottom:4px;">Optional Account Sign-In (Sync &amp; Community)</div>
-            <div class="card-sub" style="margin-bottom:12px;">Your local Guest progress will be safely merged—never overwritten—when you sign in.</div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-              <button class="btn btn-primary" onclick="signInWithGoogle()">Continue with Google</button>
-            </div>
-            <div class="grid-2" style="margin-bottom:10px;">
-              <input type="email" id="authEmailInput" class="input" placeholder="Email address" />
-              <input type="password" id="authPasswordInput" class="input" placeholder="Password (min 6 chars)" />
-            </div>
+            <div style="font-weight:700;margin-bottom:4px;">Your NEXORA account</div>
+            <div class="card-sub" style="margin-bottom:12px;">Sign in to sync your progress and access community features. You can keep using NEXORA as a guest.</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-sm" onclick="signInWithEmail()">Sign In with Email</button>
-              <button class="btn btn-sm" onclick="signUpWithEmail()">Create Email Account</button>
-              <button class="btn btn-sm" onclick="sendPasswordReset()">Reset Password</button>
+              <button class="btn btn-primary" onclick="openAuthDialog('signin')">Sign In</button>
+              <button class="btn btn-sm" onclick="openAuthDialog('signup')">Create Account</button>
             </div>
           </div>
 
@@ -2944,6 +2936,11 @@
       showToast("Profile saved");
     }
 
+    function openAuthDialog(mode) {
+      const signup = mode === "signup";
+      openModal('<div style="max-width:440px;margin:auto;"><h3 style="margin-bottom:6px;">'+(signup?'Create your NEXORA account':'Welcome back')+'</h3><p class="card-sub" style="margin-bottom:16px;">'+(signup?'Create an account to keep your progress synced across devices.':'Sign in to continue your NEXORA journey.')+'</p><form id="nexoraAuthForm" onsubmit="event.preventDefault();'+(signup?'signUpWithEmail()':'signInWithEmail()')+'"><label class="card-sub" for="authEmailInput">Email address</label><input type="email" id="authEmailInput" class="input" autocomplete="email" required placeholder="you@example.com" style="margin:6px 0 12px;"><label class="card-sub" for="authPasswordInput">Password</label><input type="password" id="authPasswordInput" class="input" minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" required placeholder="'+(signup?'At least 6 characters':'Your password')+'" style="margin:6px 0 14px;"><button class="btn btn-primary" type="submit" style="width:100%;">'+(signup?'Create Account':'Sign In')+'</button></form><button class="btn" style="width:100%;margin-top:10px;" onclick="signInWithGoogle()">Continue with Google</button><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;"><button class="text-btn" onclick="openAuthDialog(\'signin\')">Sign In</button><button class="text-btn" onclick="openAuthDialog(\'signup\')">Create Account</button><button class="text-btn" onclick="sendPasswordReset()">Forgot password?</button></div><p class="card-sub" style="margin-top:14px;">'+(signup?'Email verification is required before cloud access is connected.':'Your guest progress stays on this device.')+'</p></div>');
+    }
+
     async function signInWithGoogle() {
       if (!sb) { showToast("Supabase client unavailable"); return; }
       const callbackUrl = new URL(window.location.pathname, window.location.origin).toString();
@@ -2967,6 +2964,7 @@
         return;
       }
       currentUser = session.user;
+      closeModal();
       renderSettings();
       if (typeof window.NEXORA_MOUNT_QUIZ === "function") {
         setTimeout(() => window.NEXORA_MOUNT_QUIZ(), 0);
@@ -2983,12 +2981,14 @@
       if (error) { showToast(error.message); return; }
       if (data?.session?.user) {
         currentUser = data.session.user;
+        closeModal();
         renderSettings();
         promptSafeGuestMerge();
       } else {
         currentUser = null;
+        closeModal();
         renderSettings();
-        showToast("Account created. Verify your email, then sign in to connect cloud backup.");
+        showToast("Account created. Check your email and verify the address before signing in.");
       }
     }
 
@@ -3199,8 +3199,57 @@
       }
     }
 
-    function restoreCloudBackupPrompt() {
-      promptSafeGuestMerge();
+    async function restoreCloudBackupPrompt() {
+      if (!sb || !currentUser) return showToast("Sign in to view your cloud backup.");
+      try {
+        const sessionResult = await sb.auth.getSession();
+        if (sessionResult.error) throw sessionResult.error;
+        if (sessionResult.data?.session?.user?.id !== currentUser.id) throw new Error("Your login session is no longer active. Sign in again.");
+        const result = await sb.from("nexora_user_data").select("data,updated_at").eq("user_id", currentUser.id).maybeSingle();
+        if (result.error) throw result.error;
+        if (!result.data?.data) {
+          openModal('<h3>Cloud backup not found</h3><p class="card-sub">There is no saved cloud backup for this account yet. Create your first backup from the account panel.</p><button class="btn btn-primary" onclick="closeModal()">Got it</button>');
+          return;
+        }
+        const cloud = result.data.data;
+        const compatible = isCurrentAppBackup(cloud) ? cloud :
+          (isNexoraV2CloudBackup(cloud) && isCurrentAppBackup(cloud.legacy_v1) ? cloud.legacy_v1 : null);
+        const stamp = result.data.updated_at ? new Date(result.data.updated_at).toLocaleString() : "Date unavailable";
+        const count = (obj, key) => Array.isArray(obj?.[key]) ? obj[key].length : (isBackupObject(obj?.[key]) ? Object.keys(obj[key]).length : 0);
+        const details = compatible
+          ? '<div class="card-sub" style="margin:12px 0;">Compatible backup detected. Your current device data will be preserved before restoring.</div><div class="grid-2"><div class="stat-tile"><div class="stat-lbl">Trackers</div><div class="stat-val">'+count(compatible,"trackers")+'</div></div><div class="stat-tile"><div class="stat-lbl">Study records</div><div class="stat-val">'+count(compatible,"study")+'</div></div><div class="stat-tile"><div class="stat-lbl">Discipline data</div><div class="stat-val">'+count(compatible,"discipline")+'</div></div><div class="stat-tile"><div class="stat-lbl">Hydration data</div><div class="stat-val">'+count(compatible,"hydration")+'</div></div></div>'
+          : '<div class="card-sub" style="margin:12px 0;color:var(--danger,#e66);">This backup belongs to a newer data format and cannot safely be restored by this app version. The cloud copy will be kept untouched.</div>';
+        openModal('<h3 style="margin-bottom:6px;">Restore from Cloud</h3><p class="card-sub">Backup updated: '+escapeHtml(stamp)+'</p>'+details+'<div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">'+(compatible?'<button class="btn btn-primary" onclick="restoreCloudBackupNow()">Preserve device data &amp; Restore</button><button class="btn" onclick="executeSafeCloudMerge(true)">Merge Cloud + Device instead</button>':'<button class="btn" onclick="closeModal()">Close safely</button>')+'<button class="btn btn-sm" onclick="closeModal()">Cancel</button></div>');
+      } catch (e) {
+        showToast("Could not inspect cloud backup: " + (e?.message || "Please try again."));
+      }
+    }
+
+    function restoreCloudBackupNow() {
+      if (!sb || !currentUser) return;
+      closeModal();
+      (async () => {
+        try {
+          const sessionResult = await sb.auth.getSession();
+          if (sessionResult.error) throw sessionResult.error;
+          if (sessionResult.data?.session?.user?.id !== currentUser.id) throw new Error("Your login session is no longer active. Sign in again.");
+          const result = await sb.from("nexora_user_data").select("data,updated_at").eq("user_id", currentUser.id).maybeSingle();
+          if (result.error) throw result.error;
+          const cloud = result.data?.data;
+          const compatible = isCurrentAppBackup(cloud) ? cloud :
+            (isNexoraV2CloudBackup(cloud) && isCurrentAppBackup(cloud.legacy_v1) ? cloud.legacy_v1 : null);
+          if (!compatible) throw new Error("A compatible backup is no longer available. Nothing was changed.");
+          const snapshotKey = "nexora_pre_restore_snapshot_" + Date.now();
+          localStorage.setItem(snapshotKey, JSON.stringify(state));
+          localStorage.setItem("nexora_pre_restore_snapshot", JSON.stringify(state));
+          state = JSON.parse(JSON.stringify(compatible));
+          saveState();
+          showToast("Cloud backup restored. Previous device data is preserved.");
+          window.location.reload();
+        } catch (e) {
+          showToast("Restore stopped safely: " + (e?.message || "Please try again."));
+        }
+      })();
     }
 
     function exportLocalJson() {
