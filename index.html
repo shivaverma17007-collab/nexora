@@ -3094,6 +3094,21 @@
        ===================================================================== */
     let novaMessages = [];
     let novaBusy = false;
+    let novaHistoryLoaded = false;
+    async function loadNovaHistory() {
+      if (novaHistoryLoaded || !sb) return;
+      const r = await sb.from('nova_chat_history').select('messages').maybeSingle();
+      if (!r.error && Array.isArray(r.data && r.data.messages)) novaMessages = r.data.messages.slice(-100);
+      novaHistoryLoaded = true;
+      renderNovaMessages();
+    }
+    async function saveNovaHistory() {
+      const a = await sb.auth.getUser();
+      const uid = a.data && a.data.user && a.data.user.id;
+      if (!uid) throw new Error('Sign in again to save chat history.');
+      const r = await sb.from('nova_chat_history').upsert({user_id:uid,messages:novaMessages.filter(function(m){return m.content !== 'NOVA is thinking…';}).slice(-100),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      if (r.error) throw r.error;
+    }
 
     function renderNovaMessages() {
       const box = document.getElementById("novaMessages");
@@ -3208,6 +3223,7 @@
       `);
       document.getElementById("appModalContent")?.classList.add("nova-modal-content");
       renderNovaMessages();
+      loadNovaHistory();
       setTimeout(() => document.getElementById("novaInput")?.focus(), 0);
     }
 
