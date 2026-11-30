@@ -747,11 +747,46 @@
       .nexora-otp-content { padding:28px 24px; }
     }
 </style>
+
+<style>
+  /* First-visit entry gate: sign in or explore locally as a guest */
+  .nexora-entry-gate{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:24px;background:#0b0817;overflow:auto}
+  .nexora-entry-gate.open{display:flex}
+  .nexora-entry-gate:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,5,19,.90),rgba(8,5,19,.48)),url('./nexora-home-scene.jpg') center/cover no-repeat;opacity:.92}
+  .nexora-entry-panel{position:relative;width:min(100%,520px);padding:clamp(28px,6vw,54px);border:1px solid rgba(196,164,255,.30);border-radius:28px;background:rgba(18,13,36,.82);backdrop-filter:blur(20px);box-shadow:0 24px 80px rgba(0,0,0,.48);text-align:center}
+  .nexora-entry-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:34px;font:800 1.25rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.20em}
+  .nexora-entry-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:var(--grad-brand);color:white;font-size:1.3rem;letter-spacing:0;box-shadow:0 0 28px rgba(168,85,247,.38)}
+  .nexora-entry-eyebrow{color:#c4a5fd;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+  .nexora-entry-panel h1{margin:12px 0;font-size:clamp(2rem,7vw,3rem);line-height:1.12;color:#fff}
+  .nexora-entry-panel p{max-width:390px;margin:0 auto 28px;color:#d1c8e8;line-height:1.65;font-size:.95rem}
+  .nexora-entry-actions{display:grid;gap:12px;max-width:340px;margin:0 auto}
+  .nexora-entry-actions .btn{min-height:50px;font-size:.94rem}
+  .nexora-entry-explore{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#fff}
+  .nexora-entry-note{display:block;margin-top:22px;color:#a99fc4;font-size:.75rem}
+  @media(max-width:540px){.nexora-entry-gate{padding:16px}.nexora-entry-panel{padding:34px 22px;border-radius:24px}.nexora-entry-brand{margin-bottom:28px}}
+</style>
+
 </head>
 <body>
   <div class="ambient-backdrop"></div>
   <div class="starfield"></div>
   <div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
+
+
+  <section class="nexora-entry-gate open" id="nexoraEntryGate" aria-label="Welcome to NEXORA">
+    <div class="nexora-entry-panel">
+      <div class="nexora-entry-brand"><span class="nexora-entry-mark">N</span><span>NEXORA</span></div>
+      <span class="nexora-entry-eyebrow">A space to become your next self</span>
+      <h1>Grow with purpose.</h1>
+      <p>Build discipline, find focus, study with intention and make room for mindful moments.</p>
+      <div class="nexora-entry-actions">
+        <button class="btn btn-primary" type="button" onclick="openAuthDialog('signin')">Sign in to NEXORA <span>→</span></button>
+        <button class="btn" type="button" onclick="openAuthDialog('signup')">Create an account</button>
+        <button class="btn nexora-entry-explore" type="button" onclick="enterNexoraAsGuest()">Explore without signing in</button>
+      </div>
+      <span class="nexora-entry-note">Guest progress stays on this device. Sign in whenever you're ready to sync.</span>
+    </div>
+  </section>
 
   <!-- Top Navigation Bar -->
   <header class="topbar">
@@ -2988,6 +3023,20 @@
       showToast("Profile saved");
     }
 
+
+    function enterNexoraAsGuest() {
+      document.getElementById("nexoraEntryGate")?.classList.remove("open");
+      if (!currentUser) {
+        const label = document.getElementById("drawerUserLabel");
+        if (label) label.textContent = "Guest Explorer";
+      }
+      try { renderSettings(); } catch (e) { console.warn("Guest settings refresh:", e); }
+    }
+
+    function hideNexoraEntryGate() {
+      document.getElementById("nexoraEntryGate")?.classList.remove("open");
+    }
+
     function openAuthDialog(mode) {
       const signup = mode === "signup";
       const html = '<div class="nexora-auth-shell"><div class="nexora-auth-visual"><img src="./nexora-home-scene.jpg" alt="NEXORA sanctuary" onerror="this.onerror=null;this.src=\'./nexora-home-scene.png\';"><div class="nexora-auth-visual-shade"></div><div class="nexora-auth-brand"><span class="nexora-auth-mark">N</span><span>NEXORA</span></div><div class="nexora-auth-quote"><span>YOUR SPACE TO</span><h2>Grow with purpose.</h2><p>Build discipline. Find focus. Become your next self.</p></div></div><div class="nexora-auth-form"><div class="nexora-auth-mobile-brand"><span class="nexora-auth-mark">N</span> NEXORA</div><span class="nexora-auth-eyebrow">'+(signup?'START YOUR JOURNEY':'WELCOME BACK')+'</span><h2>'+(signup?'Create your account':'Sign in to NEXORA')+'</h2><p class="card-sub">'+(signup?'Your progress, safely synced across devices.':'Pick up right where you left off.')+'</p><form id="nexoraAuthForm" onsubmit="event.preventDefault();'+(signup?'signUpWithEmail()':'signInWithEmail()')+'"><label for="authEmailInput">Email address</label><input type="email" id="authEmailInput" class="input" autocomplete="email" required placeholder="you@example.com"><label for="authPasswordInput">Password</label><input type="password" id="authPasswordInput" class="input" minlength="6" autocomplete="'+(signup?'new-password':'current-password')+'" required placeholder="'+(signup?'Create a password (6+ characters)':'Enter your password')+'"><button class="btn btn-primary nexora-auth-submit" type="submit">'+(signup?'Create account':'Sign in')+' <span>→</span></button></form><div class="nexora-auth-divider"><span>OR CONTINUE WITH</span></div><button class="btn nexora-auth-google" onclick="signInWithGoogle()"><span class="nexora-google-g">G</span> Continue with Google</button><div class="nexora-auth-links"><button class="text-btn" onclick="openAuthDialog(&quot;'+(signup?'signin':'signup')+'&quot;)">'+(signup?'Already have an account? Sign in':'Create an account')+'</button>'+(signup?'':'<button class="text-btn" onclick="sendPasswordReset()">Forgot password?</button>')+'</div><p class="nexora-auth-footnote">'+(signup?'We will send a 6-digit verification code to your email.':'Your guest progress stays on this device until you sign in.')+'</p></div></div>';
@@ -3055,6 +3104,7 @@
         return;
       }
       currentUser = session.user;
+      hideNexoraEntryGate();
       closeModal();
       renderSettings();
       if (typeof window.NEXORA_MOUNT_QUIZ === "function") {
@@ -3077,6 +3127,7 @@
       }
       if (data?.session?.user) {
         currentUser = data.session.user;
+        hideNexoraEntryGate();
         window.nexoraPendingSignup = null;
         closeModal();
         document.getElementById("appModalContent").classList.remove("nexora-auth-modal");
