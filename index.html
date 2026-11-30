@@ -3186,7 +3186,6 @@
     }
 
     function openNovaAssistant() {
-      novaMessages = [];
       const todayMins = state.study.history.filter(s => s.date === todayStr()).reduce((a, b) => a + (b.minutes || 0), 0);
       openModal(`
         <section class="nova-panel">
