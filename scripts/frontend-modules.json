@@ -8,8 +8,15 @@
   "modules": [
     {
       "path": "assets/nexora-core.js",
-      "role": "Shared state, Supabase client, storage helpers, theme and navigation",
+      "role": "Shared state, Supabase client, storage helpers and theme",
       "requires": []
+    },
+    {
+      "path": "assets/nexora-navigation.js",
+      "role": "Drawer, route registry and view navigation",
+      "requires": [
+        "core"
+      ]
     },
     {
       "path": "assets/nexora-tracking.js",
@@ -69,10 +76,25 @@
       ]
     },
     {
-      "path": "assets/nexora-account.js",
-      "role": "Settings, authentication and guest-data merge",
+      "path": "assets/nexora-auth.js",
+      "role": "Email, Google, OTP, password recovery and session sign-out",
       "requires": [
         "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-account.js",
+      "role": "Profile and account settings",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-backup.js",
+      "role": "Local/cloud backup, restore and safe guest-data merge",
+      "requires": [
+        "core",
+        "account"
       ]
     },
     {
