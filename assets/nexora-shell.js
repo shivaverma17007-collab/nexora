@@ -20,12 +20,10 @@
   ];
   function addPageIntros(){
     const pages={
-      tracking:["YOUR SYSTEMS","Track what moves you forward.","Keep every goal visible, simple and actionable."],
       flow:["FIND YOUR FLOW","Sound for the moment you need.","Choose a soundscape, settle in and let the session unfold."],
       hydration:["A SMALL DAILY RITUAL","Stay in balance.","Log water as you go and follow your own daily target."],
       social:["GROW TOGETHER","A community built around progress.","Share meaningful milestones, find fellow learners and exchange feedback."],
       leaderboard:["CONSISTENCY, CELEBRATED","Every small step counts.","Recognize the effort behind your progress."],
-      analytics:["LOOK BACK. MOVE FORWARD.","Your progress, clearly.","See the patterns behind your study, habits and daily effort."],
       quizzes:["PRACTICE WITH PURPOSE","Prepare with intention.","Choose an exam, focus your practice and learn from every attempt."],
       journal:["A MOMENT FOR YOU","Write. Reflect. Grow.","A private space to notice what is changing."],
       settings:["YOUR NEXORA SPACE","Profile, account and preferences.","Manage your details, sign-in, appearance and personal data."]
