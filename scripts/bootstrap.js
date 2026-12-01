@@ -20,6 +20,7 @@ const FEATURE_SCRIPTS = [
   "./assets/nexora-hydration.js",
   "./assets/nexora-community.js",
   "./assets/nexora-insights.js",
+  "./assets/nexora-auth.js",
   "./assets/nexora-account.js",
   "./assets/nexora-nova.js",
   "./assets/nexora-init.js",
