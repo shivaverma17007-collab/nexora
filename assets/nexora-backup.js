@@ -95,7 +95,12 @@ function promptSafeGuestMerge() {
         .eq("user_id", currentUser.id)
         .maybeSingle();
       if (verification.error) throw verification.error;
-      if (!verification.data?.updated_at || JSON.stringify(verification.data.data) !== JSON.stringify(payload)) {
+      const canonical = value => Array.isArray(value)
+        ? "[" + value.map(canonical).join(",") + "]"
+        : value && typeof value === "object"
+          ? "{" + Object.keys(value).sort().map(key => JSON.stringify(key) + ":" + canonical(value[key])).join(",") + "}"
+          : JSON.stringify(value);
+      if (!verification.data?.updated_at || canonical(verification.data.data) !== canonical(payload)) {
         throw new Error("Backup write could not be verified against the saved payload.");
       }
     }
