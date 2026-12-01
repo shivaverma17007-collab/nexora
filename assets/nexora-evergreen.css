@@ -526,3 +526,80 @@ body.nx-mini-dismissed .app-shell{padding-bottom:calc(92px + var(--nx-safe-botto
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+
+/* Brand consistency + focused NOVA and quiz workspaces */
+.nexora-auth-mark{
+  color:transparent!important;font-size:0!important;
+  background:#173f2c url("./nexora-premium-logo.svg") center/contain no-repeat!important;
+  border:1px solid rgba(237,241,217,.2)!important;
+}
+#appModalContent.nova-modal-content{
+  background:var(--bg-card-strong)!important;color:var(--text-primary)!important;
+  border:1px solid var(--border-subtle)!important;
+}
+.nova-panel{
+  min-height:430px!important;max-height:min(86dvh,780px)!important;
+  color:var(--text-primary)!important;background:transparent!important;
+}
+.nova-header{border-bottom:1px solid var(--border-subtle)!important}
+.nova-mark{
+  background:#e8eee3!important;color:#285d3d!important;
+  box-shadow:none!important;border:1px solid #d7e1d2!important;
+}
+.nova-title{color:var(--text-primary)!important}
+.nova-title span{color:var(--accent-secondary)!important}
+.nova-subtitle,.nova-context,.nova-disclaimer{color:var(--text-muted)!important}
+.nova-close{background:var(--bg-input)!important;color:var(--text-secondary)!important}
+.nova-chat{
+  min-height:210px!important;max-height:50dvh!important;overflow:auto!important;
+  background:var(--bg-input)!important;border:1px solid var(--border-subtle)!important;
+  color:var(--text-primary)!important;border-radius:17px!important;
+}
+.nova-chat:empty:after{color:var(--text-muted)!important}
+.nova-composer{
+  background:var(--bg-input)!important;border:1px solid var(--border-subtle)!important;
+  border-radius:16px!important;
+}
+.nova-composer textarea{color:var(--text-primary)!important}
+.nova-send{background:#1d5a3d!important;color:#fff!important}
+.nova-live-dot{background:#5f9a6b!important;box-shadow:none!important}
+html[data-theme="dark"] .nova-mark{background:#2b4332!important;color:#dbe8d1!important;border-color:#405b45!important}
+html[data-theme="dark"] .nova-send{background:#8eae7d!important;color:#15251b!important}
+.nova-table th{background:var(--bg-input)!important;color:var(--text-primary)!important}
+.nova-formula{background:var(--bg-input)!important;color:var(--text-primary)!important}
+
+/* Quiz engine */
+#nqv2{
+  margin-top:12px!important;padding:0!important;border:0!important;
+  background:transparent!important;color:var(--text-primary)!important;
+  box-shadow:none!important;
+}
+#nqv2>h3{font:800 19px "Plus Jakarta Sans",sans-serif!important;color:var(--text-primary)!important;margin:0 0 6px!important}
+#nqv2 #nqmsg{padding:10px 12px!important;border:1px solid var(--border-subtle)!important;border-radius:13px!important;background:var(--bg-input)!important}
+#nqv2 label{display:grid!important;gap:6px!important;color:var(--text-secondary)!important;font-size:11px!important;font-weight:750!important}
+#nqv2 input,#nqv2 select{width:100%!important}
+#nqv2 select[multiple]{min-height:105px!important}
+#nqv2 button:disabled{opacity:.42!important;cursor:not-allowed!important;transform:none!important}
+#nqv2 #nqsetup{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:16px!important;border:1px solid var(--border-subtle)!important;border-radius:19px!important;background:var(--bg-card)!important}
+#nqv2 #nqsetup label:nth-last-child(3),#nqv2 #nqsetup #nqstart{grid-column:1/-1}
+#nqv2 #nqrun,#nqv2 #nqresult{margin-top:14px!important;padding:16px!important;border:1px solid var(--border-subtle)!important;border-radius:19px!important;background:var(--bg-card)!important}
+#nqv2 #nqq{font-size:17px!important;line-height:1.55!important;color:var(--text-primary)!important;margin:10px 0 14px!important}
+#nqv2 #nqopts{gap:8px!important}
+#nqv2 #nqopts button{
+  min-height:48px!important;padding:12px 14px!important;border:1px solid var(--border-subtle)!important;
+  border-radius:13px!important;background:var(--bg-input)!important;color:var(--text-primary)!important;
+  font-size:12px!important;line-height:1.5!important;
+}
+#nqv2 #nqpalette{display:flex!important;gap:6px!important;flex-wrap:wrap!important}
+#nqv2 #nqpalette .chip{min-width:36px!important;text-align:center!important}
+#nqv2 #nqfeedback{min-height:20px!important;margin:8px 0!important}
+#nqv2 #nqresult h2{color:var(--text-primary)!important}
+#nqv2 #nqresult .stat-tile{background:var(--bg-input)!important}
+#nqv2 .stat-tile b{font:800 20px "Plus Jakarta Sans",sans-serif!important;color:var(--text-primary)!important}
+#nqv2 input[type="range"]{accent-color:var(--accent-primary)!important}
+@media(max-width:540px){
+  #nqv2 #nqsetup{grid-template-columns:1fr!important;padding:13px!important}
+  #nqv2 #nqsetup label:nth-last-child(3),#nqv2 #nqsetup #nqstart{grid-column:auto}
+  #nqv2 #nqrun,#nqv2 #nqresult{padding:12px!important}
+}
