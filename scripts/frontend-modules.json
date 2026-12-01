@@ -10,6 +10,13 @@
       "requires": []
     },
     {
+      "path": "assets/nexora-syllabus.js",
+      "role": "Subject and chapter syllabus tracker stored in existing app state and backups",
+      "requires": [
+        "core"
+      ]
+    },
+    {
       "path": "assets/nexora-navigation.js",
       "role": "Drawer, route registry and view navigation",
       "requires": [

@@ -8,6 +8,7 @@
    ===================================================================== */
 const MODULES = [
   { id: "home", label: "Home — My Trackers", icon: "🏠" },
+  { id: "syllabus", label: "Syllabus Tracker", icon: "📚" },
   { id: "tracking", label: "All Trackers (Sprint/Freestyle)", icon: "🎯" },
   { id: "discipline", label: "Discipline Sanctuary", icon: "🏹" },
   { id: "study", label: "Study Space & Timer", icon: "📖" },
@@ -57,6 +58,7 @@ function navigateTo(viewId) {
   });
 
   if (viewId === "home") renderHomeTrackers();
+  if (viewId === "syllabus" && typeof window.renderSyllabus === "function") window.renderSyllabus();
   if (viewId === "tracking") renderAllTrackers();
   if (viewId === "discipline") renderDiscipline();
   if (viewId === "study") renderStudy();

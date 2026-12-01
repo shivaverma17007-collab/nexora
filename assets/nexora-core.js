@@ -79,6 +79,7 @@
       },
       meditationSessions: [],
       journals: [],
+      syllabus: { subjects: ["Mathematics", "English", "Reasoning", "GK / GS", "Shorthand & Typing"].map(name => ({ id: "subject-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, chapters: [] })) },
       quizHistory: [],
       flow: {
         favorites: [],
@@ -102,7 +103,12 @@
           discipline: { ...DEFAULT_STATE.discipline, ...(parsed.discipline || {}) },
           study: { ...DEFAULT_STATE.study, ...(parsed.study || {}) },
           hydration: { ...DEFAULT_STATE.hydration, ...(parsed.hydration || {}) },
-          flow: { ...DEFAULT_STATE.flow, ...(parsed.flow || {}) }
+          flow: { ...DEFAULT_STATE.flow, ...(parsed.flow || {}) },
+          syllabus: {
+            ...DEFAULT_STATE.syllabus,
+            ...(parsed.syllabus || {}),
+            subjects: Array.isArray(parsed.syllabus?.subjects) ? parsed.syllabus.subjects : DEFAULT_STATE.syllabus.subjects
+          }
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
