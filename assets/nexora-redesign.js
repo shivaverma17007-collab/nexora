@@ -101,7 +101,7 @@
     actions.innerHTML = [
       '<button type="button" class="nx-action-tile" data-nx-action="focus"><span class="nx-action-icon">◷</span><span class="nx-action-label">Start focus</span></button>',
       '<button type="button" class="nx-action-tile" data-nx-action="tracker"><span class="nx-action-icon">＋</span><span class="nx-action-label">New tracker</span></button>',
-      '<button type="button" class="nx-action-tile" data-nx-action="water"><span class="nx-action-icon">♢</span><span class="nx-action-label">Log 250 ml</span></button>',
+      '<button type="button" class="nx-action-tile" data-nx-action="syllabus"><span class="nx-action-icon">▤</span><span class="nx-action-label">Syllabus</span></button>',
       '<button type="button" class="nx-action-tile" data-nx-action="journal"><span class="nx-action-icon">✎</span><span class="nx-action-label">Journal</span></button>'
     ].join("");
     actions.querySelectorAll("[data-nx-action]").forEach(function(button) {
@@ -109,7 +109,7 @@
         const action = button.getAttribute("data-nx-action");
         if (action === "focus" && window.navigateTo) window.navigateTo("study");
         if (action === "tracker" && window.openCreateTrackerModal) window.openCreateTrackerModal();
-        if (action === "water" && window.logWater) window.logWater(250);
+        if (action === "syllabus" && window.navigateTo) window.navigateTo("syllabus");
         if (action === "journal" && window.navigateTo) window.navigateTo("journal");
       });
     });
