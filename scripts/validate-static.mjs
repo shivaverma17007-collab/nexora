@@ -75,7 +75,7 @@ const core = sw.match(/const CORE = \[([\s\S]*?)\];/);
 if (!core) errors.push("sw.js: CORE asset list not found");
 else {
   for (const match of core[1].matchAll(/["']([^"']+)["']/g)) {
-    const asset = match[1].replace(/^[.][/], "");
+    const asset = match[1].startsWith("./") ? match[1].slice(2) : match[1];
     if (!exists(asset)) errors.push(`Service-worker precache asset missing: ${asset}`);
   }
 }
