@@ -1,5 +1,5 @@
 /* NEXORA Rebuild v2 — versioned PWA cache */
-const CACHE = "nexora-evergreen-v1-20261201";
+const CACHE = "nexora-evergreen-v2-20261201";
 const CORE = [
   "./",
   "./index.html",
@@ -14,6 +14,12 @@ const CORE = [
   "./assets/nexora-evergreen.js",
   "./assets/nexora-welcome-art.svg",
   "./assets/nexora-quiz-v2.js",
+  "./assets/tracker-study.svg",
+  "./assets/tracker-fitness.svg",
+  "./assets/tracker-hydration.svg",
+  "./assets/tracker-mindfulness.svg",
+  "./assets/tracker-sleep.svg",
+  "./assets/tracker-reading.svg",
   "./nexora-premium-logo.svg",
   "./icon-192.png",
   "./icon-512.png",
