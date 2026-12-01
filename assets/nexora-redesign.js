@@ -138,26 +138,36 @@
     button.setAttribute("aria-label","Open Help & Guides");
     button.textContent = "?";
     button.addEventListener("click", function() { window.navigateTo && window.navigateTo("help"); });
-    const theme = $("quickThemeBtn");
-    right.insertBefore(button, theme || right.firstChild);
+    const streak = right.querySelector(".streak-pill");
+    if (streak && streak.nextSibling) right.insertBefore(button, streak.nextSibling);
+    else right.appendChild(button);
   }
 
   function enhanceHome() {
     const home = $("view-home");
-    if (!home || home.querySelector(".nx-today-intro")) return;
-    const intro = document.createElement("div");
-    intro.className = "nx-today-intro";
-    intro.innerHTML = '<div><span class="nx-today-kicker">YOUR DAY · NEXORA</span><h1>Today, with intention.</h1><p>One clear next step is enough to build momentum.</p></div><div class="nx-today-date" id="nxTodayDate"></div>';
-    home.insertBefore(intro, home.firstChild);
-    $("nxTodayDate").textContent = localDate();
-
-    const taskTile = $("statTodayTasks")?.closest(".stat-tile");
-    if (taskTile) {
-      const label = taskTile.querySelector(".stat-lbl");
-      if (label) label.textContent = "Tracker tasks";
+    if (!home || home.querySelector(".nx-today-progress")) return;
+    const heroContent = home.querySelector(".scene-hero-content");
+    if (heroContent && !$("nxTodayDate")) {
+      const date = document.createElement("span");
+      date.className = "nx-today-date";
+      date.id = "nxTodayDate";
+      date.textContent = localDate();
+      const quote = heroContent.querySelector("#dailyQuoteText");
+      if (quote) quote.insertAdjacentElement("beforebegin", date);
+      else heroContent.appendChild(date);
     }
     const stats = home.querySelector(".grid-4");
-    if (stats) stats.setAttribute("aria-label","Your daily overview");
+    if (stats) stats.setAttribute("aria-label", "Your daily overview");
+    const taskTile = $("statTodayTasks")?.closest(".stat-tile");
+    if (taskTile) { const label = taskTile.querySelector(".stat-lbl"); if (label) label.textContent = "Tracker tasks"; }
+
+    const progress = document.createElement("section");
+    progress.className = "nx-today-progress";
+    progress.setAttribute("aria-label", "Today tracker progress");
+    progress.innerHTML = '<div class="nx-today-ring" role="img" aria-label="Percentage of tracker tasks completed today"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="nx-ring-track" cx="50" cy="50" r="40"></circle><circle class="nx-ring-value" id="nxTodayRingProgress" cx="50" cy="50" r="40"></circle></svg><div class="nx-today-ring-center"><strong id="nxTodayPercent">0%</strong><span>complete</span></div></div><div class="nx-today-progress-copy"><span>TODAY’S MOMENTUM</span><h3 id="nxTodayTaskCount">0 of 0 tasks</h3><p id="nxTodayProgressMessage">Create a small plan and begin with one clear action.</p></div>';
+    const hero = home.querySelector(".scene-hero");
+    if (hero) hero.insertAdjacentElement("afterend", progress);
+    else home.insertBefore(progress, home.firstChild);
 
     const actions = document.createElement("div");
     actions.className = "nx-quick-actions";
@@ -177,7 +187,7 @@
       });
     });
     if (stats) stats.insertAdjacentElement("afterend", actions);
-    else intro.insertAdjacentElement("afterend", actions);
+    else progress.insertAdjacentElement("afterend", actions);
 
     const next = document.createElement("div");
     next.className = "nx-next-step";
@@ -187,13 +197,21 @@
     actions.insertAdjacentElement("afterend", next);
     updateHomeSummary();
   }
-
   function updateHomeSummary() {
     const panel = $("nxTodayNextStep");
-    if (!panel) return;
     const parts = ($("statTodayTasks")?.textContent || "0/0").split("/");
-    const done = Math.max(0, parseInt(parts[0],10) || 0);
-    const total = Math.max(0, parseInt(parts[1],10) || 0);
+    const done = Math.max(0, parseInt(parts[0], 10) || 0);
+    const total = Math.max(0, parseInt(parts[1], 10) || 0);
+    const percent = total ? Math.max(0, Math.min(100, Math.round(done / total * 100))) : 0;
+    const ring = $("nxTodayRingProgress");
+    if (ring) ring.style.strokeDashoffset = String(251.33 * (1 - percent / 100));
+    const percentLabel = $("nxTodayPercent");
+    if (percentLabel) percentLabel.textContent = percent + "%";
+    const taskCount = $("nxTodayTaskCount");
+    if (taskCount) taskCount.textContent = total ? done + " of " + total + " tasks" : "No tasks planned yet";
+    const progressMessage = $("nxTodayProgressMessage");
+    if (progressMessage) progressMessage.textContent = !total ? "Create a small plan and begin with one clear action." : done === total ? "Everything on today’s tracker list is complete. Keep the momentum gentle." : "A steady next step is enough. You have " + (total - done) + " tasks left today.";
+    if (!panel) return;
     const focus = $("statFocusToday")?.textContent || "0m";
     const title = panel.querySelector("strong");
     const copy = panel.querySelector("p");
@@ -216,7 +234,6 @@
       button.onclick = function() { window.navigateTo && window.navigateTo("study"); };
     }
   }
-
   function enhanceProgress() {
     const section = $("view-analytics");
     if (!section || section.querySelector(".nx-progress-intro")) return;
@@ -356,7 +373,6 @@
   function boot() {
     addHelpView();
     renderHelpDrawerItem();
-    groupDrawer();
     addTopHelpButton();
     enhanceHome();
     enhanceProgress();

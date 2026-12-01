@@ -22,7 +22,7 @@
     } catch (e) { console.warn("Supabase init skipped:", e); }
     window.nexoraSupabase = sb;
 
-    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const todayStr = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
 
     const DEFAULT_STATE = {
       profile: { name: "Seeker", goal: "SSC CGL — MEA ASO", theme: "light" },
@@ -165,7 +165,8 @@
       showToast("Theme updated: " + mode.toUpperCase());
     }
 
-    document.getElementById("quickThemeBtn").addEventListener("click", () => {
+    const quickThemeBtn = document.getElementById("quickThemeBtn");
+    if (quickThemeBtn) quickThemeBtn.addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
       setThemeMode(cur === "dark" ? "light" : "dark");
     });

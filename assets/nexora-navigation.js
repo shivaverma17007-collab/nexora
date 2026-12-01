@@ -41,7 +41,8 @@ function closeDrawer() {
   document.getElementById("menuPanel").classList.remove("open");
 }
 document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-document.getElementById("topAccountBtn").addEventListener("click", () => navigateTo("settings"));
+const topAccountBtn = document.getElementById("topAccountBtn");
+if (topAccountBtn) topAccountBtn.addEventListener("click", () => navigateTo("settings"));
 
 function navigateTo(viewId) {
   document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
