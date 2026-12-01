@@ -13,17 +13,66 @@
   </div>
 
   <section class="nexora-entry-gate open" id="nexoraEntryGate" aria-label="Welcome to NEXORA">
-    <div class="nexora-entry-panel">
-      <div class="nexora-entry-brand"><span class="nexora-entry-mark" aria-hidden="true">N</span><span>NEXORA</span></div>
-      <span class="nexora-entry-eyebrow">A space to become your next self</span>
-      <h1>Grow with purpose.</h1>
-      <p>Build discipline, find focus, study with intention and make room for mindful moments.</p>
-      <div class="nexora-entry-actions">
-        <button class="btn btn-primary" type="button" data-nx-click="nx-handler-0">Sign in to NEXORA <span>→</span></button>
-        <button class="btn" type="button" data-nx-click="nx-handler-1">Create an account</button>
-        <button class="btn nexora-entry-explore" type="button" data-nx-click="nx-handler-2">Explore without signing in</button>
+    <div class="nexora-entry-panel nx-entry-panel">
+      <div class="nx-entry-art" aria-hidden="true">
+        <svg viewBox="0 0 430 860" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="nxEntrySky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#061710"/>
+              <stop offset=".34" stop-color="#123b2b"/>
+              <stop offset=".56" stop-color="#b97843"/>
+              <stop offset=".69" stop-color="#f0c47c"/>
+              <stop offset="1" stop-color="#07160f"/>
+            </linearGradient>
+            <radialGradient id="nxEntrySun" cx=".5" cy=".55" r=".44">
+              <stop offset="0" stop-color="#fff1c8" stop-opacity=".95"/>
+              <stop offset=".42" stop-color="#e6a83a" stop-opacity=".4"/>
+              <stop offset="1" stop-color="#e6a83a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="nxEntryRidge" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#244b38"/>
+              <stop offset="1" stop-color="#07150e"/>
+            </linearGradient>
+          </defs>
+          <rect width="430" height="860" fill="url(#nxEntrySky)"/>
+          <circle cx="215" cy="470" r="190" fill="url(#nxEntrySun)"/>
+          <path d="M-25 500 56 397 125 447 215 359 305 435 382 387 455 475V650H-25Z" fill="#1c4331" opacity=".92"/>
+          <path d="M-20 550 95 453 195 518 300 455 450 540V860H-20Z" fill="url(#nxEntryRidge)"/>
+          <path d="M105 860 133 575Q215 538 298 575L338 860Z" fill="#06130c"/>
+          <g transform="translate(203 516)" fill="#081811">
+            <circle cx="12" cy="7" r="5"/>
+            <path d="M5 15Q12 10 19 15L22 34H2Z"/>
+            <path d="M7 32 2 56H9L14 36 22 56H29L21 31Z"/>
+          </g>
+          <path d="M0 592Q215 548 430 592V860H0Z" fill="#06120d" opacity=".76"/>
+        </svg>
       </div>
-      <span class="nexora-entry-note">Guest progress stays on this device. Sign in whenever you're ready to sync.</span>
+      <div class="nx-entry-brand-wrap">
+        <div class="nexora-entry-brand nx-entry-brand">
+          <span class="nexora-entry-mark" aria-hidden="true">N</span>
+          <span>NEXORA</span>
+        </div>
+        <span class="nexora-entry-eyebrow">A SPACE TO BECOME YOUR NEXT SELF</span>
+      </div>
+      <div class="nx-entry-content">
+        <div class="nx-entry-message">
+          <h1>Your next chapter<br>starts here.</h1>
+          <p>Build discipline. Find focus. Become your best self.</p>
+        </div>
+        <div class="nexora-entry-actions nx-entry-actions">
+          <button class="btn nx-entry-google" type="button" onclick="signInWithGoogle()">
+            <span class="nx-google-mark" aria-hidden="true">G</span> Continue with Google
+          </button>
+          <button class="btn btn-primary nx-entry-email" type="button" data-nx-click="nx-handler-0">
+            Sign in with Email <span aria-hidden="true">→</span>
+          </button>
+          <button class="btn nx-entry-signup" type="button" data-nx-click="nx-handler-1">
+            Create an Account
+          </button>
+          <button class="nx-entry-guest" type="button" data-nx-click="nx-handler-2">Explore as Guest</button>
+        </div>
+        <p class="nexora-entry-note nx-entry-note">Guest progress stays on this device until you choose to sync.</p>
+      </div>
     </div>
   </section>
 
