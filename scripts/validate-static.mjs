@@ -70,15 +70,13 @@ for (const file of [
 
 for (const file of [
   "assets/nexora-core.css",
-  "assets/nexora-polish.css",
-  "assets/nexora-redesign.css",
-  "assets/nexora-evergreen.css",
+  "assets/nexora-inline-extracted.css",
   "assets/nexora-studio.css"
 ]) {
   const css = read(file);
   checkCss(file, css);
   for (const match of css.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/gi)) {
-    checkLocalReference("index.html", match[1]);
+    checkLocalReference(file, match[1]);
   }
 }
 
