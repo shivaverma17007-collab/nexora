@@ -31,7 +31,7 @@
   function syncNavigation(viewId) {
     const nav = document.querySelector(".bottom-nav");
     if (!nav) return;
-    let active = viewId === "analytics" ? "analytics" : viewId === "tracking" ? "tracking" : viewId === "home" ? "home" : null;
+    let active = ["home","analytics","quizzes","social","flow"].includes(viewId) ? viewId : null;
     nav.querySelectorAll(".nav-tab").forEach(function(button) {
       const selected = button.getAttribute("data-nav") === active;
       button.classList.toggle("active", selected);
@@ -354,7 +354,6 @@
   }
 
   function boot() {
-    buildNavigation();
     addHelpView();
     renderHelpDrawerItem();
     groupDrawer();
