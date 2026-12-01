@@ -95,6 +95,9 @@ for (const file of new Set(runtimeFeatureScripts)) {
   if (!exists(file)) errors.push("Missing runtime script: " + file);
   else checkJs(file, read(file));
 }
+// Classic scripts share one global lexical scope in the browser. Compile them together to catch duplicate top-level let/const/class declarations that per-file syntax checks cannot detect.
+try { new vm.Script(runtimeFeatureScripts.map(read).join("\n;\n"), { filename: "combined-runtime-classic-scripts.js" }); }
+catch (error) { errors.push("Combined runtime script scope: " + error.message); }
 const sw = read("sw.js");
 checkJs("sw.js", sw);
 
