@@ -51,3 +51,24 @@ function navigateTo(viewId) {
   document.querySelectorAll(".nav-tab").forEach(tab => {
     tab.classList.toggle("active", tab.getAttribute("data-nav") === viewId);
   });
+  document.querySelectorAll(".drawer-item").forEach(item => {
+    item.classList.toggle("active", item.getAttribute("data-drawer") === viewId);
+  });
+
+  if (viewId === "home") renderHomeTrackers();
+  if (viewId === "tracking") renderAllTrackers();
+  if (viewId === "discipline") renderDiscipline();
+  if (viewId === "study") renderStudy();
+  if (viewId === "mindful") renderMindful();
+  if (viewId === "flow") renderFlowTracks();
+  if (viewId === "hydration") renderHydration();
+  if (viewId === "analytics") renderAnalytics();
+  if (viewId === "quizzes") {
+    if (typeof window.NEXORA_MOUNT_QUIZ === "function") window.NEXORA_MOUNT_QUIZ();
+  }
+  if (viewId === "journal") renderJournal();
+  if (viewId === "leaderboard") renderLeaderboard();
+  if (viewId === "social") loadSocialFeed();
+  if (viewId === "settings") renderSettings();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
