@@ -20,6 +20,7 @@ const CORE = [
   "./assets/nexora-nova.js",
   "./assets/nexora-init.js",
   "./assets/nexora-polish.js",
+  "./assets/nexora-redesign.js",
   "./assets/nexora-quiz-v2.js",
   "./assets/nexora-inline-extracted.js",
   "./assets/nexora-shell.js",
