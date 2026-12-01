@@ -1,5 +1,5 @@
 /* NEXORA Rebuild v2 — versioned PWA cache */
-const CACHE = "nexora-gemini-reference-v2-20261201";
+const CACHE = "nexora-gemini-reference-v3-20261201";
 const CORE = [
   "./",
   "./index.html",
