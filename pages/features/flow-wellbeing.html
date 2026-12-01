@@ -1,0 +1,112 @@
+    <section id="view-flow" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">NEXORA Flow · audio sanctuary</div>
+            <div class="card-sub">6 Curated Categories • HoliznaCC0 (CC0) &amp; Purrple Cat (CC BY 4.0) + Local MP3 Loader</div>
+          </div>
+          <div data-nx-style="nx-inline-style-33">
+            <label class="btn btn-sm" data-nx-style="nx-inline-style-34">
+              + Load Local MP3
+              <input type="file" id="localMp3Input" accept="audio/mp3,audio/*" multiple data-nx-style="nx-inline-style-35" data-nx-change="nx-handler-51" />
+            </label>
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-52">⛶ Full-Screen Player</button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Tabs -->
+        <div class="grid-2" data-nx-style="nx-inline-style-36">
+          <input type="text" id="flowSearchInput" class="input" placeholder="Search tracks, artists, or moods..." data-nx-input="nx-handler-53" />
+          <div data-nx-style="nx-inline-style-37">
+            <button class="chip active" id="flowTabAll" data-nx-click="nx-handler-54">All Tracks</button>
+            <button class="chip" id="flowTabFav" data-nx-click="nx-handler-55">♥ Favorites</button>
+            <button class="chip" id="flowTabRecent" data-nx-click="nx-handler-56">🕒 Recently Played</button>
+            <button class="chip" id="flowTabPlaylists" data-nx-click="nx-handler-57">📑 Playlists</button>
+          </div>
+        </div>
+
+        <!-- 6 Categories -->
+        <div class="chip-row" id="flowCategoryChips">
+          <button class="chip active" data-nx-click="nx-handler-58">All 6 Categories</button>
+          <button class="chip" data-nx-click="nx-handler-59">1. Deep Focus</button>
+          <button class="chip" data-nx-click="nx-handler-60">2. Lo-Fi / Relax &amp; Break</button>
+          <button class="chip" data-nx-click="nx-handler-61">3. Study Ambience</button>
+          <button class="chip" data-nx-click="nx-handler-62">4. Nature Sounds</button>
+          <button class="chip" data-nx-click="nx-handler-63">5. Meditation</button>
+          <button class="chip" data-nx-click="nx-handler-64">6. Sleep &amp; Dreamscape</button>
+        </div>
+
+        <!-- Playback Controls Bar -->
+        <div data-nx-style="nx-inline-style-38">
+          <div data-nx-style="nx-inline-style-39">
+            <div>
+              <div data-nx-style="nx-inline-style-40" id="flowCurrentTitle">Select a track to begin</div>
+              <div class="card-sub" id="flowCurrentMeta">HTML5 Audio • CC0 / CC BY 4.0 Verified</div>
+            </div>
+            <div data-nx-style="nx-inline-style-41">
+              <button class="btn btn-sm" id="shuffleBtn" data-nx-click="nx-handler-65" title="Shuffle">🔀 Off</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-66" title="Previous">⏮</button>
+              <button class="btn btn-primary btn-sm" id="flowPlayPauseBtn" data-nx-click="nx-handler-32">▶ Play</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-67" title="Next">⏭</button>
+              <button class="btn btn-sm" id="repeatBtn" data-nx-click="nx-handler-68" title="Repeat">🔁 Off</button>
+              <select id="sleepTimerSelect" class="select" data-nx-style="nx-inline-style-42" data-nx-change="nx-handler-69">
+                <option value="0">Sleep Timer: Off</option>
+                <option value="15">Sleep: 15 min</option>
+                <option value="30">Sleep: 30 min</option>
+                <option value="45">Sleep: 45 min</option>
+                <option value="60">Sleep: 60 min</option>
+              </select>
+            </div>
+          </div>
+          <div data-nx-style="nx-inline-style-43">
+            <span class="card-sub" id="audioCurrentTime">0:00</span>
+            <input type="range" id="audioSeekBar" min="0" max="100" value="0" data-nx-style="nx-inline-style-44" data-nx-input="nx-handler-70" />
+            <span class="card-sub" id="audioDuration">0:00</span>
+            <span data-nx-style="nx-inline-style-45">🔊</span>
+            <input type="range" id="audioVolumeBar" min="0" max="100" value="85" data-nx-style="nx-inline-style-46" data-nx-input="nx-handler-71" />
+          </div>
+        </div>
+
+        <div id="flowTracksContainer"></div>
+      </div>
+    </section>
+
+    <!-- 7. HYDRATION -->
+    <section id="view-hydration" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Hydration tracker</div>
+            <div class="card-sub">Daily water intake goals &amp; 7-day history</div>
+          </div>
+          <button class="btn btn-sm" data-nx-click="nx-handler-72">Edit Daily Goal</button>
+        </div>
+        <div class="grid-3" data-nx-style="nx-inline-style-47">
+          <div class="stat-tile">
+            <div class="stat-lbl">Today's Intake</div>
+            <div class="stat-val" id="hydroTodayVal">0 ml</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-lbl">Daily Target</div>
+            <div class="stat-val" id="hydroGoalVal">3000 ml</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-lbl">Completion</div>
+            <div class="stat-val" id="hydroPctVal">0%</div>
+          </div>
+        </div>
+        <div class="progress-track" data-nx-style="nx-inline-style-48">
+          <div class="progress-fill" id="hydroProgressBar" data-nx-style="nx-inline-style-49"></div>
+        </div>
+        <div data-nx-style="nx-inline-style-50">
+          <button class="btn btn-primary" data-nx-click="nx-handler-7">+ 250 ml (Glass)</button>
+          <button class="btn btn-primary" data-nx-click="nx-handler-8">+ 500 ml (Bottle)</button>
+          <button class="btn" data-nx-click="nx-handler-73">+ 750 ml (Flask)</button>
+          <button class="btn btn-danger btn-sm" data-nx-click="nx-handler-74">Reset Today</button>
+        </div>
+        <div class="card-title" data-nx-style="nx-inline-style-51">7-Day Hydration History</div>
+        <div id="hydrationHistoryBars"></div>
+      </div>
+    </section>
+
+    <!-- 8. SOCIAL & COMMUNITY -->
