@@ -11,6 +11,7 @@ const SHELL_PARTS = [
 ];
 const FEATURE_SCRIPTS = [
   "./assets/nexora-core.js",
+  "./assets/nexora-navigation.js",
   "./assets/nexora-tracking.js",
   "./assets/nexora-discipline.js",
   "./assets/nexora-study.js",
