@@ -91,11 +91,13 @@ function promptSafeGuestMerge() {
       }, { onConflict: "user_id" });
       if (error) throw error;
       const verification = await sb.from("nexora_user_data")
-        .select("updated_at")
+        .select("data,updated_at")
         .eq("user_id", currentUser.id)
         .maybeSingle();
       if (verification.error) throw verification.error;
-      if (!verification.data?.updated_at) throw new Error("Backup write could not be verified.");
+      if (!verification.data?.updated_at || JSON.stringify(verification.data.data) !== JSON.stringify(payload)) {
+        throw new Error("Backup write could not be verified against the saved payload.");
+      }
     }
 
     async function executeSafeCloudMerge(mergeWithCloud) {
