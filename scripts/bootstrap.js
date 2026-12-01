@@ -30,7 +30,7 @@ const FEATURE_SCRIPTS = [
 ];
 
 function showBootError(message) {
-  document.body.innerHTML = `<main style="max-width:680px;margin:12vh auto;padding:24px;font:16px/1.6 system-ui;color:#20242a"><h1>NEXORA could not start</h1><p>${message}</p><p>Your locally saved data has not been changed. Reload the page or check your connection.</p></main>`;
+  document.body.innerHTML = `<main class="nx-boot-error"><h1>NEXORA could not start</h1><p>${message}</p><p>Your locally saved data has not been changed. Reload the page or check your connection.</p></main>`;
 }
 
 function loadClassicScript(path) {
