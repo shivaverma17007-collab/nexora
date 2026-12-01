@@ -78,7 +78,7 @@ for (const file of new Set(runtimeFeatureScripts)) {
   if (!exists(file)) errors.push("Missing runtime script: " + file);
   else checkJs(file, read(file));
 }
-checkJs("sw.js", sw = read("sw.js"));
+checkJs("sw.js", sw);
 
 for (const file of [
   "assets/nexora-core.css",
