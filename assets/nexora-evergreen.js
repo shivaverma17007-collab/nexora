@@ -8,12 +8,11 @@
   const $ = (id) => document.getElementById(id);
   const navItems = [
     {key:"home",label:"Home",path:"M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9 21v-6h6v6"},
-    {key:"progress",label:"Progress",path:"M3 18.5 8.5 13l3.5 3.5L21 7.5M15 7.5h6v6"},
-    {key:"quiz",label:"Quiz",path:"M5 3.5h14a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5zM8 8h8M8 12h8M8 16h5"},
-    {key:"social",label:"Social",path:"M16 20.5v-1.7a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1.7M9.5 10.8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM17 4.2a3.5 3.5 0 0 1 0 6.8M21 20.5v-1.7a4 4 0 0 0-3-3.9"},
-    {key:"flow",label:"Flow",path:"M8 5v14l11-7z"}
+    {key:"tracking",label:"Trackers",path:"M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l6-6"},
+    {key:"study",label:"Study",path:"M12 8v4l2.5 1.5M9 2h6M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"},
+    {key:"flow",label:"Flow",path:"M8 5v14l11-7z"},
+    {key:"settings",label:"Settings",path:"M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H6v-2.6h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.5 1z"}
   ];
-
   function setActive(key) {
     const nav = document.querySelector(".bottom-nav");
     if (!nav) return;
@@ -44,8 +43,7 @@
       event.stopPropagation();
       event.stopImmediatePropagation();
       const key = button.dataset.nav;
-      const route = key === "progress" ? "analytics" : key === "quiz" ? "quizzes" : key;
-      if (typeof window.navigateTo === "function") window.navigateTo(route);
+      if (typeof window.navigateTo === "function") window.navigateTo(key);
     }, true);
   }
 
@@ -56,8 +54,8 @@
       const actual = viewId === "profile" ? "settings" : viewId;
       const result = original.apply(this,[actual].concat(Array.prototype.slice.call(arguments,1)));
       const activeMap = {
-        home:"home", analytics:"progress", quizzes:"quiz", social:"social", flow:"flow",
-        settings:null, tracking:null, discipline:null, study:null, mindful:null,
+        home:"home", tracking:"tracking", study:"study", flow:"flow", settings:"settings",
+        analytics:null, quizzes:null, social:null, discipline:null, mindful:null,
         hydration:null, journal:null, leaderboard:null, help:null
       };
       if (Object.prototype.hasOwnProperty.call(activeMap,actual)) setActive(activeMap[actual]);
