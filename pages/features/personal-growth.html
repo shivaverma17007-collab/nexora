@@ -1,0 +1,316 @@
+    <!-- 1. HOME — MY TRACKERS -->
+    <section id="view-home" class="view-section active">
+      <div class="scene-hero hero-home-bg">
+        <div class="scene-hero-content">
+          <div class="scene-badge">TODAY · YOUR NEXT STEP</div>
+          <h2 id="homeGreeting">Welcome back, Seeker</h2>
+          <p id="dailyQuoteText">"Discipline is choosing between what you want now and what you want most."</p>
+        </div>
+      </div>
+
+      <div class="grid-4" data-nx-style="nx-inline-style-2">
+        <div class="stat-tile">
+          <div class="stat-lbl">Active Trackers</div>
+          <div class="stat-val" id="statActiveTrackers">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-lbl">Today's Tasks</div>
+          <div class="stat-val" id="statTodayTasks">0/0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-lbl">Focus Today</div>
+          <div class="stat-val" id="statFocusToday">0m</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-lbl">Hydration</div>
+          <div class="stat-val" id="statHydrationHome">0 ml</div>
+        </div>
+      </div>
+
+      <!-- My Trackers Primary Card -->
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Your trackers</div>
+            <div class="card-sub">Sprint, Freestyle &amp; End-Date goal trackers with daily task check-offs</div>
+          </div>
+          <div data-nx-style="nx-inline-style-3">
+            <button class="btn btn-sm" data-nx-click="nx-handler-5">All Modes</button>
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-6">+ New Tracker</button>
+          </div>
+        </div>
+        <div id="homeTrackersList"></div>
+      </div>
+
+      <!-- Quick Hydration & Quick Jump -->
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Quick actions &amp; hydration</div>
+            <div class="card-sub">Log water or jump directly into deep work &amp; reflection</div>
+          </div>
+          <div data-nx-style="nx-inline-style-4">
+            <button class="btn btn-sm" data-nx-click="nx-handler-7">+250 ml</button>
+            <button class="btn btn-sm" data-nx-click="nx-handler-8">+500 ml</button>
+            <button class="btn btn-sm" data-nx-click="nx-handler-9">🎧 NEXORA Flow</button>
+            <button class="btn btn-sm" data-nx-click="nx-handler-10">📝 Quizzes &amp; PYQs</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="homeWaterBar" data-nx-style="nx-inline-style-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DISCIPLINE (KRISHNA-PARTH SANCTUARY) -->
+    <section id="view-discipline" class="view-section">
+      <div class="scene-hero hero-discipline-bg">
+        <div class="scene-hero-content">
+          <div class="scene-badge">🏹 Karmayoga &amp; Sankalp</div>
+          <h2>Discipline Journey</h2>
+          <p id="krishnaGuidanceText">"Uddhared atmanatmanam — Elevate yourself through your own disciplined action."</p>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Active discipline program</div>
+            <div class="card-sub">7-Day, 10-Day, 14-Day &amp; Unlimited Discipline Tracks</div>
+          </div>
+          <div data-nx-style="nx-inline-style-6">
+            <select id="disciplineProgramSelect" class="select" data-nx-style="nx-inline-style-7" data-nx-change="nx-handler-11">
+              <option value="7">7-Day Foundation</option>
+              <option value="10">10-Day Focus Surge</option>
+              <option value="14">14-Day Tapasya</option>
+              <option value="unlimited">Unlimited Sankalp</option>
+            </select>
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-12">+ Daily Rule</button>
+          </div>
+        </div>
+
+        <div class="grid-3" data-nx-style="nx-inline-style-8">
+          <div class="stat-tile">
+            <div class="stat-lbl">Current Streak</div>
+            <div class="stat-val" id="discStreakVal">0 Days</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-lbl">Completed Days</div>
+            <div class="stat-val" id="discDoneDaysVal">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-lbl">Missed Days</div>
+            <div class="stat-val" id="discMissedDaysVal">0</div>
+          </div>
+        </div>
+
+        <!-- Intensity Selector -->
+        <div data-nx-style="nx-inline-style-9">
+          <div class="card-sub" data-nx-style="nx-inline-style-10">Today's Effort Intensity</div>
+          <div class="chip-row" id="intensityChips">
+            <button class="chip" data-intensity="Light" data-nx-click="nx-handler-13">🌱 Light</button>
+            <button class="chip active" data-intensity="Steady" data-nx-click="nx-handler-14">⚡ Steady</button>
+            <button class="chip" data-intensity="Intense" data-nx-click="nx-handler-15">🔥 Intense</button>
+          </div>
+        </div>
+
+        <!-- Daily Tick / Cross Checklist -->
+        <div class="card-title" data-nx-style="nx-inline-style-11">Today's Discipline Rules (✓ Done / × Missed)</div>
+        <div id="disciplineChecklist"></div>
+
+        <div data-nx-style="nx-inline-style-12">
+          <button class="btn btn-primary" data-nx-click="nx-handler-16">✓ Complete Today's Sankalp</button>
+          <button class="btn btn-danger" data-nx-click="nx-handler-17">× Log Missed Day</button>
+        </div>
+      </div>
+
+      <!-- Life Track Pillars & 14-Day History Grid -->
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-title" data-nx-style="nx-inline-style-13">Life track pillars</div>
+          <div id="lifePillarsList"></div>
+        </div>
+        <div class="glass-card">
+          <div class="card-title" data-nx-style="nx-inline-style-14">Discipline history · last 14 days</div>
+          <div class="card-sub">Green = Completed • Red = Missed</div>
+          <div class="cal-grid" id="disciplineCalendar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDY SPACE -->
+    <section id="view-study" class="view-section">
+      <div class="scene-hero hero-study-bg">
+        <div class="scene-hero-content">
+          <div class="scene-badge">📖 Deep Work Library</div>
+          <h2>Study Space &amp; Focus Timer</h2>
+          <p>Structured Focus 25, Revision, Breaks, Custom Sessions &amp; Stopwatch with Subject Logging</p>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="chip-row" id="studyModeChips">
+          <button class="chip active" data-nx-click="nx-handler-18">Focus 25 (25m)</button>
+          <button class="chip" data-nx-click="nx-handler-19">Revision (45m)</button>
+          <button class="chip" data-nx-click="nx-handler-20">Minor Break (5m)</button>
+          <button class="chip" data-nx-click="nx-handler-21">Major Break (15m)</button>
+          <button class="chip" data-nx-click="nx-handler-22">Custom</button>
+          <button class="chip" data-nx-click="nx-handler-23">Stopwatch</button>
+        </div>
+
+        <div class="grid-2" data-nx-style="nx-inline-style-15">
+          <div>
+            <div class="timer-ring-wrap">
+              <svg width="224" height="224" viewBox="0 0 224 224">
+                <circle cx="112" cy="112" r="98" fill="none" stroke="rgba(168,85,247,0.18)" stroke-width="10" />
+                <circle id="timerProgressCircle" cx="112" cy="112" r="98" fill="none" stroke="#a855f7" stroke-width="10" stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0" />
+              </svg>
+              <div class="timer-center">
+                <div class="card-sub" id="timerModeLabel">Focus 25</div>
+                <div class="timer-digits" id="timerDisplay">25:00</div>
+                <div class="card-sub" id="timerSubjectBadge">Mathematics</div>
+              </div>
+            </div>
+            <div data-nx-style="nx-inline-style-16">
+              <button class="btn btn-primary" id="timerStartPauseBtn" data-nx-click="nx-handler-24">▶ Start</button>
+              <button class="btn" data-nx-click="nx-handler-25">↺ Reset</button>
+              <button class="btn btn-gold" data-nx-click="nx-handler-26">✓ Log Session</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="card-title" data-nx-style="nx-inline-style-17">📚 Study Subject &amp; Notes</div>
+            <div data-nx-style="nx-inline-style-18">
+              <select id="studySubjectSelect" class="select" data-nx-change="nx-handler-27"></select>
+              <button class="btn btn-sm" data-nx-click="nx-handler-28">+ Subject</button>
+            </div>
+            <input type="text" id="studyTopicInput" class="input" placeholder="Current topic (e.g., Trigonometry PYQs, Shorthand Dictation)..." data-nx-style="nx-inline-style-19" />
+
+            <!-- Separate Expandable Music Tool Card -->
+            <div data-nx-style="nx-inline-style-20">
+              <div data-nx-style="nx-inline-style-21">
+                <div>
+                  <div data-nx-style="nx-inline-style-22">🎧 Study Soundscape (NEXORA Flow)</div>
+                  <div class="card-sub" id="studyMusicStatus">Separate HTML5 audio player</div>
+                </div>
+                <button class="btn btn-sm" data-nx-click="nx-handler-29">Expand ▾</button>
+              </div>
+              <div id="studyMusicDrawer" data-nx-style="nx-inline-style-23">
+                <div data-nx-style="nx-inline-style-24">
+                  <button class="btn btn-sm btn-primary" data-nx-click="nx-handler-30">Deep Focus</button>
+                  <button class="btn btn-sm" data-nx-click="nx-handler-31">Study Ambience</button>
+                  <button class="btn btn-sm" data-nx-click="nx-handler-32">⏯ Play/Pause</button>
+                  <button class="btn btn-sm" data-nx-click="nx-handler-9">Open Full Flow →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-header">
+          <div class="card-title">🕒 Recent Study Sessions</div>
+          <div class="card-sub" id="totalStudySummary">0 mins total</div>
+        </div>
+        <div id="studyHistoryList"></div>
+      </div>
+    </section>
+
+    <!-- 4. MINDFUL MOMENTS -->
+    <section id="view-mindful" class="view-section">
+      <div class="scene-hero hero-mindful-bg">
+        <div class="scene-hero-content">
+          <div class="scene-badge">🪷 Underwater Serenity</div>
+          <h2>Mindful Moments</h2>
+          <p>Guided Hindi &amp; English Meditation (5–20m), Box Breathing &amp; Nature Soundscapes</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Guided Meditation Sessions -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🧘 Guided Meditation Sessions</div>
+              <div class="card-sub">Bilingual voice-guided &amp; timer meditation</div>
+            </div>
+            <div class="chip-row" data-nx-style="nx-inline-style-25">
+              <button class="chip active" id="medLangEn" data-nx-click="nx-handler-33">English</button>
+              <button class="chip" id="medLangHi" data-nx-click="nx-handler-34">हिंदी</button>
+            </div>
+          </div>
+          <div class="chip-row" id="medDurationChips">
+            <button class="chip active" data-nx-click="nx-handler-35">5 min</button>
+            <button class="chip" data-nx-click="nx-handler-36">10 min</button>
+            <button class="chip" data-nx-click="nx-handler-37">15 min</button>
+            <button class="chip" data-nx-click="nx-handler-38">20 min</button>
+          </div>
+          <div id="meditationSessionCards"></div>
+          <div id="activeMeditationPanel" data-nx-style="nx-inline-style-26">
+            <div data-nx-style="nx-inline-style-27">
+              <strong id="activeMedTitle">Session</strong>
+              <span id="activeMedTimer" data-nx-style="nx-inline-style-28">05:00</span>
+            </div>
+            <p id="activeMedPrompt" data-nx-style="nx-inline-style-29"></p>
+            <div data-nx-style="nx-inline-style-30">
+              <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-39" id="medRunBtn">⏸ Pause</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-40">🔊 Voice Guide</button>
+              <button class="btn btn-danger btn-sm" data-nx-click="nx-handler-41">✓ Finish &amp; Log</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Breathing & Nature Audio -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🌬️ Breathing Sanctuary</div>
+              <div class="card-sub">Box Breathing (4-4-4-4), 4-7-8 Calm &amp; Balanced</div>
+            </div>
+          </div>
+          <div class="chip-row" id="breathPatternChips">
+            <button class="chip active" data-nx-click="nx-handler-42">Box (4-4-4-4)</button>
+            <button class="chip" data-nx-click="nx-handler-43">4-7-8 Relax</button>
+            <button class="chip" data-nx-click="nx-handler-44">Balanced (5-5)</button>
+          </div>
+          <div class="breath-orb-stage">
+            <div class="breath-orb" id="breathOrb">Ready</div>
+            <div class="card-sub" id="breathInstruction" data-nx-style="nx-inline-style-31">Tap Start Breathing to begin guided rhythm</div>
+            <div data-nx-style="nx-inline-style-32">
+              <button class="btn btn-primary btn-sm" id="breathToggleBtn" data-nx-click="nx-handler-45">Start Breathing</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-46">🌊 Nature Sounds</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ALL TRACKERS (SPRINT / FREESTYLE / END-DATE) -->
+    <section id="view-tracking" class="view-section">
+      <div class="scene-hero hero-home-bg nx-tracking-hero">
+        <div class="scene-hero-content">
+          <div class="scene-badge">GOALS · ROUTINES · PROGRESS</div>
+          <h2>Your tracking space</h2>
+          <p>Bring every goal into one place. Choose a mode, break it into small actions, and keep your progress moving.</p>
+        </div>
+      </div>
+      <div class="glass-card nx-tracking-controls">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📊 All Trackers &amp; Goal Modes</div>
+            <div class="card-sub">Filter by Sprint, Freestyle, or End-Date trackers</div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-6">+ Create Tracker</button>
+        </div>
+        <div class="chip-row" id="trackerFilterChips">
+          <button class="chip active" data-nx-click="nx-handler-47">All Trackers</button>
+          <button class="chip" data-nx-click="nx-handler-48">⚡ Sprint Mode</button>
+          <button class="chip" data-nx-click="nx-handler-49">🌊 Freestyle Mode</button>
+          <button class="chip" data-nx-click="nx-handler-50">📅 End-Date Goal</button>
+        </div>
+        <div id="allTrackersList"></div>
+      </div>
+    </section>
+
+    <!-- 6. NEXORA FLOW — HTML5 MP3 MUSIC PLAYER -->
