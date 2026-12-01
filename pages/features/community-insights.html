@@ -1,0 +1,196 @@
+    <section id="view-social" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">NEXORA community &amp; reviews</div>
+            <div class="card-sub">Share milestones, follow aspirants, search profiles &amp; post reviews</div>
+          </div>
+          <span class="badge-soon" id="socialBackendBadge">Live Sync Ready</span>
+        </div>
+
+        <div class="chip-row">
+          <button class="chip active" data-nx-click="nx-handler-75">Feed</button>
+          <button class="chip" data-nx-click="nx-handler-76">Search Users</button>
+          <button class="chip" data-nx-click="nx-handler-77">Notifications</button>
+          <button class="chip" data-nx-click="nx-handler-78">App Reviews</button>
+        </div>
+
+        <div id="socialFeedView">
+          <div data-nx-style="nx-inline-style-52">
+            <textarea id="newPostContent" class="textarea" rows="2" placeholder="Share a study milestone, discipline win, or reflection..."></textarea>
+            <div data-nx-style="nx-inline-style-53">
+              <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-79">Post Update</button>
+            </div>
+          </div>
+          <div id="socialPostsList"></div>
+        </div>
+
+        <div id="socialSearchView" data-nx-style="nx-inline-style-54">
+          <input type="text" id="socialUserSearchInput" class="input" placeholder="Search by @username or display name..." data-nx-input="nx-handler-80" data-nx-style="nx-inline-style-55" />
+          <div id="socialSearchResults"></div>
+        </div>
+
+        <div id="socialNotificationsView" data-nx-style="nx-inline-style-56">
+          <div id="socialNotificationsList"></div>
+        </div>
+
+        <div id="socialReviewsView" data-nx-style="nx-inline-style-57">
+          <div data-nx-style="nx-inline-style-58">
+            <div data-nx-style="nx-inline-style-59">
+              <span class="card-sub">Rating:</span>
+              <select id="reviewRatingSelect" class="select" data-nx-style="nx-inline-style-60">
+                <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                <option value="4">⭐⭐⭐⭐ (4/5)</option>
+                <option value="3">⭐⭐⭐ (3/5)</option>
+              </select>
+            </div>
+            <input type="text" id="reviewTextInput" class="input" placeholder="Write your feedback for NEXORA..." data-nx-style="nx-inline-style-61" />
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-81">Submit Review</button>
+          </div>
+          <div id="socialReviewsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LEADERBOARD & REWARDS -->
+    <section id="view-leaderboard" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Leaderboard &amp; rewards</div>
+            <div class="card-sub">Earn XP from Focus sessions, Discipline rules, Trackers &amp; Hydration</div>
+          </div>
+          <div class="streak-pill">✨ <span id="userTotalXp">0</span> XP</div>
+        </div>
+        <div id="leaderboardList"></div>
+      </div>
+    </section>
+
+    <!-- 10. ANALYTICS & HISTORY -->
+    <section id="view-analytics" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Progress insights</div>
+            <div class="card-sub">Study minutes, tracker completion, discipline consistency &amp; quiz logs</div>
+          </div>
+        </div>
+        <div class="grid-4" data-nx-style="nx-inline-style-62">
+          <div class="stat-tile"><div class="stat-lbl">Total Study Mins</div><div class="stat-val" id="anStudyMins">0</div></div>
+          <div class="stat-tile"><div class="stat-lbl">Tracker Tasks Done</div><div class="stat-val" id="anTasksDone">0</div></div>
+          <div class="stat-tile"><div class="stat-lbl">Meditation Mins</div><div class="stat-val" id="anMedMins">0</div></div>
+          <div class="stat-tile"><div class="stat-lbl">Quizzes Attempted</div><div class="stat-val" id="anQuizCount">0</div></div>
+        </div>
+        <div class="card-title" data-nx-style="nx-inline-style-63">7-Day Study Focus Distribution</div>
+        <div id="analyticsStudyChart"></div>
+      </div>
+    </section>
+
+    <!-- 11. QUIZZES & LEARNING -->
+    <section id="view-quizzes" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Quizzes &amp; exam prep</div>
+            <div class="card-sub">Exam-wise practice and mock tests</div>
+          </div>
+        </div>
+        <div id="nqv2-mount"></div>
+      </div>
+    </section>
+
+    <!-- 12. PRIVATE JOURNAL -->
+    <section id="view-journal" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Private reflection journal</div>
+            <div class="card-sub">Stored privately on your device &amp; optional cloud backup</div>
+          </div>
+        </div>
+        <div data-nx-style="nx-inline-style-64">
+          <div class="chip-row" id="journalMoodChips">
+            <button class="chip active" data-nx-click="nx-handler-82">🎯 Focused</button>
+            <button class="chip" data-nx-click="nx-handler-83">🙏 Grateful</button>
+            <button class="chip" data-nx-click="nx-handler-84">🪷 Calm</button>
+            <button class="chip" data-nx-click="nx-handler-85">🔥 Determined</button>
+          </div>
+          <textarea id="journalEntryInput" class="textarea" rows="3" placeholder="Write your daily reflection, learnings, or gratitude..."></textarea>
+          <div data-nx-style="nx-inline-style-65">
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-86">Save Entry</button>
+          </div>
+        </div>
+        <div id="journalEntriesList"></div>
+      </div>
+    </section>
+
+    <!-- 13. SETTINGS, PROFILE & ACCOUNT (GOOGLE + EMAIL ONLY, GUEST SAFE MERGE) -->
+    <section id="view-settings" class="view-section">
+      <div class="glass-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Profile, account &amp; cloud sync</div>
+            <div class="card-sub">Guest-first exploration • Google &amp; Email Sign-In with Safe Guest Data Merge</div>
+          </div>
+          <span class="streak-pill" id="authStatusBadge">Guest Mode</span>
+          <div id="authRestoreDiagnostic" class="card-sub" data-nx-style="nx-inline-style-66">Checking saved account session…</div>
+        </div>
+
+        <!-- Account Sign-In / Connected Card (NO Apple, NO Phone) -->
+        <div id="authSectionBox" data-nx-style="nx-inline-style-67">
+          <div id="guestAuthControls">
+            <div data-nx-style="nx-inline-style-68">Your NEXORA account</div>
+            <div class="card-sub" data-nx-style="nx-inline-style-69">Sign in to sync your progress and access community features. You can keep using NEXORA as a guest.</div>
+            <div data-nx-style="nx-inline-style-70">
+              <button class="btn btn-primary" data-nx-click="nx-handler-0">Sign In</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-1">Create Account</button>
+            </div>
+          </div>
+
+          <div id="signedInControls" data-nx-style="nx-inline-style-71">
+            <div data-nx-style="nx-inline-style-72">
+              <div>
+                <div data-nx-style="nx-inline-style-73" id="signedInEmailLabel">Connected</div>
+                <div class="card-sub" id="signedInUidLabel"></div>
+              </div>
+              <div data-nx-style="nx-inline-style-74">
+                <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-87">☁️ Backup Now</button>
+                <button class="btn btn-sm" data-nx-click="nx-handler-88">⬇ Restore / Merge Cloud</button>
+                <button class="btn btn-danger btn-sm" data-nx-click="nx-handler-89">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Customization -->
+        <div class="grid-2" data-nx-style="nx-inline-style-75">
+          <div>
+            <label class="card-sub">Display Name</label>
+            <input type="text" id="profileNameInput" class="input" placeholder="Your Name" />
+          </div>
+          <div>
+            <label class="card-sub">Exam / Life Goal</label>
+            <input type="text" id="profileGoalInput" class="input" placeholder="e.g. SSC CGL — MEA ASO" />
+          </div>
+        </div>
+        <div data-nx-style="nx-inline-style-76">
+          <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-90">Save Profile</button>
+        </div>
+
+        <!-- Theme & Data Management -->
+        <div class="card-title" data-nx-style="nx-inline-style-77">🎨 Appearance &amp; Local Backup</div>
+        <div data-nx-style="nx-inline-style-78">
+          <button class="btn btn-sm" data-nx-click="nx-handler-91">🌙 Cosmic Dark</button>
+          <button class="btn btn-sm" data-nx-click="nx-handler-92">☀️ Sunlit Light</button>
+          <button class="btn btn-sm" data-nx-click="nx-handler-93">🖥 System Auto</button>
+        </div>
+        <div data-nx-style="nx-inline-style-79">
+          <button class="btn btn-sm" data-nx-click="nx-handler-94">📤 Export JSON Backup</button>
+          <label class="btn btn-sm" data-nx-style="nx-inline-style-80">
+            📥 Import JSON Backup
+            <input type="file" accept="application/json" data-nx-style="nx-inline-style-81" data-nx-change="nx-handler-95" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
