@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="title desc">
+  <title id="title">Personal growth</title>
+  <desc id="desc">A calm illustration of a growing plant in a ceramic pot, with a rising sun.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8efe4"/><stop offset="1" stop-color="#f8f2e5"/></linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98758"/><stop offset="1" stop-color="#8b6044"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6f9872"/><stop offset="1" stop-color="#28583c"/></linearGradient>
+  </defs>
+  <rect width="320" height="220" rx="24" fill="url(#bg)"/>
+  <circle cx="245" cy="57" r="27" fill="#d6b879" opacity=".75"/>
+  <path d="M0 165c52-20 94-17 142 0s111 19 178-4v59H0z" fill="#d9e4d3"/>
+  <path d="M160 147c-2-38 1-68 0-91" fill="none" stroke="#426e4b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M158 101c-35 2-54-15-49-39 26-3 49 8 49 39Z" fill="url(#leaf)"/>
+  <path d="M162 80c4-29 28-43 52-32-1 26-21 43-52 32Z" fill="url(#leaf)"/>
+  <path d="M158 124c-27-1-42-14-39-33 23-2 39 10 39 33Z" fill="#8eaa7d"/>
+  <path d="M161 111c7-24 27-32 45-22-5 20-21 30-45 22Z" fill="#789b72"/>
+  <path d="M126 143h68l-8 48c-1 7-7 12-14 12h-24c-7 0-13-5-14-12z" fill="url(#pot)"/>
+  <ellipse cx="160" cy="143" rx="35" ry="9" fill="#76513c"/>
+  <path d="M143 160c8 4 25 4 34 0" fill="none" stroke="#d9b18a" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  <path d="M76 74c10-11 20-16 32-18M64 103c12-5 22-6 34-4" fill="none" stroke="#c2d2bd" stroke-width="3" stroke-linecap="round"/>
+</svg>
