@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "executionMode": "classic-script",
+  "reason": "Existing feature code shares legacy globals and inline HTML handlers; migrate to ES modules only after explicit import/export boundaries are implemented.",
+  "legacyNotLoaded": [
+    "assets/nexora-app.js"
+  ],
+  "modules": [
+    {
+      "path": "assets/nexora-core.js",
+      "role": "Shared state, Supabase client, storage helpers, theme and navigation",
+      "requires": []
+    },
+    {
+      "path": "assets/nexora-tracking.js",
+      "role": "Tracker CRUD and task interactions",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-discipline.js",
+      "role": "Discipline program, daily status and history",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-study.js",
+      "role": "Study subjects, focus timer and study history",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-wellness.js",
+      "role": "Mindfulness sessions and breathing tools",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-flow.js",
+      "role": "Audio library, player and playlist state",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-hydration.js",
+      "role": "Hydration goal and daily water logs",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-community.js",
+      "role": "Social feed, reviews and leaderboard",
+      "requires": [
+        "core",
+        "account"
+      ]
+    },
+    {
+      "path": "assets/nexora-insights.js",
+      "role": "Analytics, quiz entry integration and journal",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-account.js",
+      "role": "Settings, authentication and guest-data merge",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-nova.js",
+      "role": "NOVA chat UI and authenticated AI requests",
+      "requires": [
+        "core",
+        "account"
+      ]
+    },
+    {
+      "path": "assets/nexora-init.js",
+      "role": "Startup counters and session restoration",
+      "requires": [
+        "core",
+        "account"
+      ]
+    },
+    {
+      "path": "assets/nexora-polish.js",
+      "role": "Custom controls and interaction enhancements",
+      "requires": [
+        "core"
+      ]
+    },
+    {
+      "path": "assets/nexora-quiz-v2.js",
+      "role": "Supabase-backed quiz engine and mount function",
+      "requires": [
+        "core",
+        "account"
+      ]
+    },
+    {
+      "path": "assets/nexora-redesign.js",
+      "role": "Help, navigation presentation and screen enhancements",
+      "requires": [
+        "core",
+        "tracking"
+      ]
+    },
+    {
+      "path": "assets/nexora-evergreen.js",
+      "role": "Navigation bridge and progressive presentation enhancements",
+      "requires": [
+        "core",
+        "nova"
+      ]
+    },
+    {
+      "path": "assets/nexora-inline-extracted.js",
+      "role": "Extracted legacy inline event handlers",
+      "requires": [
+        "core",
+        "account",
+        "feature modules"
+      ]
+    }
+  ]
+}
