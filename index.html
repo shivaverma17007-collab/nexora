@@ -12,9 +12,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/nexora-polish.css" />
-  <link rel="stylesheet" href="./assets/nexora-redesign.css" />
-  <link rel="stylesheet" href="./assets/nexora-evergreen.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -768,6 +765,11 @@
   @media(max-width:540px){.nexora-entry-gate{padding:16px}.nexora-entry-panel{padding:34px 22px;border-radius:24px}.nexora-entry-brand{margin-bottom:28px}}
 </style>
 
+  <!-- Presentation layers load after the legacy base stylesheet. -->
+  <link rel="stylesheet" href="./assets/nexora-polish.css" />
+  <link rel="stylesheet" href="./assets/nexora-redesign.css" />
+  <link rel="stylesheet" href="./assets/nexora-evergreen.css" />
+
 </head>
 <body>
   <div class="ambient-backdrop"></div>
@@ -804,7 +806,6 @@
     <div class="topbar-left">
       <button class="icon-btn" id="openDrawerBtn" aria-label="Open Navigation Menu" title="All Modules">☰</button>
       <div class="brand-cluster" onclick="navigateTo('home')">
-        <img src="./nexora-premium-logo.svg" alt="NEXORA" class="brand-logo" onerror="this.style.display='none'" />
         <span class="brand-title">NEXORA</span>
       </div>
     </div>
