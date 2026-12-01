@@ -366,7 +366,7 @@ body.nx-mini-dismissed .nx-mini-restore{display:grid;place-items:center}
 @media(max-width:600px){.mini-player .icon-btn:not(#nxMiniCollapse){display:none!important}#nxMiniCollapse{display:grid!important;min-width:30px!important;width:30px!important;height:30px!important}}
 
 /* Keep the mobile workspace clear of the persistent audio controls. */
-@media(max-width:600px){
+@media(max-width:800px){
   .mini-player{display:none!important}
   body:not(.nx-mini-dismissed) .mini-player{display:flex!important}
   .nx-mini-restore{left:12px!important;bottom:calc(86px + var(--nx-safe-bottom))!important;width:44px!important;height:44px!important;border-radius:15px!important}
