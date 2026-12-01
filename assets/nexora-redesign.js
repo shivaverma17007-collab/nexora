@@ -354,7 +354,6 @@
   }
 
   function boot() {
-    buildNavigation();
     addHelpView();
     renderHelpDrawerItem();
     groupDrawer();
@@ -362,7 +361,6 @@
     enhanceHome();
     enhanceProgress();
     enhanceTrackers();
-    installNavigationWrapper();
     installConfirmDialog();
     addContextHelpButtons();
     const panel = $("menuPanel");
