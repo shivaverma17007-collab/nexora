@@ -1,0 +1,46 @@
+
+  <!-- Floating NOVA / Kitto AI Button -->
+  <button class="nova-fab" data-nx-click="nx-handler-96" aria-label="Open NOVA / Kitto AI" title="NOVA / Kitto AI">✦</button>
+
+  <!-- Persistent Mini-Player -->
+  <div class="mini-player" id="miniPlayer">
+    <img src="./nexora-home-scene.jpg" alt="Track Art" class="mini-art" id="miniPlayerArt" data-nx-error="nx-handler-97" />
+    <div class="mini-meta" data-nx-click="nx-handler-52">
+      <div class="mini-title" id="miniPlayerTitle">NEXORA Flow • Ready</div>
+      <div class="mini-artist" id="miniPlayerArtist">Tap to browse 6 curated audio realms</div>
+    </div>
+    <div data-nx-style="nx-inline-style-82">
+      <button class="icon-btn" data-nx-style="nx-inline-style-83" data-nx-click="nx-handler-66" aria-label="Previous Track">⏮</button>
+      <button class="icon-btn" data-nx-style="nx-inline-style-84" id="miniPlayBtn" data-nx-click="nx-handler-32" aria-label="Play or Pause">▶</button>
+      <button class="icon-btn" data-nx-style="nx-inline-style-85" data-nx-click="nx-handler-67" aria-label="Next Track">⏭</button>
+    </div>
+  </div>
+
+  <!-- 4-Tab Primary Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="nav-tab active" data-nav="home" data-nx-click="nx-handler-3">
+      <span class="nav-ico">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-tab" data-nav="discipline" data-nx-click="nx-handler-98">
+      <span class="nav-ico">🏹</span>
+      <span>Discipline</span>
+    </button>
+    <button class="nav-tab" data-nav="study" data-nx-click="nx-handler-99">
+      <span class="nav-ico">📖</span>
+      <span>Study</span>
+    </button>
+    <button class="nav-tab" data-nav="mindful" data-nx-click="nx-handler-100">
+      <span class="nav-ico">🪷</span>
+      <span>Mindful</span>
+    </button>
+  </nav>
+
+  <!-- Custom Glassmorphic Modal Container -->
+  <div class="modal-overlay" id="appModal" data-nx-click="nx-handler-101">
+    <div class="modal-box" id="appModalContent"></div>
+  </div>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="nexoraAudio" preload="metadata" crossorigin="anonymous"></audio>
+
