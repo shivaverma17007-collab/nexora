@@ -29,3 +29,13 @@ The frontend uses the Supabase JavaScript client and the configured Supabase pro
 ## Deployment
 
 The Cloudflare Worker is configured by `wrangler.jsonc` to serve static assets from the repository root. Confirm the Cloudflare build/deployment status in the Cloudflare dashboard before describing a GitHub commit as live.
+
+## Frontend validation
+
+Run the dependency-free static checks with Node.js 22:
+
+```sh
+node scripts/validate-static.mjs
+```
+
+The check validates inline and external JavaScript syntax, CSS block structure, local asset references, the PWA precache list and the web-app manifest. GitHub Actions runs it on pushes and pull requests targeting `testing`.
