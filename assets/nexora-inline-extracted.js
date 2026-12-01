@@ -296,15 +296,6 @@
     "nx-handler-97": function (event) {
       this.src='./nexora-home-scene.jpg'
     },
-    "nx-handler-98": function (event) {
-      navigateTo('discipline')
-    },
-    "nx-handler-99": function (event) {
-      navigateTo('study')
-    },
-    "nx-handler-100": function (event) {
-      navigateTo('mindful')
-    },
     "nx-handler-101": function (event) {
       if(event.target===this) closeModal()
     }

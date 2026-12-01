@@ -2,28 +2,35 @@
 
 Working branch: `nexora/frontend-rebuild-20261201`
 
-## Current frontend direction
-The supplied NEXORA screen board is the visual reference: forest-green and warm-ivory palette, editorial typography, generous spacing, restrained borders, purposeful cards, clear action hierarchy, and a fixed five-item mobile navigation.
+## Active runtime
 
-## Active presentation architecture
-- `index.html` loads one presentation stylesheet: `assets/nexora-app.css`.
-- `assets/nexora-app.css` is now the single active design system for all app screens and responsive layouts.
-- `assets/nexora-evergreen.js` owns the primary bottom navigation, drawer grouping, hydration summary, mini-player collapse and small presentation bridges.
-- Primary bottom navigation routes: Home, Progress, Quiz, Social and Flow. Other modules remain reachable from the module drawer; NOVA remains available through its floating action.
-- The old presentation CSS fragments remain in the repository as inactive source/history for now. They are not loaded by `index.html`.
+The app does not load `pages/app-shell.html`. Its live DOM is assembled by `scripts/bootstrap.js` from `pages/shell-top.html`, `pages/features/personal-growth.html`, `pages/features/flow-wellbeing.html`, `pages/features/community-insights.html` and `pages/shell-bottom.html`.
 
-## Runtime behavior intentionally preserved
-- The classic-script feature modules remain in their existing dependency order.
-- Existing DOM IDs, data attributes, feature handlers, local storage key (`nexora`), Supabase client wiring, quiz RPC calls, NOVA Edge Function integration, backup/restore behavior, service worker and PWA assets are retained.
-- No Supabase schema, auth settings, secrets, account records, or user data are modified by this visual pass.
-- No OTP/SMTP, branding workflow, or production release work is part of this pass.
+The following paths own presentation and routing:
+- `assets/nexora-app.css`: single active visual system.
+- `assets/nexora-navigation.js`: 13-module route registry, drawer and render dispatch.
+- `assets/nexora-evergreen.js`: five-tab navigation dock (Home, Progress, Quiz, Social, Flow) and presentation bridges.
+- `assets/nexora-redesign.js`: Today, Progress, Tracker and Help enhancements.
+- `assets/nexora-inline-extracted.js`: delegated legacy event handlers; IDs and data hooks remain stable.
 
-## Scope of this visual pass
-- Unified forest / ivory visual tokens and dark-theme counterpart.
-- Responsive spacing, typography, surfaces, cards, stats, progress bars, buttons, chips and form controls.
-- Dedicated styling for home, tracking, discipline, study, mindfulness, Flow, hydration, analytics, quizzes, journal, social, settings, NOVA, drawer, modal, mini-player and bottom navigation.
-- Compact mobile navigation and safe-area padding to prevent controls from overlapping the app content.
-- Existing feature logic is not deleted as a shortcut; legacy presentation fragments are left inactive until each dependency is proven unnecessary.
+## Confirmed defects and corrections
 
-## Release boundary
-A static or CI pass does not prove all interactive flows or real account behavior. This branch is a preview/workspace branch. Do not merge to `main` or deploy production as part of this commit. Do not change or delete backend data as part of frontend cleanup.
+- The active HTML used 86 `data-nx-style` hooks whose extracted declarations were not part of the loaded stylesheet. The rules are consolidated into the active `assets/nexora-app.css`.
+- A redundant four-tab placeholder (Home, Discipline, Study, Mindful) briefly existed before the five-tab controller mounted. The placeholder has been reduced to an empty nav mount point; obsolete handlers for those placeholder tabs have been removed.
+- An alternative, unused navigation builder and a second drawer grouping pass caused presentation ownership to be split. The live Evergreen controller is the sole owner of the five-tab dock and drawer grouping.
+- Theme and account shortcuts in the header conflicted with the agreed placement. Theme selection remains in Settings; profile/account actions remain in the drawer.
+- The Home page previously received a second heading above its own hero. It now has a date marker, a live tracker-task completion ring and task-aware quick actions linked to existing NEXORA feature handlers.
+- The shared date helper previously used a UTC ISO string. It now uses the device's local calendar date to avoid local-day rollover errors.
+- The service-worker cache key is versioned so installed clients can fetch the latest shell and style assets.
+
+## Screen and feature coverage to preserve
+
+Home/Today, Sprint/Freestyle/End-Date trackers, Discipline, Study, Mindful, Flow, Hydration, Analytics, Quizzes, Journal, Social, Leaderboard, Profile/Settings, Help and NOVA. Feature behavior remains in the existing feature scripts. Supabase tables/RPCs, auth/session handling, guest LocalStorage, backup/restore, NOVA Edge Function, quiz records, social records, XP, audio assets and PWA behavior are preserved.
+
+## Verification boundary
+
+GitHub static validation checks syntax, active asset references, shell templates, CSS structure and PWA assets. It is not proof of authenticated sign-in, cloud backup/restore, live NOVA requests, quiz submission or social write operations. Those still need targeted preview testing.
+
+## Release safety
+
+No Supabase schema/data mutation is part of this frontend redesign. Keep `main` unchanged. This branch is a preview/workspace only; production deployment requires explicit release approval.

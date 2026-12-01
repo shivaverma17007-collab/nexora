@@ -7,39 +7,6 @@
   const esc = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const localDate = () => new Intl.DateTimeFormat("en-IN", { weekday:"long", day:"numeric", month:"long" }).format(new Date());
 
-  function buildNavigation() {
-    const nav = document.querySelector(".bottom-nav");
-    if (!nav || nav.dataset.nxReady === "1") return;
-    nav.dataset.nxReady = "1";
-    nav.innerHTML = [
-      '<button class="nav-tab active" data-nav="home" type="button" aria-label="Today"><span class="nav-ico">⌂</span><span>Today</span></button>',
-      '<button class="nav-tab" data-nav="analytics" type="button" aria-label="Progress"><span class="nav-ico">◌</span><span>Progress</span></button>',
-      '<button class="nav-tab" data-nav="tracking" type="button" aria-label="Trackers"><span class="nav-ico">◎</span><span>Trackers</span></button>',
-      '<button class="nav-tab" data-nav="nova" type="button" aria-label="NOVA AI"><span class="nav-ico">✦</span><span>NOVA</span></button>',
-      '<button class="nav-tab" data-nav="more" type="button" aria-label="More modules"><span class="nav-ico">☷</span><span>More</span></button>'
-    ].join("");
-    nav.addEventListener("click", function(event) {
-      const button = event.target.closest(".nav-tab");
-      if (!button) return;
-      const target = button.getAttribute("data-nav");
-      if (target === "more") { window.openDrawer && window.openDrawer(); return; }
-      if (target === "nova") { window.openNovaAssistant && window.openNovaAssistant(); return; }
-      if (window.navigateTo) window.navigateTo(target);
-    });
-  }
-
-  function syncNavigation(viewId) {
-    const nav = document.querySelector(".bottom-nav");
-    if (!nav) return;
-    let active = viewId === "analytics" ? "analytics" : viewId === "tracking" ? "tracking" : viewId === "home" ? "home" : null;
-    nav.querySelectorAll(".nav-tab").forEach(function(button) {
-      const selected = button.getAttribute("data-nav") === active;
-      button.classList.toggle("active", selected);
-      if (selected) button.setAttribute("aria-current", "page");
-      else button.removeAttribute("aria-current");
-    });
-  }
-
   function addHelpView() {
     if ($("view-help")) return;
     const main = document.querySelector(".app-shell");
@@ -85,46 +52,6 @@
       window.closeDrawer && window.closeDrawer();
     });
     container.appendChild(button);
-  }
-
-  function groupDrawer() {
-    const container = $("drawerLinks");
-    if (!container || container.dataset.nxGrouped === "1") return;
-    const items = Array.from(container.querySelectorAll(".drawer-item"));
-    if (!items.length) return;
-    const groups = [
-      { label:"YOUR DAY", ids:["home","tracking","discipline","study","mindful","hydration","flow","journal"] },
-      { label:"LEARN & GROW", ids:["quizzes","analytics"] },
-      { label:"COMMUNITY", ids:["social","leaderboard"] },
-      { label:"ACCOUNT", ids:["settings","help"] }
-    ];
-    container.innerHTML = "";
-    groups.forEach(function(group) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "nx-drawer-group";
-      const label = document.createElement("div");
-      label.className = "nx-drawer-label";
-      label.textContent = group.label;
-      wrapper.appendChild(label);
-      group.ids.forEach(function(id) {
-        const item = items.find(function(node) { return node.getAttribute("data-drawer") === id; });
-        if (item) wrapper.appendChild(item);
-        else if (id === "help") {
-          const help = document.createElement("button");
-          help.type = "button";
-          help.className = "drawer-item";
-          help.setAttribute("data-drawer","help");
-          help.innerHTML = '<span>❔ &nbsp;Help & Guides</span><span style="opacity:.5">›</span>';
-          help.addEventListener("click", function() {
-            window.navigateTo && window.navigateTo("help");
-            window.closeDrawer && window.closeDrawer();
-          });
-          wrapper.appendChild(help);
-        }
-      });
-      if (wrapper.querySelector(".drawer-item")) container.appendChild(wrapper);
-    });
-    container.dataset.nxGrouped = "1";
   }
 
   function addTopHelpButton() {
@@ -320,28 +247,6 @@
     if (search && topic) { search.value = topic; window.nexoraFilterHelp(topic); }
   };
 
-  function updateNavDrawerState() {
-    const nav = document.querySelector(".bottom-nav");
-    const more = nav && nav.querySelector('[data-nav="more"]');
-    const panel = $("menuPanel");
-    if (more && panel) more.classList.toggle("active", panel.classList.contains("open"));
-  }
-
-  function installNavigationWrapper() {
-    if (typeof window.navigateTo !== "function" || window.navigateTo.__nxWrapped) return;
-    const original = window.navigateTo;
-    const wrapped = function(viewId) {
-      const result = original.apply(this, arguments);
-      if (viewId === "help") {
-        document.querySelectorAll(".view-section").forEach(function(sec) { sec.classList.toggle("active", sec.id === "view-help"); });
-      }
-      syncNavigation(viewId);
-      return result;
-    };
-    wrapped.__nxWrapped = true;
-    window.navigateTo = wrapped;
-  }
-
   function installConfirmDialog() {
     window.nexoraConfirm = function(message, title) {
       return new Promise(function(resolve) {
@@ -379,8 +284,6 @@
     enhanceTrackers();
     installConfirmDialog();
     addContextHelpButtons();
-    const panel = $("menuPanel");
-    if (panel) new MutationObserver(updateNavDrawerState).observe(panel,{attributes:true,attributeFilter:["class"]});
     const homeObserver = new MutationObserver(updateHomeSummary);
     ["statTodayTasks","statFocusToday","statActiveTrackers","statHydrationHome"].forEach(function(id) {
       const node = $(id);
@@ -388,8 +291,6 @@
     });
     const trackerList = $("allTrackersList");
     if (trackerList) new MutationObserver(updateTrackerSummary).observe(trackerList,{childList:true,subtree:true,attributes:true,attributeFilter:["checked"]});
-    const originalNavigate = window.navigateTo;
-    if (originalNavigate && !originalNavigate.__nxWrapped) syncNavigation("home");
     if ($("view-tracking") && typeof window.renderAllTrackers === "function") {
       try { window.renderAllTrackers(); updateTrackerSummary(); } catch (_) {}
     }

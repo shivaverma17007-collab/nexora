@@ -1,41 +1,34 @@
 # NEXORA
 
-NEXORA is a responsive, installable personal-growth and study application served as a Cloudflare Worker static asset site.
+NEXORA is a responsive, installable personal-growth and study application delivered as a static web app.
 
 ## Active application structure
 
-- `index.html` — application markup, shared state, authentication UI and module logic.
-- `assets/nexora-polish.css/js` — custom selection controls and focused interface polish.
-- `assets/nexora-redesign.css/js` — responsive workspace, modal and navigation components.
-- `assets/nexora-evergreen.css/js` — current evergreen theme, module accents, loading layer, navigation and presentation enhancements.
-- `assets/nexora-quiz-v2.js` — Supabase-backed practice and mock-test interface.
-- `assets/nexora.css` — retained for the separate privacy/terms pages only; it is not part of the main app stylesheet stack.
-- `sw.js` and `manifest.json` — installable PWA caching and application metadata.
-- `supabase/functions/nexora-ai/index.ts` — NOVA backend Edge Function.
-- `supabase/migrations/` — tracked database migrations.
+- `index.html` loads document metadata, the active design stylesheet and `scripts/bootstrap.js`.
+- `scripts/bootstrap.js` assembles the live app from the five HTML fragments below, then loads feature scripts in a fixed classic-script order.
+- `pages/shell-top.html` contains the welcome/auth gate, header, module drawer and opening workspace shell.
+- `pages/features/personal-growth.html` contains Home, Discipline, Study, Mindful and Tracker screens.
+- `pages/features/flow-wellbeing.html` contains Flow and Hydration screens.
+- `pages/features/community-insights.html` contains Social, Leaderboard, Analytics, Quizzes, Journal and Settings.
+- `pages/shell-bottom.html` contains the NOVA launcher, persistent audio player, navigation mount point, modal and audio element.
+- `assets/nexora-app.css` is the one active app stylesheet and includes extracted layout rules required by the active markup.
+- `assets/nexora-navigation.js` owns the route registry, drawer actions and screen rendering.
+- `assets/nexora-evergreen.js` owns the five-tab navigation dock and presentation bridges.
+- `assets/nexora-redesign.js` enhances Today, Progress, Trackers and Help without replacing feature data or backend actions.
+- `assets/nexora-quiz-v2.js` owns the Supabase-backed quiz interface.
+- `sw.js` and `manifest.json` provide PWA caching and installation metadata.
+- `supabase/functions/nexora-ai/index.ts` is the NOVA backend Edge Function.
 
-## Development workflow
+`pages/app-shell.html` and `assets/nexora-app.js` are retained legacy references and are not loaded by the active entry point.
 
-- Make and validate changes on the `testing` branch.
-- Keep `main` unchanged until the owner explicitly approves a release.
-- Keep production Supabase data intact. Database schema changes must be reviewed before applying.
-- Never commit service-role keys, provider secrets, personal user data or production credentials.
-- Do not deploy a Worker or promote database changes without explicit release approval.
+## Development and release boundary
+
+Work on the designated frontend rebuild/development branch. Keep `main` unchanged until the owner explicitly approves release. Keep production Supabase data intact. Do not deploy production or promote database changes without explicit approval. Never commit service-role keys, provider secrets or personal user data.
 
 ## Runtime dependencies
 
-The frontend uses the Supabase JavaScript client and the configured Supabase project. Quiz RPC names must match the deployed `nexora_quiz_*_v2` database functions. NOVA requests are served by the authenticated `nexora-ai` Edge Function.
+The frontend uses the configured Supabase project. Quiz RPC names must match deployed `nexora_quiz_*_v2` functions. NOVA requests are served by the authenticated `nexora-ai` Edge Function.
 
-## Deployment
+## Validation
 
-The Cloudflare Worker is configured by `wrangler.jsonc` to serve static assets from the repository root. Confirm the Cloudflare build/deployment status in the Cloudflare dashboard before describing a GitHub commit as live.
-
-## Frontend validation
-
-Run the dependency-free static checks with Node.js 22:
-
-```sh
-node scripts/validate-static.mjs
-```
-
-The check validates inline and external JavaScript syntax, CSS block structure, local asset references, the PWA precache list and the web-app manifest. GitHub Actions runs it on pushes and pull requests targeting `testing`.
+Run `node scripts/validate-static.mjs` with Node.js 22. It checks bootstrap order, JavaScript syntax, CSS structure, local asset references, PWA precache and the manifest. Passing static validation does not establish end-to-end auth, backup, NOVA, quiz or social behavior.
