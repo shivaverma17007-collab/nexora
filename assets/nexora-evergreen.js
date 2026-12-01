@@ -195,13 +195,14 @@
       if (title) title.textContent = "Profile, account & preferences";
       if (subtitle) subtitle.textContent = "Manage your identity, sign-in, appearance and personal data.";
     }
-    const dark = document.querySelector('#view-settings [onclick*="setThemeMode(\\'dark\\')"]');
-    const light = document.querySelector('#view-settings [onclick*="setThemeMode(\\'light\\')"]');
-    const system = document.querySelector('#view-settings [onclick*="setThemeMode(\\'system\\')"]');
+    const themeButtons = Array.from(settings?.querySelectorAll("button") || []);
+    const dark = themeButtons.find((button) => (button.getAttribute("onclick") || "").includes("setThemeMode") && (button.getAttribute("onclick") || "").includes("'dark'"));
+    const light = themeButtons.find((button) => (button.getAttribute("onclick") || "").includes("setThemeMode") && (button.getAttribute("onclick") || "").includes("'light'"));
+    const system = themeButtons.find((button) => (button.getAttribute("onclick") || "").includes("setThemeMode") && (button.getAttribute("onclick") || "").includes("'system'"));
     if (dark) dark.textContent = "Evergreen dark";
     if (light) light.textContent = "Warm ivory";
     if (system) system.textContent = "Match device";
-    const allModes = document.querySelector('#view-home button[onclick*="navigateTo(\\'tracking\\')"]');
+    const allModes = Array.from(document.querySelectorAll('#view-home button[onclick]')).find((button) => (button.getAttribute("onclick") || "").includes("navigateTo('tracking')"));
     if (allModes) allModes.textContent = "View all goals";
   }
 
