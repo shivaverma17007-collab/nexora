@@ -9,7 +9,7 @@ const exists = (file) => fs.existsSync(path.join(root, file));
 
 function checkJs(file, source) {
   try { new vm.Script(source, { filename: file }); }
-  catch (error) { errors.push(\`JavaScript syntax: \${file}: \${error.message}\`); }
+  catch (error) { errors.push(`JavaScript syntax: ${file}: ${error.message}`); }
 }
 
 function checkCss(file, source) {
@@ -26,17 +26,17 @@ function checkCss(file, source) {
     if (c === "/" && next === "*") { comment = true; i++; continue; }
     if (c === '"' || c === "'") { quote = c; continue; }
     if (c === "{") depth++;
-    if (c === "}" && --depth < 0) { errors.push(\`CSS braces: unexpected } in \${file}\`); return; }
+    if (c === "}" && --depth < 0) { errors.push(`CSS braces: unexpected } in ${file}`); return; }
   }
-  if (depth !== 0 || quote || comment) errors.push(\`CSS structure: unclosed block/string/comment in \${file}\`);
+  if (depth !== 0 || quote || comment) errors.push(`CSS structure: unclosed block/string/comment in ${file}`);
 }
 
 function checkLocalReference(owner, reference) {
-  if (!reference || reference.startsWith("#") || /^(https?:|data:|mailto:|tel:|javascript:)/i.test(reference) || reference.includes("\${")) return;
+  if (!reference || reference.startsWith("#") || /^(https?:|data:|mailto:|tel:|javascript:)/i.test(reference) || reference.includes("${")) return;
   const clean = reference.split(/[?#]/, 1)[0];
   if (!clean) return;
   const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(owner), clean));
-  if (resolved.startsWith("../") || !exists(resolved)) errors.push(\`Missing asset: \${owner} -> \${reference}\`);
+  if (resolved.startsWith("../") || !exists(resolved)) errors.push(`Missing asset: ${owner} -> ${reference}`);
 }
 
 const html = read("index.html");
@@ -68,7 +68,7 @@ for (const file of [
 }
 
 try { JSON.parse(read("manifest.json")); }
-catch (error) { errors.push(\`manifest.json is invalid: \${error.message}\`); }
+catch (error) { errors.push(`manifest.json is invalid: ${error.message}`); }
 
 const sw = read("sw.js");
 const core = sw.match(/const CORE = \[([\s\S]*?)\];/);
@@ -76,7 +76,7 @@ if (!core) errors.push("sw.js: CORE asset list not found");
 else {
   for (const match of core[1].matchAll(/["']([^"']+)["']/g)) {
     const asset = match[1].replace(/^[.][/], "");
-    if (!exists(asset)) errors.push(\`Service-worker precache asset missing: \${asset}\`);
+    if (!exists(asset)) errors.push(`Service-worker precache asset missing: ${asset}`);
   }
 }
 
