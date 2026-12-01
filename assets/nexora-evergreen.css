@@ -618,7 +618,7 @@ html[data-theme="dark"] .nova-send{background:#8eae7d!important;color:#15251b!im
   box-shadow:0 0 0 12px rgba(106,147,103,.11),0 17px 40px rgba(39,84,51,.16)!important;
 }
 .meditation-orb.playing{animation:nxMeditationBreath 5s ease-in-out infinite alternate!important}
-@keyframes nxMeditationBreath{to{transform:scale(1.045);box-shadow:0 0 0 18px rgba(106,147,103,.08),0 20px 44px rgba(39,84,51,.18)!important}}
+@keyframes nxMeditationBreath{to{transform:scale(1.045);box-shadow:0 0 0 18px rgba(106,147,103,.08),0 20px 44px rgba(39,84,51,.18)}}
 .breath-orb{
   background:radial-gradient(circle at 35% 28%,#eef2df,#b5cba5 58%,#557c5a)!important;
   color:#1d472e!important;border:1px solid rgba(44,88,54,.16)!important;
