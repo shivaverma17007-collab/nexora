@@ -647,3 +647,50 @@ html[data-theme="dark"] #view-flow .chip.active{background:#2b4332!important;col
 .nx-inline-help{border:1px solid var(--border-subtle)!important;background:var(--bg-input)!important;color:var(--accent-primary)!important;border-radius:50%!important}
 .toast-pill,.toast{background:#173f2c!important;color:#f6f3e8!important;border:1px solid rgba(240,244,228,.16)!important;box-shadow:0 12px 28px rgba(13,34,20,.2)!important}
 html[data-theme="dark"] .toast-pill,html[data-theme="dark"] .toast{background:#dce8cf!important;color:#20382c!important}
+
+
+/* Mobile scroll recovery: the document remains the primary vertical scroller. */
+html,body{
+  width:100%!important;height:auto!important;min-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;touch-action:pan-y!important;
+  -webkit-overflow-scrolling:touch!important;
+  position:relative!important;
+}
+body{display:block!important;max-height:none!important}
+.app-shell{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;contain:none!important;
+  padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important;
+}
+.view-section{
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;touch-action:pan-y!important;
+}
+.nx-select-menu{
+  max-height:min(58dvh,440px)!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;touch-action:pan-y!important;
+}
+.nx-select-wrap.nx-open{z-index:10051!important}
+#nqv2 .nq-option{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  width:100%!important;min-height:54px!important;padding:13px 15px!important;
+  text-align:left!important;border:1px solid var(--border-subtle)!important;
+  border-radius:15px!important;background:var(--bg-input)!important;
+  color:var(--text-primary)!important;cursor:pointer!important;
+  box-shadow:0 3px 10px rgba(25,50,30,.035)!important;
+  transition:transform .16s ease,border-color .16s ease,background .16s ease!important;
+}
+#nqv2 .nq-option:active{transform:scale(.985)!important}
+#nqv2 .nq-option[aria-pressed="true"]{
+  border-color:var(--accent-primary)!important;
+  background:color-mix(in srgb,var(--accent-primary) 12%,var(--bg-card))!important;
+  box-shadow:inset 0 0 0 1px var(--accent-primary),0 8px 20px rgba(40,80,50,.08)!important;
+}
+#nqv2 #nqopts{display:grid!important;gap:10px!important}
+#nqv2 #nqopts button:focus-visible{outline:3px solid var(--accent-secondary)!important;outline-offset:2px!important}
+@media(max-width:540px){
+  .app-shell{padding-left:15px!important;padding-right:15px!important}
+  .bottom-nav{bottom:0!important}
+  .mini-player{bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+}
