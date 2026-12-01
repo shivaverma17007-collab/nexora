@@ -48,6 +48,18 @@ for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<[/]script>/gi)) {
 }
 
 for (const file of [
+  "assets/nexora-core.js",
+  "assets/nexora-tracking.js",
+  "assets/nexora-discipline.js",
+  "assets/nexora-study.js",
+  "assets/nexora-wellness.js",
+  "assets/nexora-flow.js",
+  "assets/nexora-hydration.js",
+  "assets/nexora-community.js",
+  "assets/nexora-insights.js",
+  "assets/nexora-account.js",
+  "assets/nexora-nova.js",
+  "assets/nexora-init.js",
   "assets/nexora-polish.js",
   "assets/nexora-quiz-v2.js",
   "assets/nexora-redesign.js",
@@ -56,6 +68,7 @@ for (const file of [
 ]) checkJs(file, read(file));
 
 for (const file of [
+  "assets/nexora-core.css",
   "assets/nexora-polish.css",
   "assets/nexora-redesign.css",
   "assets/nexora-evergreen.css"
