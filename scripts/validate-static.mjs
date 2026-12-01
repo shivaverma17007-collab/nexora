@@ -41,7 +41,7 @@ function checkLocalReference(owner, reference) {
 
 const html = read("index.html");
 for (const match of html.matchAll(/<(?:script|link|img|source)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
-  checkLocalReference("index.html", match[1]);
+  checkLocalReference(file, match[1]);
 }
 for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<[/]script>/gi)) {
   if (match[1].trim()) checkJs("index.html inline script", match[1]);
