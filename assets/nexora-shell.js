@@ -58,11 +58,6 @@
       const id=active?.id?.replace("view-","");
       nav.querySelectorAll("[data-nav]").forEach(button=>button.classList.toggle("active",button.dataset.nav===id));
     };
-    if(typeof window.navigateTo==="function"&&!window.navigateTo.__nxStudioWrapped){
-      const original=window.navigateTo;
-      const wrapped=function(id){const result=original.apply(this,arguments);sync();return result;};
-      wrapped.__nxStudioWrapped=true;window.navigateTo=wrapped;
-    }
     nav.querySelector('[data-nav="home"]')?.classList.add("active");
     const player=$("miniPlayer");
     if(player&&!$("nxMiniCollapse")){
