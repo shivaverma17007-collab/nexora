@@ -845,3 +845,44 @@ body{display:block!important;max-height:none!important}
   .nx-tracker-card{padding:13px!important}
   .nx-tracker-name{font-size:12px}
 }
+
+
+/* Accessible, non-blocking custom selection menus */
+.nx-select-wrap{min-width:0!important}
+.nx-select-trigger{
+  min-height:44px!important;width:100%!important;padding:11px 13px!important;
+  border:1px solid var(--border-subtle)!important;border-radius:13px!important;
+  background:var(--bg-input)!important;color:var(--text-primary)!important;
+  box-shadow:none!important;font-size:12px!important;text-align:left!important;
+}
+.nx-select-trigger:after{border-color:var(--accent-secondary)!important}
+.nx-select-wrap.nx-open .nx-select-trigger{
+  border-color:var(--accent-secondary)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-secondary) 13%,transparent)!important;
+}
+.nx-select-menu{
+  background:var(--bg-card-strong)!important;color:var(--text-primary)!important;
+  border:1px solid var(--border-subtle)!important;border-radius:17px!important;
+  box-shadow:0 22px 55px rgba(18,35,24,.2)!important;
+  max-height:min(58dvh,440px)!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;touch-action:pan-y!important;
+}
+.nx-select-heading{color:var(--text-primary)!important;border-color:var(--border-subtle)!important}
+.nx-select-option{color:var(--text-primary)!important;border-radius:10px!important}
+.nx-select-option:hover,.nx-select-option:focus-visible{background:var(--bg-input)!important}
+.nx-select-option[aria-selected="true"]{
+  color:var(--accent-primary)!important;
+  background:color-mix(in srgb,var(--accent-secondary) 12%,var(--bg-card))!important;
+}
+.nx-select-check{border-color:var(--accent-secondary)!important}
+.nx-select-option[aria-selected="true"] .nx-select-check{
+  background:var(--accent-primary)!important;border-color:var(--accent-primary)!important;color:#fff!important;
+}
+.nx-select-done{
+  background:linear-gradient(135deg,var(--nx-forest),#3f7950)!important;
+  border-radius:11px!important;
+}
+.nx-select-search{background:var(--bg-input)!important;color:var(--text-primary)!important}
+.nx-mini-restore{bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
+html:has(.nx-select-wrap.nx-open){overflow-y:auto!important}
+html:has(.nx-select-wrap.nx-open) body:after{display:none!important}
