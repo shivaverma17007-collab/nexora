@@ -42,6 +42,23 @@ function checkLocalReference(owner, reference) {
 const html = read("index.html");
 const bootstrap = read("scripts/bootstrap.js");
 checkJs("scripts/bootstrap.js", bootstrap);
+let moduleManifest;
+try {
+  moduleManifest = JSON.parse(read("scripts/frontend-modules.json"));
+  const declared = moduleManifest.modules.map((module) => module.path);
+  const loaded = [...bootstrap.matchAll(/["'](\.\/assets\/[^"']+\.js)["']/g)].map((match) => match[1].slice(2));
+  if (JSON.stringify(declared) !== JSON.stringify(loaded)) {
+    errors.push("scripts/frontend-modules.json: module order does not match scripts/bootstrap.js");
+  }
+  for (const file of [...declared, ...(moduleManifest.legacyNotLoaded || [])]) {
+    if (!exists(file)) errors.push("Module manifest references missing file: " + file);
+  }
+  for (const file of moduleManifest.legacyNotLoaded || []) {
+    if (loaded.includes(file)) errors.push("Legacy monolith must not be loaded with feature modules: " + file);
+  }
+} catch (error) {
+  errors.push("scripts/frontend-modules.json is invalid: " + error.message);
+}
 const shellParts = [
   "pages/shell-top.html",
   "pages/features/personal-growth.html",
