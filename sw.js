@@ -19,6 +19,7 @@ const CORE = [
   "./assets/tracker-mindfulness.svg",
   "./assets/tracker-sleep.svg",
   "./assets/tracker-reading.svg",
+  "./assets/tracker-personal.svg",
   "./nexora-premium-logo.svg",
   "./icon-192.png",
   "./icon-512.png",
