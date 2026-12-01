@@ -5,6 +5,8 @@ const CORE = [
   "./index.html",
   "./manifest.json",
   "./assets/nexora.css",
+  "./assets/nexora-core.css",
+  "./assets/nexora-app.js",
   "./assets/nexora-polish.css",
   "./assets/nexora-polish.js",
   "./assets/nexora-redesign.css",
