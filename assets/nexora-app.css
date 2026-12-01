@@ -2965,3 +2965,5 @@ html[data-theme="dark"] .btn-primary{color:#15251b!important}
 
 /* Minimal accessible bootstrap state; kept outside the HTML shell. */
 .nx-boot-loading{padding:24px;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--text-muted,#64748b)}
+
+.nx-boot-error{max-width:680px;margin:12vh auto;padding:24px;font:16px/1.6 system-ui,sans-serif;color:#20242a}
