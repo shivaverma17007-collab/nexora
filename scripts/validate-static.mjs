@@ -93,6 +93,39 @@ else {
   }
 }
 
+
+// Validate the actual HTML entry point rather than relying only on a hand-maintained list.
+// This catches newly added, removed, renamed, or accidentally duplicated runtime assets.
+const runtimeScripts = [];
+const runtimeStylesheets = [];
+for (const match of html.matchAll(/<script\\b[^>]*?src=["']([^"']+)["'][^>]*>/gi)) {
+  const reference = match[1];
+  checkLocalReference("index.html", reference);
+  if (/^(https?:|data:|\/\/)/i.test(reference)) continue;
+  const clean = reference.split(/[?#]/, 1)[0];
+  if (runtimeScripts.includes(clean)) errors.push(`Duplicate script reference in index.html: ${clean}`);
+  else runtimeScripts.push(clean);
+  if (exists(clean)) checkJs(clean, read(clean));
+}
+for (const match of html.matchAll(/<link\\b[^>]*?href=["']([^"']+)["'][^>]*>/gi)) {
+  const tag = match[0];
+  if (!/rel=["']stylesheet["']/i.test(tag)) continue;
+  const reference = match[1];
+  checkLocalReference("index.html", reference);
+  if (/^(https?:|data:|\/\/)/i.test(reference)) continue;
+  const clean = reference.split(/[?#]/, 1)[0];
+  if (runtimeStylesheets.includes(clean)) errors.push(`Duplicate stylesheet reference in index.html: ${clean}`);
+  else runtimeStylesheets.push(clean);
+  if (exists(clean)) {
+    const css = read(clean);
+    checkCss(clean, css);
+    for (const asset of css.matchAll(/url\\(\\s*["']?([^)"']+)["']?\\s*\\)/gi)) {
+      checkLocalReference(clean, asset[1]);
+    }
+  }
+}
+console.log(`Runtime entry-point audit: ${runtimeScripts.length} local scripts and ${runtimeStylesheets.length} local stylesheets discovered.`);
+
 if (errors.length) {
   console.error("NEXORA validation failed:");
   for (const error of errors) console.error(" - " + error);
