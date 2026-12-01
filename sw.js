@@ -1,5 +1,5 @@
 /* NEXORA Rebuild v2 — versioned PWA cache */
-const CACHE = "nexora-modular-shell-v4-20261201";
+const CACHE = "nexora-gemini-reference-v1-20261201";
 const CORE = [
   "./",
   "./index.html",
@@ -11,7 +11,6 @@ const CORE = [
   "./assets/nexora-app.css",
   "./scripts/bootstrap.js",
   "./manifest.json",
-  "./assets/nexora.css",
   "./assets/nexora-core.js",
   "./assets/nexora-navigation.js",
   "./assets/nexora-auth.js",

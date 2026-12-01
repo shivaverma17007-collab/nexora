@@ -101,13 +101,7 @@ catch (error) { errors.push("Combined runtime script scope: " + error.message); 
 const sw = read("sw.js");
 checkJs("sw.js", sw);
 
-for (const file of [
-  "assets/nexora-app.css",
-  "assets/nexora-core.css",
-  "assets/nexora-polish.css",
-  "assets/nexora-redesign.css",
-  "assets/nexora-evergreen.css"
-]) {
+for (const file of ["assets/nexora-app.css"]) {
   const css = read(file);
   checkCss(file, css);
   for (const match of css.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/gi)) {

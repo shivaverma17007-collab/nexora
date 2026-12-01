@@ -1,10 +1,8 @@
 {
   "version": 1,
   "executionMode": "classic-script",
-  "reason": "Existing feature code shares legacy globals and inline HTML handlers; migrate to ES modules only after explicit import/export boundaries are implemented.",
-  "legacyNotLoaded": [
-    "assets/nexora-app.js"
-  ],
+  "reason": "One active visual system in assets/nexora-app.css; feature logic remains in ordered classic scripts until safe module boundaries are implemented.",
+  "legacyNotLoaded": [],
   "modules": [
     {
       "path": "assets/nexora-core.js",
