@@ -55,7 +55,7 @@
     }
     nav.querySelector('[data-nav="home"]')?.classList.add("active");
     const player=$("miniPlayer");
-    if(player&&window.matchMedia&&window.matchMedia("(max-width: 600px)").matches)document.body.classList.add("nx-mini-dismissed");
+    if(player&&window.matchMedia&&window.matchMedia("(max-width: 800px)").matches)document.body.classList.add("nx-mini-dismissed");
     if(player&&!$("nxMiniCollapse")){
       const controls=player.lastElementChild;
       if(controls){
