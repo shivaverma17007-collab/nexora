@@ -196,12 +196,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .nx-help-faq summary{font-size:.82rem;font-weight:700;cursor:pointer}
 .nx-help-faq p{font-size:.76rem;color:var(--text-muted);line-height:1.55;margin-top:8px}
 /* Android-friendly selection sheet + modal surfaces */
-html:has(.nx-select-wrap.nx-open){overflow:hidden}
-html:has(.nx-select-wrap.nx-open) body:after{
-  content:"";position:fixed;inset:0;z-index:10040;
-  background:rgba(4,7,18,.58);backdrop-filter:blur(3px);
-  -webkit-backdrop-filter:blur(3px);pointer-events:none
-}
+/* Selection menus do not lock the document scroll; menus scroll independently. */
 .nx-select-menu{
   z-index:10050!important;border-radius:18px!important;
   border-color:var(--border-glow)!important;
