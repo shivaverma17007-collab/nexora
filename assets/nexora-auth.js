@@ -41,7 +41,7 @@ function enterNexoraAsGuest() {
       const pending = window.nexoraPendingSignup;
       const token = String(document.getElementById("signupOtpInput")?.value || "").trim();
       if (!pending?.email || !token) { showToast("Enter the 6-digit code."); return; }
-      if (!/^\\d{6}$/.test(token)) { showToast("OTP must be exactly 6 digits."); return; }
+      if (!/^\d{6}$/.test(token)) { showToast("OTP must be exactly 6 digits."); return; }
       const { data, error } = await sb.auth.verifyOtp({ email: pending.email, token, type: "signup" });
       if (error) { showToast(error.message); return; }
       if (!data?.session?.user) { showToast("Code verified but session was not created. Please sign in."); return; }
