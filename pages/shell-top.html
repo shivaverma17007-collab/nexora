@@ -1,0 +1,59 @@
+<div class="ambient-backdrop"></div>
+  <div class="starfield"></div>
+  <div id="toast" class="toast-pill" role="status" aria-live="polite"></div>
+
+
+  <div class="nx-splash" id="nexoraSplash" aria-label="Loading NEXORA" role="status">
+    <div class="nx-splash-glow"></div>
+    <img src="./nexora-premium-logo.svg" alt="" class="nx-splash-logo">
+    <div class="nx-splash-wordmark">NEXORA</div>
+    <div class="nx-splash-caption">PLAN · FOCUS · ACHIEVE</div>
+    <div class="nx-splash-track"><span></span></div>
+    <div class="nx-splash-status">Preparing your space</div>
+  </div>
+
+  <section class="nexora-entry-gate open" id="nexoraEntryGate" aria-label="Welcome to NEXORA">
+    <div class="nexora-entry-panel">
+      <div class="nexora-entry-brand"><span class="nexora-entry-mark" aria-hidden="true">N</span><span>NEXORA</span></div>
+      <span class="nexora-entry-eyebrow">A space to become your next self</span>
+      <h1>Grow with purpose.</h1>
+      <p>Build discipline, find focus, study with intention and make room for mindful moments.</p>
+      <div class="nexora-entry-actions">
+        <button class="btn btn-primary" type="button" data-nx-click="nx-handler-0">Sign in to NEXORA <span>→</span></button>
+        <button class="btn" type="button" data-nx-click="nx-handler-1">Create an account</button>
+        <button class="btn nexora-entry-explore" type="button" data-nx-click="nx-handler-2">Explore without signing in</button>
+      </div>
+      <span class="nexora-entry-note">Guest progress stays on this device. Sign in whenever you're ready to sync.</span>
+    </div>
+  </section>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="openDrawerBtn" aria-label="Open Navigation Menu" title="All Modules">☰</button>
+      <div class="brand-cluster" data-nx-click="nx-handler-3">
+        <span class="brand-title">NEXORA</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="streak-pill" title="Active Mashaal Streak">🔥 <span id="topStreakCount">0</span>d</div>
+      <button class="icon-btn" id="quickThemeBtn" aria-label="Toggle Light/Dark Theme" title="Switch Theme">🌙</button>
+      <button class="icon-btn" id="topAccountBtn" aria-label="Account & Profile" title="Account & Profile">👤</button>
+    </div>
+  </header>
+
+  <!-- Slide-Over Hamburger Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" data-nx-click="nx-handler-4"></div>
+  <aside class="drawer-panel" id="menuPanel" aria-label="NEXORA Modules">
+    <div data-nx-style="nx-inline-style-0">
+      <div>
+        <div class="brand-title" data-nx-style="nx-inline-style-1">NEXORA SANCTUARY</div>
+        <div class="card-sub" id="drawerUserLabel">Guest Explorer</div>
+      </div>
+      <button class="icon-btn" data-nx-click="nx-handler-4" aria-label="Close Menu">✕</button>
+    </div>
+    <div id="drawerLinks"></div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="app-shell">
