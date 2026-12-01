@@ -9,6 +9,7 @@ NEXORA is a responsive, installable personal-growth and study application served
 - `assets/nexora-redesign.css/js` — responsive workspace, modal and navigation components.
 - `assets/nexora-evergreen.css/js` — current evergreen theme, module accents, loading layer, navigation and presentation enhancements.
 - `assets/nexora-quiz-v2.js` — Supabase-backed practice and mock-test interface.
+- `assets/nexora.css` — retained for the separate privacy/terms pages only; it is not part of the main app stylesheet stack.
 - `sw.js` and `manifest.json` — installable PWA caching and application metadata.
 - `supabase/functions/nexora-ai/index.ts` — NOVA backend Edge Function.
 - `supabase/migrations/` — tracked database migrations.
