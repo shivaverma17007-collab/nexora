@@ -53,7 +53,7 @@ for (const file of shellParts) {
   if (!exists(file)) { errors.push("Missing app template: " + file); continue; }
   const template = read(file);
   if (!template.trim()) errors.push("Empty app template: " + file);
-  for (const match of template.matchAll(/<(?:script|link|img|source|audio|video)\\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
+  for (const match of template.matchAll(/<(?:script|link|img|source|audio|video)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
     checkLocalReference(file, match[1]);
   }
 }
