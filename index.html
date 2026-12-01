@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="stylesheet" href="./assets/nexora-core.css" />
+  <link rel="stylesheet" href="./assets/nexora-inline-extracted.css" />
 
 
 
@@ -45,9 +46,9 @@
       <h1>Grow with purpose.</h1>
       <p>Build discipline, find focus, study with intention and make room for mindful moments.</p>
       <div class="nexora-entry-actions">
-        <button class="btn btn-primary" type="button" onclick="openAuthDialog('signin')">Sign in to NEXORA <span>→</span></button>
-        <button class="btn" type="button" onclick="openAuthDialog('signup')">Create an account</button>
-        <button class="btn nexora-entry-explore" type="button" onclick="enterNexoraAsGuest()">Explore without signing in</button>
+        <button class="btn btn-primary" type="button" data-nx-click="nx-handler-0">Sign in to NEXORA <span>→</span></button>
+        <button class="btn" type="button" data-nx-click="nx-handler-1">Create an account</button>
+        <button class="btn nexora-entry-explore" type="button" data-nx-click="nx-handler-2">Explore without signing in</button>
       </div>
       <span class="nexora-entry-note">Guest progress stays on this device. Sign in whenever you're ready to sync.</span>
     </div>
@@ -57,7 +58,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <button class="icon-btn" id="openDrawerBtn" aria-label="Open Navigation Menu" title="All Modules">☰</button>
-      <div class="brand-cluster" onclick="navigateTo('home')">
+      <div class="brand-cluster" data-nx-click="nx-handler-3">
         <span class="brand-title">NEXORA</span>
       </div>
     </div>
@@ -69,14 +70,14 @@
   </header>
 
   <!-- Slide-Over Hamburger Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <div class="drawer-backdrop" id="drawerBackdrop" data-nx-click="nx-handler-4"></div>
   <aside class="drawer-panel" id="menuPanel" aria-label="NEXORA Modules">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding:0 4px;">
+    <div data-nx-style="nx-inline-style-0">
       <div>
-        <div class="brand-title" style="font-size:1.08rem;">NEXORA SANCTUARY</div>
+        <div class="brand-title" data-nx-style="nx-inline-style-1">NEXORA SANCTUARY</div>
         <div class="card-sub" id="drawerUserLabel">Guest Explorer</div>
       </div>
-      <button class="icon-btn" onclick="closeDrawer()" aria-label="Close Menu">✕</button>
+      <button class="icon-btn" data-nx-click="nx-handler-4" aria-label="Close Menu">✕</button>
     </div>
     <div id="drawerLinks"></div>
   </aside>
@@ -93,7 +94,7 @@
         </div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;">
+      <div class="grid-4" data-nx-style="nx-inline-style-2">
         <div class="stat-tile">
           <div class="stat-lbl">Active Trackers</div>
           <div class="stat-val" id="statActiveTrackers">0</div>
@@ -119,9 +120,9 @@
             <div class="card-title">Your trackers</div>
             <div class="card-sub">Sprint, Freestyle &amp; End-Date goal trackers with daily task check-offs</div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm" onclick="navigateTo('tracking')">All Modes</button>
-            <button class="btn btn-primary btn-sm" onclick="openCreateTrackerModal()">+ New Tracker</button>
+          <div data-nx-style="nx-inline-style-3">
+            <button class="btn btn-sm" data-nx-click="nx-handler-5">All Modes</button>
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-6">+ New Tracker</button>
           </div>
         </div>
         <div id="homeTrackersList"></div>
@@ -134,15 +135,15 @@
             <div class="card-title">Quick actions &amp; hydration</div>
             <div class="card-sub">Log water or jump directly into deep work &amp; reflection</div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-sm" onclick="logWater(250)">+250 ml</button>
-            <button class="btn btn-sm" onclick="logWater(500)">+500 ml</button>
-            <button class="btn btn-sm" onclick="navigateTo('flow')">🎧 NEXORA Flow</button>
-            <button class="btn btn-sm" onclick="navigateTo('quizzes')">📝 Quizzes &amp; PYQs</button>
+          <div data-nx-style="nx-inline-style-4">
+            <button class="btn btn-sm" data-nx-click="nx-handler-7">+250 ml</button>
+            <button class="btn btn-sm" data-nx-click="nx-handler-8">+500 ml</button>
+            <button class="btn btn-sm" data-nx-click="nx-handler-9">🎧 NEXORA Flow</button>
+            <button class="btn btn-sm" data-nx-click="nx-handler-10">📝 Quizzes &amp; PYQs</button>
           </div>
         </div>
         <div class="progress-track">
-          <div class="progress-fill" id="homeWaterBar" style="width:0%"></div>
+          <div class="progress-fill" id="homeWaterBar" data-nx-style="nx-inline-style-5"></div>
         </div>
       </div>
     </section>
@@ -163,18 +164,18 @@
             <div class="card-title">Active discipline program</div>
             <div class="card-sub">7-Day, 10-Day, 14-Day &amp; Unlimited Discipline Tracks</div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <select id="disciplineProgramSelect" class="select" style="width:auto;" onchange="switchDisciplineProgram(this.value)">
+          <div data-nx-style="nx-inline-style-6">
+            <select id="disciplineProgramSelect" class="select" data-nx-style="nx-inline-style-7" data-nx-change="nx-handler-11">
               <option value="7">7-Day Foundation</option>
               <option value="10">10-Day Focus Surge</option>
               <option value="14">14-Day Tapasya</option>
               <option value="unlimited">Unlimited Sankalp</option>
             </select>
-            <button class="btn btn-primary btn-sm" onclick="openAddDisciplineTaskModal()">+ Daily Rule</button>
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-12">+ Daily Rule</button>
           </div>
         </div>
 
-        <div class="grid-3" style="margin-bottom:14px;">
+        <div class="grid-3" data-nx-style="nx-inline-style-8">
           <div class="stat-tile">
             <div class="stat-lbl">Current Streak</div>
             <div class="stat-val" id="discStreakVal">0 Days</div>
@@ -190,33 +191,33 @@
         </div>
 
         <!-- Intensity Selector -->
-        <div style="margin-bottom:14px;">
-          <div class="card-sub" style="margin-bottom:6px;">Today's Effort Intensity</div>
+        <div data-nx-style="nx-inline-style-9">
+          <div class="card-sub" data-nx-style="nx-inline-style-10">Today's Effort Intensity</div>
           <div class="chip-row" id="intensityChips">
-            <button class="chip" data-intensity="Light" onclick="setDisciplineIntensity('Light')">🌱 Light</button>
-            <button class="chip active" data-intensity="Steady" onclick="setDisciplineIntensity('Steady')">⚡ Steady</button>
-            <button class="chip" data-intensity="Intense" onclick="setDisciplineIntensity('Intense')">🔥 Intense</button>
+            <button class="chip" data-intensity="Light" data-nx-click="nx-handler-13">🌱 Light</button>
+            <button class="chip active" data-intensity="Steady" data-nx-click="nx-handler-14">⚡ Steady</button>
+            <button class="chip" data-intensity="Intense" data-nx-click="nx-handler-15">🔥 Intense</button>
           </div>
         </div>
 
         <!-- Daily Tick / Cross Checklist -->
-        <div class="card-title" style="font-size:0.95rem;margin-bottom:6px;">Today's Discipline Rules (✓ Done / × Missed)</div>
+        <div class="card-title" data-nx-style="nx-inline-style-11">Today's Discipline Rules (✓ Done / × Missed)</div>
         <div id="disciplineChecklist"></div>
 
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="markDisciplineDayStatus('done')">✓ Complete Today's Sankalp</button>
-          <button class="btn btn-danger" onclick="markDisciplineDayStatus('missed')">× Log Missed Day</button>
+        <div data-nx-style="nx-inline-style-12">
+          <button class="btn btn-primary" data-nx-click="nx-handler-16">✓ Complete Today's Sankalp</button>
+          <button class="btn btn-danger" data-nx-click="nx-handler-17">× Log Missed Day</button>
         </div>
       </div>
 
       <!-- Life Track Pillars & 14-Day History Grid -->
       <div class="grid-2">
         <div class="glass-card">
-          <div class="card-title" style="margin-bottom:10px;">Life track pillars</div>
+          <div class="card-title" data-nx-style="nx-inline-style-13">Life track pillars</div>
           <div id="lifePillarsList"></div>
         </div>
         <div class="glass-card">
-          <div class="card-title" style="margin-bottom:6px;">Discipline history · last 14 days</div>
+          <div class="card-title" data-nx-style="nx-inline-style-14">Discipline history · last 14 days</div>
           <div class="card-sub">Green = Completed • Red = Missed</div>
           <div class="cal-grid" id="disciplineCalendar"></div>
         </div>
@@ -235,15 +236,15 @@
 
       <div class="glass-card">
         <div class="chip-row" id="studyModeChips">
-          <button class="chip active" onclick="selectTimerPreset('Focus 25', 25, this)">Focus 25 (25m)</button>
-          <button class="chip" onclick="selectTimerPreset('Revision', 45, this)">Revision (45m)</button>
-          <button class="chip" onclick="selectTimerPreset('Minor Break', 5, this)">Minor Break (5m)</button>
-          <button class="chip" onclick="selectTimerPreset('Major Break', 15, this)">Major Break (15m)</button>
-          <button class="chip" onclick="openCustomTimerModal()">Custom</button>
-          <button class="chip" onclick="selectStopwatchMode(this)">Stopwatch</button>
+          <button class="chip active" data-nx-click="nx-handler-18">Focus 25 (25m)</button>
+          <button class="chip" data-nx-click="nx-handler-19">Revision (45m)</button>
+          <button class="chip" data-nx-click="nx-handler-20">Minor Break (5m)</button>
+          <button class="chip" data-nx-click="nx-handler-21">Major Break (15m)</button>
+          <button class="chip" data-nx-click="nx-handler-22">Custom</button>
+          <button class="chip" data-nx-click="nx-handler-23">Stopwatch</button>
         </div>
 
-        <div class="grid-2" style="align-items:center;">
+        <div class="grid-2" data-nx-style="nx-inline-style-15">
           <div>
             <div class="timer-ring-wrap">
               <svg width="224" height="224" viewBox="0 0 224 224">
@@ -256,36 +257,36 @@
                 <div class="card-sub" id="timerSubjectBadge">Mathematics</div>
               </div>
             </div>
-            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-primary" id="timerStartPauseBtn" onclick="toggleStudyTimer()">▶ Start</button>
-              <button class="btn" onclick="resetStudyTimer()">↺ Reset</button>
-              <button class="btn btn-gold" onclick="completeStudySessionNow()">✓ Log Session</button>
+            <div data-nx-style="nx-inline-style-16">
+              <button class="btn btn-primary" id="timerStartPauseBtn" data-nx-click="nx-handler-24">▶ Start</button>
+              <button class="btn" data-nx-click="nx-handler-25">↺ Reset</button>
+              <button class="btn btn-gold" data-nx-click="nx-handler-26">✓ Log Session</button>
             </div>
           </div>
 
           <div>
-            <div class="card-title" style="font-size:0.96rem;margin-bottom:8px;">📚 Study Subject &amp; Notes</div>
-            <div style="display:flex;gap:8px;margin-bottom:10px;">
-              <select id="studySubjectSelect" class="select" onchange="updateActiveSubject(this.value)"></select>
-              <button class="btn btn-sm" onclick="openAddSubjectModal()">+ Subject</button>
+            <div class="card-title" data-nx-style="nx-inline-style-17">📚 Study Subject &amp; Notes</div>
+            <div data-nx-style="nx-inline-style-18">
+              <select id="studySubjectSelect" class="select" data-nx-change="nx-handler-27"></select>
+              <button class="btn btn-sm" data-nx-click="nx-handler-28">+ Subject</button>
             </div>
-            <input type="text" id="studyTopicInput" class="input" placeholder="Current topic (e.g., Trigonometry PYQs, Shorthand Dictation)..." style="margin-bottom:12px;" />
+            <input type="text" id="studyTopicInput" class="input" placeholder="Current topic (e.g., Trigonometry PYQs, Shorthand Dictation)..." data-nx-style="nx-inline-style-19" />
 
             <!-- Separate Expandable Music Tool Card -->
-            <div style="padding:12px;border-radius:14px;background:var(--bg-input);border:1px solid var(--border-subtle);">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div data-nx-style="nx-inline-style-20">
+              <div data-nx-style="nx-inline-style-21">
                 <div>
-                  <div style="font-size:0.86rem;font-weight:700;">🎧 Study Soundscape (NEXORA Flow)</div>
+                  <div data-nx-style="nx-inline-style-22">🎧 Study Soundscape (NEXORA Flow)</div>
                   <div class="card-sub" id="studyMusicStatus">Separate HTML5 audio player</div>
                 </div>
-                <button class="btn btn-sm" onclick="toggleStudyMusicDrawer()">Expand ▾</button>
+                <button class="btn btn-sm" data-nx-click="nx-handler-29">Expand ▾</button>
               </div>
-              <div id="studyMusicDrawer" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle);">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-sm btn-primary" onclick="playCategoryQuick('Deep Focus')">Deep Focus</button>
-                  <button class="btn btn-sm" onclick="playCategoryQuick('Study Ambience')">Study Ambience</button>
-                  <button class="btn btn-sm" onclick="togglePlayPause()">⏯ Play/Pause</button>
-                  <button class="btn btn-sm" onclick="navigateTo('flow')">Open Full Flow →</button>
+              <div id="studyMusicDrawer" data-nx-style="nx-inline-style-23">
+                <div data-nx-style="nx-inline-style-24">
+                  <button class="btn btn-sm btn-primary" data-nx-click="nx-handler-30">Deep Focus</button>
+                  <button class="btn btn-sm" data-nx-click="nx-handler-31">Study Ambience</button>
+                  <button class="btn btn-sm" data-nx-click="nx-handler-32">⏯ Play/Pause</button>
+                  <button class="btn btn-sm" data-nx-click="nx-handler-9">Open Full Flow →</button>
                 </div>
               </div>
             </div>
@@ -320,28 +321,28 @@
               <div class="card-title">🧘 Guided Meditation Sessions</div>
               <div class="card-sub">Bilingual voice-guided &amp; timer meditation</div>
             </div>
-            <div class="chip-row" style="margin:0;">
-              <button class="chip active" id="medLangEn" onclick="setMeditationLang('en')">English</button>
-              <button class="chip" id="medLangHi" onclick="setMeditationLang('hi')">हिंदी</button>
+            <div class="chip-row" data-nx-style="nx-inline-style-25">
+              <button class="chip active" id="medLangEn" data-nx-click="nx-handler-33">English</button>
+              <button class="chip" id="medLangHi" data-nx-click="nx-handler-34">हिंदी</button>
             </div>
           </div>
           <div class="chip-row" id="medDurationChips">
-            <button class="chip active" onclick="setMeditationDuration(5, this)">5 min</button>
-            <button class="chip" onclick="setMeditationDuration(10, this)">10 min</button>
-            <button class="chip" onclick="setMeditationDuration(15, this)">15 min</button>
-            <button class="chip" onclick="setMeditationDuration(20, this)">20 min</button>
+            <button class="chip active" data-nx-click="nx-handler-35">5 min</button>
+            <button class="chip" data-nx-click="nx-handler-36">10 min</button>
+            <button class="chip" data-nx-click="nx-handler-37">15 min</button>
+            <button class="chip" data-nx-click="nx-handler-38">20 min</button>
           </div>
           <div id="meditationSessionCards"></div>
-          <div id="activeMeditationPanel" style="display:none;margin-top:12px;padding:14px;border-radius:14px;background:var(--bg-input);border:1px solid var(--border-glow);">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div id="activeMeditationPanel" data-nx-style="nx-inline-style-26">
+            <div data-nx-style="nx-inline-style-27">
               <strong id="activeMedTitle">Session</strong>
-              <span id="activeMedTimer" style="font-weight:800;font-size:1.1rem;">05:00</span>
+              <span id="activeMedTimer" data-nx-style="nx-inline-style-28">05:00</span>
             </div>
-            <p id="activeMedPrompt" style="font-size:0.86rem;color:var(--text-secondary);margin:8px 0 12px;line-height:1.5;"></p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-primary btn-sm" onclick="toggleMeditationRun()" id="medRunBtn">⏸ Pause</button>
-              <button class="btn btn-sm" onclick="speakCurrentMeditationPrompt()">🔊 Voice Guide</button>
-              <button class="btn btn-danger btn-sm" onclick="stopMeditationSession(true)">✓ Finish &amp; Log</button>
+            <p id="activeMedPrompt" data-nx-style="nx-inline-style-29"></p>
+            <div data-nx-style="nx-inline-style-30">
+              <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-39" id="medRunBtn">⏸ Pause</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-40">🔊 Voice Guide</button>
+              <button class="btn btn-danger btn-sm" data-nx-click="nx-handler-41">✓ Finish &amp; Log</button>
             </div>
           </div>
         </div>
@@ -355,16 +356,16 @@
             </div>
           </div>
           <div class="chip-row" id="breathPatternChips">
-            <button class="chip active" onclick="setBreathPattern('box', this)">Box (4-4-4-4)</button>
-            <button class="chip" onclick="setBreathPattern('478', this)">4-7-8 Relax</button>
-            <button class="chip" onclick="setBreathPattern('balanced', this)">Balanced (5-5)</button>
+            <button class="chip active" data-nx-click="nx-handler-42">Box (4-4-4-4)</button>
+            <button class="chip" data-nx-click="nx-handler-43">4-7-8 Relax</button>
+            <button class="chip" data-nx-click="nx-handler-44">Balanced (5-5)</button>
           </div>
           <div class="breath-orb-stage">
             <div class="breath-orb" id="breathOrb">Ready</div>
-            <div class="card-sub" id="breathInstruction" style="margin-top:12px;">Tap Start Breathing to begin guided rhythm</div>
-            <div style="display:flex;gap:10px;margin-top:12px;">
-              <button class="btn btn-primary btn-sm" id="breathToggleBtn" onclick="toggleBreathingExercise()">Start Breathing</button>
-              <button class="btn btn-sm" onclick="playCategoryQuick('Nature Sounds')">🌊 Nature Sounds</button>
+            <div class="card-sub" id="breathInstruction" data-nx-style="nx-inline-style-31">Tap Start Breathing to begin guided rhythm</div>
+            <div data-nx-style="nx-inline-style-32">
+              <button class="btn btn-primary btn-sm" id="breathToggleBtn" data-nx-click="nx-handler-45">Start Breathing</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-46">🌊 Nature Sounds</button>
             </div>
           </div>
         </div>
@@ -379,13 +380,13 @@
             <div class="card-title">📊 All Trackers &amp; Goal Modes</div>
             <div class="card-sub">Filter by Sprint, Freestyle, or End-Date trackers</div>
           </div>
-          <button class="btn btn-primary btn-sm" onclick="openCreateTrackerModal()">+ Create Tracker</button>
+          <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-6">+ Create Tracker</button>
         </div>
         <div class="chip-row" id="trackerFilterChips">
-          <button class="chip active" onclick="filterTrackers('all', this)">All Trackers</button>
-          <button class="chip" onclick="filterTrackers('sprint', this)">⚡ Sprint Mode</button>
-          <button class="chip" onclick="filterTrackers('freestyle', this)">🌊 Freestyle Mode</button>
-          <button class="chip" onclick="filterTrackers('end-date', this)">📅 End-Date Goal</button>
+          <button class="chip active" data-nx-click="nx-handler-47">All Trackers</button>
+          <button class="chip" data-nx-click="nx-handler-48">⚡ Sprint Mode</button>
+          <button class="chip" data-nx-click="nx-handler-49">🌊 Freestyle Mode</button>
+          <button class="chip" data-nx-click="nx-handler-50">📅 End-Date Goal</button>
         </div>
         <div id="allTrackersList"></div>
       </div>
@@ -399,51 +400,51 @@
             <div class="card-title">NEXORA Flow · audio sanctuary</div>
             <div class="card-sub">6 Curated Categories • HoliznaCC0 (CC0) &amp; Purrple Cat (CC BY 4.0) + Local MP3 Loader</div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <label class="btn btn-sm" style="cursor:pointer;">
+          <div data-nx-style="nx-inline-style-33">
+            <label class="btn btn-sm" data-nx-style="nx-inline-style-34">
               + Load Local MP3
-              <input type="file" id="localMp3Input" accept="audio/mp3,audio/*" multiple style="display:none;" onchange="handleLocalMp3Upload(event)" />
+              <input type="file" id="localMp3Input" accept="audio/mp3,audio/*" multiple data-nx-style="nx-inline-style-35" data-nx-change="nx-handler-51" />
             </label>
-            <button class="btn btn-primary btn-sm" onclick="openFullScreenPlayer()">⛶ Full-Screen Player</button>
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-52">⛶ Full-Screen Player</button>
           </div>
         </div>
 
         <!-- Search & Filter Tabs -->
-        <div class="grid-2" style="margin-bottom:12px;">
-          <input type="text" id="flowSearchInput" class="input" placeholder="Search tracks, artists, or moods..." oninput="renderFlowTracks()" />
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <button class="chip active" id="flowTabAll" onclick="setFlowCollection('all', this)">All Tracks</button>
-            <button class="chip" id="flowTabFav" onclick="setFlowCollection('favorites', this)">♥ Favorites</button>
-            <button class="chip" id="flowTabRecent" onclick="setFlowCollection('recent', this)">🕒 Recently Played</button>
-            <button class="chip" id="flowTabPlaylists" onclick="setFlowCollection('playlists', this)">📑 Playlists</button>
+        <div class="grid-2" data-nx-style="nx-inline-style-36">
+          <input type="text" id="flowSearchInput" class="input" placeholder="Search tracks, artists, or moods..." data-nx-input="nx-handler-53" />
+          <div data-nx-style="nx-inline-style-37">
+            <button class="chip active" id="flowTabAll" data-nx-click="nx-handler-54">All Tracks</button>
+            <button class="chip" id="flowTabFav" data-nx-click="nx-handler-55">♥ Favorites</button>
+            <button class="chip" id="flowTabRecent" data-nx-click="nx-handler-56">🕒 Recently Played</button>
+            <button class="chip" id="flowTabPlaylists" data-nx-click="nx-handler-57">📑 Playlists</button>
           </div>
         </div>
 
         <!-- 6 Categories -->
         <div class="chip-row" id="flowCategoryChips">
-          <button class="chip active" onclick="setFlowCategory('All', this)">All 6 Categories</button>
-          <button class="chip" onclick="setFlowCategory('Deep Focus', this)">1. Deep Focus</button>
-          <button class="chip" onclick="setFlowCategory('Relax & Break', this)">2. Lo-Fi / Relax &amp; Break</button>
-          <button class="chip" onclick="setFlowCategory('Study Ambience', this)">3. Study Ambience</button>
-          <button class="chip" onclick="setFlowCategory('Nature Sounds', this)">4. Nature Sounds</button>
-          <button class="chip" onclick="setFlowCategory('Meditation', this)">5. Meditation</button>
-          <button class="chip" onclick="setFlowCategory('Sleep & Dreamscape', this)">6. Sleep &amp; Dreamscape</button>
+          <button class="chip active" data-nx-click="nx-handler-58">All 6 Categories</button>
+          <button class="chip" data-nx-click="nx-handler-59">1. Deep Focus</button>
+          <button class="chip" data-nx-click="nx-handler-60">2. Lo-Fi / Relax &amp; Break</button>
+          <button class="chip" data-nx-click="nx-handler-61">3. Study Ambience</button>
+          <button class="chip" data-nx-click="nx-handler-62">4. Nature Sounds</button>
+          <button class="chip" data-nx-click="nx-handler-63">5. Meditation</button>
+          <button class="chip" data-nx-click="nx-handler-64">6. Sleep &amp; Dreamscape</button>
         </div>
 
         <!-- Playback Controls Bar -->
-        <div style="padding:14px;border-radius:16px;background:var(--bg-input);border:1px solid var(--border-subtle);margin-bottom:14px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div data-nx-style="nx-inline-style-38">
+          <div data-nx-style="nx-inline-style-39">
             <div>
-              <div style="font-weight:800;font-size:0.96rem;" id="flowCurrentTitle">Select a track to begin</div>
+              <div data-nx-style="nx-inline-style-40" id="flowCurrentTitle">Select a track to begin</div>
               <div class="card-sub" id="flowCurrentMeta">HTML5 Audio • CC0 / CC BY 4.0 Verified</div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-sm" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">🔀 Off</button>
-              <button class="btn btn-sm" onclick="prevTrack()" title="Previous">⏮</button>
-              <button class="btn btn-primary btn-sm" id="flowPlayPauseBtn" onclick="togglePlayPause()">▶ Play</button>
-              <button class="btn btn-sm" onclick="nextTrack()" title="Next">⏭</button>
-              <button class="btn btn-sm" id="repeatBtn" onclick="cycleRepeat()" title="Repeat">🔁 Off</button>
-              <select id="sleepTimerSelect" class="select" style="width:auto;padding:6px 10px;font-size:0.78rem;" onchange="setSleepTimer(this.value)">
+            <div data-nx-style="nx-inline-style-41">
+              <button class="btn btn-sm" id="shuffleBtn" data-nx-click="nx-handler-65" title="Shuffle">🔀 Off</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-66" title="Previous">⏮</button>
+              <button class="btn btn-primary btn-sm" id="flowPlayPauseBtn" data-nx-click="nx-handler-32">▶ Play</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-67" title="Next">⏭</button>
+              <button class="btn btn-sm" id="repeatBtn" data-nx-click="nx-handler-68" title="Repeat">🔁 Off</button>
+              <select id="sleepTimerSelect" class="select" data-nx-style="nx-inline-style-42" data-nx-change="nx-handler-69">
                 <option value="0">Sleep Timer: Off</option>
                 <option value="15">Sleep: 15 min</option>
                 <option value="30">Sleep: 30 min</option>
@@ -452,12 +453,12 @@
               </select>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
+          <div data-nx-style="nx-inline-style-43">
             <span class="card-sub" id="audioCurrentTime">0:00</span>
-            <input type="range" id="audioSeekBar" min="0" max="100" value="0" style="flex:1;accent-color:#a855f7;" oninput="seekAudio(this.value)" />
+            <input type="range" id="audioSeekBar" min="0" max="100" value="0" data-nx-style="nx-inline-style-44" data-nx-input="nx-handler-70" />
             <span class="card-sub" id="audioDuration">0:00</span>
-            <span style="font-size:0.85rem;">🔊</span>
-            <input type="range" id="audioVolumeBar" min="0" max="100" value="85" style="width:82px;accent-color:#a855f7;" oninput="setAudioVolume(this.value)" />
+            <span data-nx-style="nx-inline-style-45">🔊</span>
+            <input type="range" id="audioVolumeBar" min="0" max="100" value="85" data-nx-style="nx-inline-style-46" data-nx-input="nx-handler-71" />
           </div>
         </div>
 
@@ -473,9 +474,9 @@
             <div class="card-title">Hydration tracker</div>
             <div class="card-sub">Daily water intake goals &amp; 7-day history</div>
           </div>
-          <button class="btn btn-sm" onclick="openHydrationGoalModal()">Edit Daily Goal</button>
+          <button class="btn btn-sm" data-nx-click="nx-handler-72">Edit Daily Goal</button>
         </div>
-        <div class="grid-3" style="margin-bottom:14px;">
+        <div class="grid-3" data-nx-style="nx-inline-style-47">
           <div class="stat-tile">
             <div class="stat-lbl">Today's Intake</div>
             <div class="stat-val" id="hydroTodayVal">0 ml</div>
@@ -489,16 +490,16 @@
             <div class="stat-val" id="hydroPctVal">0%</div>
           </div>
         </div>
-        <div class="progress-track" style="height:12px;margin-bottom:16px;">
-          <div class="progress-fill" id="hydroProgressBar" style="width:0%"></div>
+        <div class="progress-track" data-nx-style="nx-inline-style-48">
+          <div class="progress-fill" id="hydroProgressBar" data-nx-style="nx-inline-style-49"></div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
-          <button class="btn btn-primary" onclick="logWater(250)">+ 250 ml (Glass)</button>
-          <button class="btn btn-primary" onclick="logWater(500)">+ 500 ml (Bottle)</button>
-          <button class="btn" onclick="logWater(750)">+ 750 ml (Flask)</button>
-          <button class="btn btn-danger btn-sm" onclick="resetTodayWater()">Reset Today</button>
+        <div data-nx-style="nx-inline-style-50">
+          <button class="btn btn-primary" data-nx-click="nx-handler-7">+ 250 ml (Glass)</button>
+          <button class="btn btn-primary" data-nx-click="nx-handler-8">+ 500 ml (Bottle)</button>
+          <button class="btn" data-nx-click="nx-handler-73">+ 750 ml (Flask)</button>
+          <button class="btn btn-danger btn-sm" data-nx-click="nx-handler-74">Reset Today</button>
         </div>
-        <div class="card-title" style="font-size:0.95rem;margin-bottom:8px;">7-Day Hydration History</div>
+        <div class="card-title" data-nx-style="nx-inline-style-51">7-Day Hydration History</div>
         <div id="hydrationHistoryBars"></div>
       </div>
     </section>
@@ -515,43 +516,43 @@
         </div>
 
         <div class="chip-row">
-          <button class="chip active" onclick="setSocialTab('feed', this)">Feed</button>
-          <button class="chip" onclick="setSocialTab('search', this)">Search Users</button>
-          <button class="chip" onclick="setSocialTab('notifications', this)">Notifications</button>
-          <button class="chip" onclick="setSocialTab('reviews', this)">App Reviews</button>
+          <button class="chip active" data-nx-click="nx-handler-75">Feed</button>
+          <button class="chip" data-nx-click="nx-handler-76">Search Users</button>
+          <button class="chip" data-nx-click="nx-handler-77">Notifications</button>
+          <button class="chip" data-nx-click="nx-handler-78">App Reviews</button>
         </div>
 
         <div id="socialFeedView">
-          <div style="margin-bottom:14px;">
+          <div data-nx-style="nx-inline-style-52">
             <textarea id="newPostContent" class="textarea" rows="2" placeholder="Share a study milestone, discipline win, or reflection..."></textarea>
-            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-              <button class="btn btn-primary btn-sm" onclick="publishSocialPost()">Post Update</button>
+            <div data-nx-style="nx-inline-style-53">
+              <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-79">Post Update</button>
             </div>
           </div>
           <div id="socialPostsList"></div>
         </div>
 
-        <div id="socialSearchView" style="display:none;">
-          <input type="text" id="socialUserSearchInput" class="input" placeholder="Search by @username or display name..." oninput="searchCommunityUsers(this.value)" style="margin-bottom:12px;" />
+        <div id="socialSearchView" data-nx-style="nx-inline-style-54">
+          <input type="text" id="socialUserSearchInput" class="input" placeholder="Search by @username or display name..." data-nx-input="nx-handler-80" data-nx-style="nx-inline-style-55" />
           <div id="socialSearchResults"></div>
         </div>
 
-        <div id="socialNotificationsView" style="display:none;">
+        <div id="socialNotificationsView" data-nx-style="nx-inline-style-56">
           <div id="socialNotificationsList"></div>
         </div>
 
-        <div id="socialReviewsView" style="display:none;">
-          <div style="margin-bottom:14px;padding:12px;border-radius:12px;background:var(--bg-input);">
-            <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
+        <div id="socialReviewsView" data-nx-style="nx-inline-style-57">
+          <div data-nx-style="nx-inline-style-58">
+            <div data-nx-style="nx-inline-style-59">
               <span class="card-sub">Rating:</span>
-              <select id="reviewRatingSelect" class="select" style="width:auto;">
+              <select id="reviewRatingSelect" class="select" data-nx-style="nx-inline-style-60">
                 <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
                 <option value="4">⭐⭐⭐⭐ (4/5)</option>
                 <option value="3">⭐⭐⭐ (3/5)</option>
               </select>
             </div>
-            <input type="text" id="reviewTextInput" class="input" placeholder="Write your feedback for NEXORA..." style="margin-bottom:8px;" />
-            <button class="btn btn-primary btn-sm" onclick="submitAppReview()">Submit Review</button>
+            <input type="text" id="reviewTextInput" class="input" placeholder="Write your feedback for NEXORA..." data-nx-style="nx-inline-style-61" />
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-81">Submit Review</button>
           </div>
           <div id="socialReviewsList"></div>
         </div>
@@ -581,13 +582,13 @@
             <div class="card-sub">Study minutes, tracker completion, discipline consistency &amp; quiz logs</div>
           </div>
         </div>
-        <div class="grid-4" style="margin-bottom:16px;">
+        <div class="grid-4" data-nx-style="nx-inline-style-62">
           <div class="stat-tile"><div class="stat-lbl">Total Study Mins</div><div class="stat-val" id="anStudyMins">0</div></div>
           <div class="stat-tile"><div class="stat-lbl">Tracker Tasks Done</div><div class="stat-val" id="anTasksDone">0</div></div>
           <div class="stat-tile"><div class="stat-lbl">Meditation Mins</div><div class="stat-val" id="anMedMins">0</div></div>
           <div class="stat-tile"><div class="stat-lbl">Quizzes Attempted</div><div class="stat-val" id="anQuizCount">0</div></div>
         </div>
-        <div class="card-title" style="font-size:0.95rem;margin-bottom:8px;">7-Day Study Focus Distribution</div>
+        <div class="card-title" data-nx-style="nx-inline-style-63">7-Day Study Focus Distribution</div>
         <div id="analyticsStudyChart"></div>
       </div>
     </section>
@@ -614,16 +615,16 @@
             <div class="card-sub">Stored privately on your device &amp; optional cloud backup</div>
           </div>
         </div>
-        <div style="margin-bottom:14px;">
+        <div data-nx-style="nx-inline-style-64">
           <div class="chip-row" id="journalMoodChips">
-            <button class="chip active" onclick="selectJournalMood('Focused', this)">🎯 Focused</button>
-            <button class="chip" onclick="selectJournalMood('Grateful', this)">🙏 Grateful</button>
-            <button class="chip" onclick="selectJournalMood('Calm', this)">🪷 Calm</button>
-            <button class="chip" onclick="selectJournalMood('Determined', this)">🔥 Determined</button>
+            <button class="chip active" data-nx-click="nx-handler-82">🎯 Focused</button>
+            <button class="chip" data-nx-click="nx-handler-83">🙏 Grateful</button>
+            <button class="chip" data-nx-click="nx-handler-84">🪷 Calm</button>
+            <button class="chip" data-nx-click="nx-handler-85">🔥 Determined</button>
           </div>
           <textarea id="journalEntryInput" class="textarea" rows="3" placeholder="Write your daily reflection, learnings, or gratitude..."></textarea>
-          <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-            <button class="btn btn-primary btn-sm" onclick="saveJournalEntry()">Save Entry</button>
+          <div data-nx-style="nx-inline-style-65">
+            <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-86">Save Entry</button>
           </div>
         </div>
         <div id="journalEntriesList"></div>
@@ -639,37 +640,37 @@
             <div class="card-sub">Guest-first exploration • Google &amp; Email Sign-In with Safe Guest Data Merge</div>
           </div>
           <span class="streak-pill" id="authStatusBadge">Guest Mode</span>
-          <div id="authRestoreDiagnostic" class="card-sub" style="margin-top:6px;font-size:.78rem;">Checking saved account session…</div>
+          <div id="authRestoreDiagnostic" class="card-sub" data-nx-style="nx-inline-style-66">Checking saved account session…</div>
         </div>
 
         <!-- Account Sign-In / Connected Card (NO Apple, NO Phone) -->
-        <div id="authSectionBox" style="padding:14px;border-radius:14px;background:var(--bg-input);border:1px solid var(--border-subtle);margin-bottom:16px;">
+        <div id="authSectionBox" data-nx-style="nx-inline-style-67">
           <div id="guestAuthControls">
-            <div style="font-weight:700;margin-bottom:4px;">Your NEXORA account</div>
-            <div class="card-sub" style="margin-bottom:12px;">Sign in to sync your progress and access community features. You can keep using NEXORA as a guest.</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="openAuthDialog('signin')">Sign In</button>
-              <button class="btn btn-sm" onclick="openAuthDialog('signup')">Create Account</button>
+            <div data-nx-style="nx-inline-style-68">Your NEXORA account</div>
+            <div class="card-sub" data-nx-style="nx-inline-style-69">Sign in to sync your progress and access community features. You can keep using NEXORA as a guest.</div>
+            <div data-nx-style="nx-inline-style-70">
+              <button class="btn btn-primary" data-nx-click="nx-handler-0">Sign In</button>
+              <button class="btn btn-sm" data-nx-click="nx-handler-1">Create Account</button>
             </div>
           </div>
 
-          <div id="signedInControls" style="display:none;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div id="signedInControls" data-nx-style="nx-inline-style-71">
+            <div data-nx-style="nx-inline-style-72">
               <div>
-                <div style="font-weight:700;" id="signedInEmailLabel">Connected</div>
+                <div data-nx-style="nx-inline-style-73" id="signedInEmailLabel">Connected</div>
                 <div class="card-sub" id="signedInUidLabel"></div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="syncCloudBackupNow()">☁️ Backup Now</button>
-                <button class="btn btn-sm" onclick="restoreCloudBackupPrompt()">⬇ Restore / Merge Cloud</button>
-                <button class="btn btn-danger btn-sm" onclick="signOutAccount()">Sign Out</button>
+              <div data-nx-style="nx-inline-style-74">
+                <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-87">☁️ Backup Now</button>
+                <button class="btn btn-sm" data-nx-click="nx-handler-88">⬇ Restore / Merge Cloud</button>
+                <button class="btn btn-danger btn-sm" data-nx-click="nx-handler-89">Sign Out</button>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Profile Customization -->
-        <div class="grid-2" style="margin-bottom:14px;">
+        <div class="grid-2" data-nx-style="nx-inline-style-75">
           <div>
             <label class="card-sub">Display Name</label>
             <input type="text" id="profileNameInput" class="input" placeholder="Your Name" />
@@ -679,22 +680,22 @@
             <input type="text" id="profileGoalInput" class="input" placeholder="e.g. SSC CGL — MEA ASO" />
           </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
-          <button class="btn btn-primary btn-sm" onclick="saveProfileDetails()">Save Profile</button>
+        <div data-nx-style="nx-inline-style-76">
+          <button class="btn btn-primary btn-sm" data-nx-click="nx-handler-90">Save Profile</button>
         </div>
 
         <!-- Theme & Data Management -->
-        <div class="card-title" style="font-size:0.96rem;margin-bottom:8px;">🎨 Appearance &amp; Local Backup</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <button class="btn btn-sm" onclick="setThemeMode('dark')">🌙 Cosmic Dark</button>
-          <button class="btn btn-sm" onclick="setThemeMode('light')">☀️ Sunlit Light</button>
-          <button class="btn btn-sm" onclick="setThemeMode('system')">🖥 System Auto</button>
+        <div class="card-title" data-nx-style="nx-inline-style-77">🎨 Appearance &amp; Local Backup</div>
+        <div data-nx-style="nx-inline-style-78">
+          <button class="btn btn-sm" data-nx-click="nx-handler-91">🌙 Cosmic Dark</button>
+          <button class="btn btn-sm" data-nx-click="nx-handler-92">☀️ Sunlit Light</button>
+          <button class="btn btn-sm" data-nx-click="nx-handler-93">🖥 System Auto</button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm" onclick="exportLocalJson()">📤 Export JSON Backup</button>
-          <label class="btn btn-sm" style="cursor:pointer;">
+        <div data-nx-style="nx-inline-style-79">
+          <button class="btn btn-sm" data-nx-click="nx-handler-94">📤 Export JSON Backup</button>
+          <label class="btn btn-sm" data-nx-style="nx-inline-style-80">
             📥 Import JSON Backup
-            <input type="file" accept="application/json" style="display:none;" onchange="importLocalJson(event)" />
+            <input type="file" accept="application/json" data-nx-style="nx-inline-style-81" data-nx-change="nx-handler-95" />
           </label>
         </div>
       </div>
@@ -702,44 +703,44 @@
   </main>
 
   <!-- Floating NOVA / Kitto AI Button -->
-  <button class="nova-fab" onclick="openNovaAssistant()" aria-label="Open NOVA / Kitto AI" title="NOVA / Kitto AI">✦</button>
+  <button class="nova-fab" data-nx-click="nx-handler-96" aria-label="Open NOVA / Kitto AI" title="NOVA / Kitto AI">✦</button>
 
   <!-- Persistent Mini-Player -->
   <div class="mini-player" id="miniPlayer">
-    <img src="./nexora-home-scene.jpg" alt="Track Art" class="mini-art" id="miniPlayerArt" onerror="this.src='./nexora-home-scene.jpg'" />
-    <div class="mini-meta" onclick="openFullScreenPlayer()">
+    <img src="./nexora-home-scene.jpg" alt="Track Art" class="mini-art" id="miniPlayerArt" data-nx-error="nx-handler-97" />
+    <div class="mini-meta" data-nx-click="nx-handler-52">
       <div class="mini-title" id="miniPlayerTitle">NEXORA Flow • Ready</div>
       <div class="mini-artist" id="miniPlayerArtist">Tap to browse 6 curated audio realms</div>
     </div>
-    <div style="display:flex;align-items:center;gap:6px;">
-      <button class="icon-btn" style="width:36px;height:36px;" onclick="prevTrack()" aria-label="Previous Track">⏮</button>
-      <button class="icon-btn" style="width:38px;height:38px;background:var(--accent-primary);color:#fff;" id="miniPlayBtn" onclick="togglePlayPause()" aria-label="Play or Pause">▶</button>
-      <button class="icon-btn" style="width:36px;height:36px;" onclick="nextTrack()" aria-label="Next Track">⏭</button>
+    <div data-nx-style="nx-inline-style-82">
+      <button class="icon-btn" data-nx-style="nx-inline-style-83" data-nx-click="nx-handler-66" aria-label="Previous Track">⏮</button>
+      <button class="icon-btn" data-nx-style="nx-inline-style-84" id="miniPlayBtn" data-nx-click="nx-handler-32" aria-label="Play or Pause">▶</button>
+      <button class="icon-btn" data-nx-style="nx-inline-style-85" data-nx-click="nx-handler-67" aria-label="Next Track">⏭</button>
     </div>
   </div>
 
   <!-- 4-Tab Primary Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Primary Navigation">
-    <button class="nav-tab active" data-nav="home" onclick="navigateTo('home')">
+    <button class="nav-tab active" data-nav="home" data-nx-click="nx-handler-3">
       <span class="nav-ico">🏠</span>
       <span>Home</span>
     </button>
-    <button class="nav-tab" data-nav="discipline" onclick="navigateTo('discipline')">
+    <button class="nav-tab" data-nav="discipline" data-nx-click="nx-handler-98">
       <span class="nav-ico">🏹</span>
       <span>Discipline</span>
     </button>
-    <button class="nav-tab" data-nav="study" onclick="navigateTo('study')">
+    <button class="nav-tab" data-nav="study" data-nx-click="nx-handler-99">
       <span class="nav-ico">📖</span>
       <span>Study</span>
     </button>
-    <button class="nav-tab" data-nav="mindful" onclick="navigateTo('mindful')">
+    <button class="nav-tab" data-nav="mindful" data-nx-click="nx-handler-100">
       <span class="nav-ico">🪷</span>
       <span>Mindful</span>
     </button>
   </nav>
 
   <!-- Custom Glassmorphic Modal Container -->
-  <div class="modal-overlay" id="appModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-overlay" id="appModal" data-nx-click="nx-handler-101">
     <div class="modal-box" id="appModalContent"></div>
   </div>
 
@@ -762,5 +763,6 @@
   <script src="./assets/nexora-quiz-v2.js"></script>
   <script src="./assets/nexora-redesign.js"></script>
   <script src="./assets/nexora-evergreen.js"></script>
+  <script src="./assets/nexora-inline-extracted.js"></script>
 </body>
 </html>
