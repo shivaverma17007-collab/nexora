@@ -43,7 +43,7 @@ const html = read("index.html");
 for (const match of html.matchAll(/<(?:script|link|img|source)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
   checkLocalReference("index.html", match[1]);
 }
-for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\\/script>/gi)) {
+for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<[/]script>/gi)) {
   if (match[1].trim()) checkJs("index.html inline script", match[1]);
 }
 
@@ -75,7 +75,7 @@ const core = sw.match(/const CORE = \[([\s\S]*?)\];/);
 if (!core) errors.push("sw.js: CORE asset list not found");
 else {
   for (const match of core[1].matchAll(/["']([^"']+)["']/g)) {
-    const asset = match[1].replace(/^\.\\//, "");
+    const asset = match[1].replace(/^[.][/], "");
     if (!exists(asset)) errors.push(\`Service-worker precache asset missing: \${asset}\`);
   }
 }
