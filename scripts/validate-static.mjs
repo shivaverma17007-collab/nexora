@@ -40,6 +40,30 @@ function checkLocalReference(owner, reference) {
 }
 
 const html = read("index.html");
+const bootstrap = read("scripts/bootstrap.js");
+checkJs("scripts/bootstrap.js", bootstrap);
+const shellParts = [
+  "pages/shell-top.html",
+  "pages/features/personal-growth.html",
+  "pages/features/flow-wellbeing.html",
+  "pages/features/community-insights.html",
+  "pages/shell-bottom.html"
+];
+for (const file of shellParts) {
+  if (!exists(file)) { errors.push("Missing app template: " + file); continue; }
+  const template = read(file);
+  if (!template.trim()) errors.push("Empty app template: " + file);
+  for (const match of template.matchAll(/<(?:script|link|img|source|audio|video)\\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
+    checkLocalReference(file, match[1]);
+  }
+}
+const bootstrapParts = [...bootstrap.matchAll(/["'](\\.\\/pages\\/[^"']+\\.html)["']/g)].map(match => match[1].slice(2));
+if (bootstrapParts.length !== shellParts.length || shellParts.some(file => !bootstrapParts.includes(file))) {
+  errors.push("scripts/bootstrap.js: shell template list does not match the validated feature templates");
+}
+for (const match of bootstrap.matchAll(/["'](\\.\\/assets\\/[^"']+\\.js)["']/g)) {
+  checkLocalReference("scripts/bootstrap.js", match[1]);
+}
 for (const match of html.matchAll(/<(?:script|link|img|source)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
   checkLocalReference("index.html", match[1]);
 }
@@ -124,7 +148,7 @@ for (const match of html.matchAll(/<link\b[^>]*?href=["']([^"']+)["'][^>]*>/gi))
     }
   }
 }
-console.log(`Runtime entry-point audit: ${runtimeScripts.length} local scripts and ${runtimeStylesheets.length} local stylesheets discovered.`);
+console.log(`Runtime entry-point audit: ${runtimeScripts.length} local scripts and ${runtimeStylesheets.length} local stylesheets discovered; ${shellParts.length} feature templates and bootstrap references checked.`);
 
 if (errors.length) {
   console.error("NEXORA validation failed:");
