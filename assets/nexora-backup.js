@@ -238,8 +238,11 @@ function promptSafeGuestMerge() {
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
+          if (!isCurrentAppBackup(imported)) {
+            throw new Error("Unsupported backup format. Your existing device data was not changed.");
+          }
           localStorage.setItem("nexora_pre_merge_snapshot", JSON.stringify(state));
-          state = { ...state, ...imported };
+          state = mergeBackupValues(state, imported);
           saveState();
           renderHomeTrackers();
           showToast("Backup imported safely!");
