@@ -603,3 +603,47 @@ html[data-theme="dark"] .nova-send{background:#8eae7d!important;color:#15251b!im
   #nqv2 #nqsetup label:nth-last-child(3),#nqv2 #nqsetup #nqstart{grid-column:auto}
   #nqv2 #nqrun,#nqv2 #nqresult{padding:12px!important}
 }
+
+
+/* Remove the last legacy purple/blue accents from existing modules */
+.profile-card{
+  background:linear-gradient(125deg,#173f2c 0%,#2d6042 62%,#71835b 100%)!important;
+  border:1px solid rgba(226,237,214,.16)!important;
+  box-shadow:0 16px 36px rgba(20,57,34,.18)!important;
+}
+.profile-card .avatar{background:#ffffff20!important;border-color:#ffffff55!important;color:#fff!important}
+.meditation-orb{
+  background:radial-gradient(circle at 34% 27%,#edf2dd,#b8cba6 57%,#5d7f60)!important;
+  color:#20452f!important;
+  box-shadow:0 0 0 12px rgba(106,147,103,.11),0 17px 40px rgba(39,84,51,.16)!important;
+}
+.meditation-orb.playing{animation:nxMeditationBreath 5s ease-in-out infinite alternate!important}
+@keyframes nxMeditationBreath{to{transform:scale(1.045);box-shadow:0 0 0 18px rgba(106,147,103,.08),0 20px 44px rgba(39,84,51,.18)!important}}
+.breath-orb{
+  background:radial-gradient(circle at 35% 28%,#eef2df,#b5cba5 58%,#557c5a)!important;
+  color:#1d472e!important;border:1px solid rgba(44,88,54,.16)!important;
+  box-shadow:0 10px 26px rgba(43,84,49,.13)!important;
+}
+.breath-orb.inhale,.breath-orb.hold{
+  box-shadow:0 0 0 12px rgba(114,151,105,.13),0 12px 28px rgba(43,84,49,.14)!important;
+}
+.breath-orb.exhale{box-shadow:0 0 0 5px rgba(114,151,105,.08),0 8px 20px rgba(43,84,49,.1)!important}
+.track-item.playing{border-color:var(--accent-secondary)!important;box-shadow:0 0 0 2px rgba(90,135,91,.1)!important}
+.music-now{
+  background:linear-gradient(135deg,#173f2c,#2a5a3d 72%,#3f6848)!important;
+  color:#f4f1e7!important;border:1px solid rgba(234,241,223,.15)!important;
+}
+.music-now h3{color:#fff!important}
+.music-now small{color:#d7e4cf!important}
+.music-controls button{background:#e8eee3!important;color:#2a5639!important}
+.music-controls button.primary{background:#dce8cf!important;color:#21482f!important}
+.music-categories button.active{background:#245d3c!important;border-color:#245d3c!important;color:#fff!important}
+#view-flow input[type="range"],#view-study input[type="range"]{accent-color:var(--accent-primary)!important}
+#view-flow .card-title{font-size:16px!important}
+#view-flow .chip.active{background:#e5eddf!important;color:#23583a!important}
+html[data-theme="dark"] #view-flow .chip.active{background:#2b4332!important;color:#d1e5c7!important}
+#view-discipline .breath-orb{border-color:var(--border-subtle)!important}
+#view-mindful .glass-card,#view-discipline .glass-card,#view-study .glass-card{background:var(--bg-card)!important}
+.nx-inline-help{border:1px solid var(--border-subtle)!important;background:var(--bg-input)!important;color:var(--accent-primary)!important;border-radius:50%!important}
+.toast-pill,.toast{background:#173f2c!important;color:#f6f3e8!important;border:1px solid rgba(240,244,228,.16)!important;box-shadow:0 12px 28px rgba(13,34,20,.2)!important}
+html[data-theme="dark"] .toast-pill,html[data-theme="dark"] .toast{background:#dce8cf!important;color:#20382c!important}
