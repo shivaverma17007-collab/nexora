@@ -1,11 +1,9 @@
 /* NEXORA Rebuild v2 — versioned PWA cache */
-const CACHE = "nexora-evergreen-v3-20261201";
+const CACHE = "nexora-evergreen-v4-20261201";
 const CORE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./assets/nexora.css",
-  "./assets/nexora.js",
   "./assets/nexora-polish.css",
   "./assets/nexora-polish.js",
   "./assets/nexora-redesign.css",
