@@ -364,3 +364,16 @@ body.nx-mini-dismissed .nx-mini-restore{display:grid;place-items:center}
 }
 #openDrawerBtn{position:relative}
 @media(max-width:600px){.mini-player .icon-btn:not(#nxMiniCollapse){display:none!important}#nxMiniCollapse{display:grid!important;min-width:30px!important;width:30px!important;height:30px!important}}
+
+/* Keep the mobile workspace clear of the persistent audio controls. */
+@media(max-width:600px){
+  .mini-player{display:none!important}
+  body:not(.nx-mini-dismissed) .mini-player{display:flex!important}
+  .nx-mini-restore{left:12px!important;bottom:calc(86px + var(--nx-safe-bottom))!important;width:44px!important;height:44px!important;border-radius:15px!important}
+}
+/* Give the final date row in the seven-day chart enough breathing room. */
+#view-analytics .glass-card{overflow:visible!important}
+#analyticsStudyChart{overflow:visible!important;padding:6px 4px 18px!important}
+#analyticsStudyChart>div{overflow:visible!important;padding-bottom:7px!important;margin-bottom:8px!important}
+#analyticsStudyChart>div>div:first-child{min-height:23px;line-height:1.5;padding:1px 0 3px}
+#analyticsStudyChart>div:last-child{margin-bottom:0!important;padding-bottom:8px!important}
