@@ -151,7 +151,7 @@ html[data-theme="dark"] .brand-title{color:var(--text-primary)!important}
 .nexora-entry-gate:before{
   background:
     linear-gradient(90deg,rgba(13,37,25,.88),rgba(13,37,25,.34)),
-    url("./assets/nexora-welcome-art.svg") center/cover no-repeat!important;
+    url("./nexora-welcome-art.svg") center/cover no-repeat!important;
   opacity:1!important;
 }
 .nexora-entry-panel{
@@ -168,7 +168,7 @@ html[data-theme="dark"] .brand-title{color:var(--text-primary)!important}
 .nexora-entry-mark{
   width:48px!important;height:48px!important;border-radius:16px!important;
   color:transparent!important;font-size:0!important;
-  background:#173f2c url("./nexora-premium-logo.svg") center/contain no-repeat!important;
+  background:#173f2c url("../nexora-premium-logo.svg") center/contain no-repeat!important;
   box-shadow:0 8px 20px rgba(20,65,42,.18)!important;
 }
 .nexora-entry-eyebrow{color:#5d7d61!important;font-size:10px!important;letter-spacing:.18em!important}
@@ -184,7 +184,7 @@ html[data-theme="dark"] .brand-title{color:var(--text-primary)!important}
 .modal-box{max-height:min(92dvh,880px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;border:1px solid var(--border-subtle)!important;border-radius:24px!important;background:var(--bg-card-strong)!important;color:var(--text-primary)!important;box-shadow:0 24px 80px rgba(10,28,17,.22)!important}
 .nexora-auth-shell,.nexora-otp-shell{background:#fbf9f0!important;color:#20382c!important}
 .nexora-auth-visual,.nexora-otp-art{
-  background:#183f2c url("./assets/nexora-welcome-art.svg") center/cover no-repeat!important;
+  background:#183f2c url("./nexora-welcome-art.svg") center/cover no-repeat!important;
   min-height:560px!important;
 }
 .nexora-auth-visual img,.nexora-otp-art img{display:none!important}
@@ -531,7 +531,7 @@ body.nx-mini-dismissed .app-shell{padding-bottom:calc(92px + var(--nx-safe-botto
 /* Brand consistency + focused NOVA and quiz workspaces */
 .nexora-auth-mark{
   color:transparent!important;font-size:0!important;
-  background:#173f2c url("./nexora-premium-logo.svg") center/contain no-repeat!important;
+  background:#173f2c url("../nexora-premium-logo.svg") center/contain no-repeat!important;
   border:1px solid rgba(237,241,217,.2)!important;
 }
 #appModalContent.nova-modal-content{
