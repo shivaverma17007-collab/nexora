@@ -2961,3 +2961,7 @@ html[data-theme="dark"] .btn-primary{color:#15251b!important}
  #view-tracking>.nx-tracking-hero{min-height:170px!important}
  .nx-tracker-card{padding:14px!important}
 }
+
+
+/* Minimal accessible bootstrap state; kept outside the HTML shell. */
+.nx-boot-loading{padding:24px;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--text-muted,#64748b)}
