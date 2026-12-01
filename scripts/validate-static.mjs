@@ -62,7 +62,7 @@ if (bootstrapParts.length !== shellParts.length || shellParts.some(file => !boot
   errors.push("scripts/bootstrap.js: shell template list does not match the validated feature templates");
 }
 for (const match of bootstrap.matchAll(/["'](\.\/assets\/[^"']+\.js)["']/g)) {
-  checkLocalReference("scripts/bootstrap.js", match[1]);
+  checkLocalReference("index.html", match[1]);
 }
 for (const match of html.matchAll(/<(?:script|link|img|source)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
   checkLocalReference("index.html", match[1]);
