@@ -54,7 +54,7 @@ for (const file of shellParts) {
   const template = read(file);
   if (!template.trim()) errors.push("Empty app template: " + file);
   for (const match of template.matchAll(/<(?:script|link|img|source|audio|video)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
-    checkLocalReference(file, match[1]);
+    checkLocalReference("index.html", match[1]);
   }
 }
 const bootstrapParts = [...bootstrap.matchAll(/["'](\.\/pages\/[^"']+\.html)["']/g)].map(match => match[1].slice(2));
