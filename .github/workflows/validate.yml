@@ -1,7 +1,7 @@
 name: Validate NEXORA
 on:
   push:
-    branches: [testing]
+    branches: [testing, 'nexora/frontend-rebuild-20261201']
   pull_request:
     branches: [testing]
   workflow_dispatch:
