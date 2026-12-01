@@ -70,6 +70,7 @@
         el.innerHTML = state.trackers.map(renderTrackerCardHtml).join("");
       }
       refreshTopCounters();
+      if (typeof window.renderHomeSyllabusSummary === "function") window.renderHomeSyllabusSummary();
     }
 
     function filterTrackers(mode, btn) {
