@@ -585,3 +585,23 @@ html[data-theme="dark"]{color-scheme:dark;--nx-bg:#0b1710;--nx-paper:#12251a;--n
 @media(max-width:560px){.topbar{height:58px!important;padding:0 13px!important}.app-shell{max-width:480px!important;padding:14px 13px calc(174px + env(safe-area-inset-bottom,0px))!important}.scene-hero{min-height:188px!important;border-radius:21px!important}.scene-hero h2{font-size:1.72rem!important}.scene-hero-content{padding:20px!important}.glass-card{padding:16px!important;border-radius:18px!important}.grid-2,.grid-3,.grid-4{gap:9px!important}.stat-tile{min-height:82px!important;padding:12px!important;border-radius:15px!important}.stat-lbl{font-size:.65rem!important}.stat-val{font-size:1.15rem!important}.bottom-nav{left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;min-height:calc(67px + env(safe-area-inset-bottom,0px))!important;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px))!important;border-radius:18px 18px 0 0!important;border-left:0!important;border-right:0!important;border-bottom:0!important}.nav-tab{min-height:52px!important;font-size:.61rem!important}.mini-player{bottom:calc(69px + 12px + env(safe-area-inset-bottom,0px))!important;width:calc(100vw - 20px)!important;min-height:56px!important;padding:7px 8px!important}.mini-art{width:38px;height:38px}.mini-player .icon-btn{width:31px!important;height:31px!important;min-width:31px!important}.nova-fab{right:14px!important;bottom:calc(140px + env(safe-area-inset-bottom,0px))!important;width:43px!important;height:43px!important}.toast-pill{bottom:calc(136px + env(safe-area-inset-bottom,0px))}.nx-help-grid{grid-template-columns:1fr}.nx-entry-brand-wrap{padding-top:max(30px,calc(env(safe-area-inset-top) + 20px))}.nexora-entry-panel.nx-entry-panel{width:100%!important;height:100dvh!important;min-height:100dvh!important;border:0!important;border-radius:0!important;box-shadow:none!important}.nx-entry-content{padding-left:21px;padding-right:21px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:360px){.brand-title{letter-spacing:.09em!important}.topbar-right{gap:5px!important}.streak-pill{padding:6px 8px!important}.grid-4,.grid-3{gap:7px!important}.stat-tile{padding:10px!important}.nav-tab{font-size:.56rem!important}.mini-player{gap:5px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Syllabus workspace components */
+.nx-home-syllabus{margin-top:18px!important}
+.nx-syllabus-subject{padding:16px!important;margin:14px 0 0!important;border-radius:17px!important;box-shadow:none!important}
+.nx-syllabus-subject .card-header{margin-bottom:12px}
+.nx-syllabus-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nx-syllabus-chapters{display:grid;gap:8px;margin:14px 0}
+.nx-syllabus-chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(128px,160px) auto;align-items:center;gap:8px;padding:10px;border:1px solid var(--nx-line);border-radius:12px;background:var(--nx-paper-2)}
+.nx-syllabus-chapter-copy{min-width:0}
+.nx-syllabus-chapter-copy strong{display:block;color:var(--nx-ink-2);font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+.nx-syllabus-chapter-copy small{display:block;margin-top:3px;color:var(--nx-muted);font-size:.7rem;line-height:1.4}
+.nx-syllabus-status{min-height:36px!important;padding:6px 8px!important;font-size:.7rem!important}
+.nx-syllabus-chapter-actions{display:flex;align-items:center;gap:5px}
+.nx-syllabus-add-chapter{margin-top:4px}
+.nx-syllabus-empty{padding:12px 0}
+.nx-syllabus-empty-state{padding:22px;text-align:center;background:var(--nx-paper-2);border-radius:15px}
+.nx-syllabus-empty-state p{color:var(--nx-muted);font-size:.8rem;line-height:1.5}
+.nx-modal-heading{margin-bottom:16px}
+.nx-modal-heading h3{margin:0;color:var(--nx-ink);font:800 1.2rem var(--nx-display)}
+@media(max-width:560px){.nx-syllabus-chapter{grid-template-columns:minmax(0,1fr)}.nx-syllabus-status{width:100%}.nx-syllabus-chapter-actions{justify-content:flex-end}}
