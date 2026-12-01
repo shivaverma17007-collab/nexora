@@ -206,8 +206,18 @@
     if (allModes) allModes.textContent = "View all goals";
   }
 
+  function hideSplash() {
+    const splash = $("nexoraSplash");
+    if (!splash || splash.classList.contains("is-hidden")) return;
+    splash.classList.add("is-hidden");
+    window.setTimeout(() => splash.remove(), 520);
+  }
+
   function boot() {
     mountPrimaryNavigation();
+    if (document.readyState === "complete") window.setTimeout(hideSplash, 220);
+    else window.addEventListener("load", () => window.setTimeout(hideSplash, 260), {once:true});
+    window.setTimeout(hideSplash, 2800);
     installRouteBridge();
     regroupDrawer();
     addHomeProgressShortcut();
