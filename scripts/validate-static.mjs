@@ -76,7 +76,7 @@ for (const file of [
   const css = read(file);
   checkCss(file, css);
   for (const match of css.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/gi)) {
-    checkLocalReference(file, match[1]);
+    checkLocalReference("index.html", match[1]);
   }
 }
 
