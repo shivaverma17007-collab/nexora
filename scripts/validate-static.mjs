@@ -78,9 +78,11 @@ for (const file of new Set(runtimeFeatureScripts)) {
   if (!exists(file)) errors.push("Missing runtime script: " + file);
   else checkJs(file, read(file));
 }
+const sw = read("sw.js");
 checkJs("sw.js", sw);
 
 for (const file of [
+  "assets/nexora-app.css",
   "assets/nexora-core.css",
   "assets/nexora-polish.css",
   "assets/nexora-redesign.css",
@@ -96,7 +98,6 @@ for (const file of [
 try { JSON.parse(read("manifest.json")); }
 catch (error) { errors.push(`manifest.json is invalid: ${error.message}`); }
 
-const sw = read("sw.js");
 const core = sw.match(/const CORE = \[([\s\S]*?)\];/);
 if (!core) errors.push("sw.js: CORE asset list not found");
 else {
