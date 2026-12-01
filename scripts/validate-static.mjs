@@ -57,11 +57,11 @@ for (const file of shellParts) {
     checkLocalReference(file, match[1]);
   }
 }
-const bootstrapParts = [...bootstrap.matchAll(/["'](\\.\\/pages\\/[^"']+\\.html)["']/g)].map(match => match[1].slice(2));
+const bootstrapParts = [...bootstrap.matchAll(/["']\.\/pages\/[^"']+\.html["']/g)].map(match => match[1].slice(2));
 if (bootstrapParts.length !== shellParts.length || shellParts.some(file => !bootstrapParts.includes(file))) {
   errors.push("scripts/bootstrap.js: shell template list does not match the validated feature templates");
 }
-for (const match of bootstrap.matchAll(/["'](\\.\\/assets\\/[^"']+\\.js)["']/g)) {
+for (const match of bootstrap.matchAll(/["']\.\/assets\/[^"']+\.js["']/g)) {
   checkLocalReference("scripts/bootstrap.js", match[1]);
 }
 for (const match of html.matchAll(/<(?:script|link|img|source)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
