@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b4632"/>
+      <stop offset=".58" stop-color="#547a59"/>
+      <stop offset="1" stop-color="#d1c69a"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8da88a"/>
+      <stop offset="1" stop-color="#183f2d"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7c9670"/>
+      <stop offset="1" stop-color="#254c36"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop offset="0" stop-color="#f4e8bd" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#f1dfad" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="1400" fill="url(#sky)"/>
+  <circle cx="815" cy="390" r="285" fill="url(#sun)"/>
+  <circle cx="815" cy="390" r="92" fill="#ead9a8" opacity=".9"/>
+  <path d="M0 660 190 490l140 120 215-255 150 170 175-215 190 190 140-110v390H0z" fill="#2a4f3b" opacity=".7"/>
+  <path d="M0 760 210 600l170 115 185-176 190 160 170-145 275 210v300H0z" fill="#456c4b"/>
+  <path d="M0 845c200-110 385-82 550-12s355 88 650-36v350H0z" fill="url(#hill)"/>
+  <path d="M0 940c210-64 384-35 566 22 195 61 399 50 634-34v472H0z" fill="url(#water)"/>
+  <path d="M0 1050c250-50 408 12 620 40s387-9 580-59" fill="none" stroke="#d7d8b5" stroke-opacity=".3" stroke-width="8"/>
+  <path d="M0 1140c258-44 432 18 637 38s382-7 563-50" fill="none" stroke="#d7d8b5" stroke-opacity=".18" stroke-width="6"/>
+  <g fill="#163b2a">
+    <path d="M40 940 106 730l66 210zM65 1010l43-175 44 175zM1040 885l60-220 62 220zM1070 970l42-170 44 170z"/>
+    <path d="M180 910 222 770l43 140zM950 940l48-174 49 174zM290 1000l35-126 36 126z"/>
+  </g>
+  <g fill="#dce8cf" opacity=".18">
+    <path d="M0 0h420c-120 250-90 480 45 670C240 570 70 360 0 0z"/>
+    <path d="M1200 0H880c130 250 130 470 20 650 180-130 260-340 300-650z"/>
+  </g>
+</svg>
