@@ -2,25 +2,25 @@
    Loads the document shell first, then the existing feature modules in a
    deterministic classic-script order so legacy shared globals remain intact.
    Feature code can migrate to ES modules incrementally without breaking data. */
-const SHELL_URL = new URL("../pages/app-shell.html", import.meta.url);
+const SHELL_URL = new URL("./pages/app-shell.html", document.baseURI);
 const FEATURE_SCRIPTS = [
-  "../assets/nexora-core.js",
-  "../assets/nexora-tracking.js",
-  "../assets/nexora-discipline.js",
-  "../assets/nexora-study.js",
-  "../assets/nexora-wellness.js",
-  "../assets/nexora-flow.js",
-  "../assets/nexora-hydration.js",
-  "../assets/nexora-community.js",
-  "../assets/nexora-insights.js",
-  "../assets/nexora-account.js",
-  "../assets/nexora-nova.js",
-  "../assets/nexora-init.js",
-  "../assets/nexora-polish.js",
-  "../assets/nexora-quiz-v2.js",
-  "../assets/nexora-redesign.js",
-  "../assets/nexora-evergreen.js",
-  "../assets/nexora-inline-extracted.js"
+  "./assets/nexora-core.js",
+  "./assets/nexora-tracking.js",
+  "./assets/nexora-discipline.js",
+  "./assets/nexora-study.js",
+  "./assets/nexora-wellness.js",
+  "./assets/nexora-flow.js",
+  "./assets/nexora-hydration.js",
+  "./assets/nexora-community.js",
+  "./assets/nexora-insights.js",
+  "./assets/nexora-account.js",
+  "./assets/nexora-nova.js",
+  "./assets/nexora-init.js",
+  "./assets/nexora-polish.js",
+  "./assets/nexora-quiz-v2.js",
+  "./assets/nexora-redesign.js",
+  "./assets/nexora-evergreen.js",
+  "./assets/nexora-inline-extracted.js"
 ];
 
 function showBootError(message) {
@@ -30,7 +30,7 @@ function showBootError(message) {
 function loadClassicScript(path) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = new URL(path, import.meta.url).href;
+    script.src = new URL(path, document.baseURI).href;
     script.async = false;
     script.onload = resolve;
     script.onerror = () => reject(new Error(`Unable to load ${path}`));
@@ -38,6 +38,7 @@ function loadClassicScript(path) {
   });
 }
 
+(async () => {
 try {
   const response = await fetch(SHELL_URL, { cache: "no-cache" });
   if (!response.ok) throw new Error(`App shell request failed (${response.status})`);
@@ -47,3 +48,4 @@ try {
   console.error("NEXORA bootstrap failed:", error);
   showBootError(error.message || "An unexpected startup error occurred.");
 }
+})();
