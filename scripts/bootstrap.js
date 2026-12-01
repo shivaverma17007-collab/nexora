@@ -2,7 +2,13 @@
    Loads the document shell first, then the existing feature modules in a
    deterministic classic-script order so legacy shared globals remain intact.
    Feature code can migrate to ES modules incrementally without breaking data. */
-const SHELL_URL = new URL("./pages/app-shell.html", document.baseURI);
+const SHELL_PARTS = [
+  "./pages/shell-top.html",
+  "./pages/features/personal-growth.html",
+  "./pages/features/flow-wellbeing.html",
+  "./pages/features/community-insights.html",
+  "./pages/shell-bottom.html"
+];
 const FEATURE_SCRIPTS = [
   "./assets/nexora-core.js",
   "./assets/nexora-tracking.js",
@@ -40,9 +46,12 @@ function loadClassicScript(path) {
 
 (async () => {
 try {
-  const response = await fetch(SHELL_URL, { cache: "no-cache" });
-  if (!response.ok) throw new Error(`App shell request failed (${response.status})`);
-  document.body.innerHTML = await response.text();
+  const fragments = await Promise.all(SHELL_PARTS.map(async (path) => {
+    const response = await fetch(new URL(path, document.baseURI), { cache: "no-cache" });
+    if (!response.ok) throw new Error(`App template request failed (${path}: ${response.status})`);
+    return response.text();
+  }));
+  document.body.innerHTML = fragments.join("\\n");
   for (const path of FEATURE_SCRIPTS) await loadClassicScript(path);
 } catch (error) {
   console.error("NEXORA bootstrap failed:", error);
