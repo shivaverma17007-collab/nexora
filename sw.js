@@ -3,7 +3,11 @@ const CACHE = "nexora-modular-shell-v1-20261201";
 const CORE = [
   "./",
   "./index.html",
-  "./pages/app-shell.html",
+  "./pages/shell-top.html",
+  "./pages/shell-bottom.html",
+  "./pages/features/personal-growth.html",
+  "./pages/features/flow-wellbeing.html",
+  "./pages/features/community-insights.html",
   "./scripts/bootstrap.js",
   "./manifest.json",
   "./assets/nexora.css",
