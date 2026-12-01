@@ -886,3 +886,71 @@ body{display:block!important;max-height:none!important}
 .nx-mini-restore{bottom:calc(90px + env(safe-area-inset-bottom,0px))!important}
 html:has(.nx-select-wrap.nx-open){overflow-y:auto!important}
 html:has(.nx-select-wrap.nx-open) body:after{display:none!important}
+
+
+/* Spacious editorial rhythm across the existing module screens */
+.app-shell{max-width:980px!important;padding-top:18px!important}
+.view-section{padding-bottom:10px!important}
+.scene-hero{
+  min-height:220px!important;margin:4px 0 18px!important;padding:22px!important;
+  border-radius:26px!important;border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:0 18px 42px rgba(23,63,44,.14)!important;
+}
+#view-home .scene-hero{
+  min-height:230px!important;
+  background-image:linear-gradient(100deg,rgba(13,45,29,.9),rgba(24,68,43,.45) 66%,rgba(22,52,35,.12)),var(--hero-home)!important;
+}
+#view-home .scene-badge{
+  display:inline-flex!important;align-items:center!important;padding:7px 10px!important;
+  border:1px solid rgba(244,244,226,.2)!important;border-radius:99px!important;
+  background:rgba(255,255,255,.12)!important;color:#f1f1df!important;
+  font-size:8px!important;letter-spacing:.16em!important;font-weight:900!important;
+}
+#view-home #homeGreeting{font-size:clamp(22px,5vw,30px)!important;line-height:1.12!important;margin:12px 0 8px!important}
+#view-home #dailyQuoteText{max-width:390px!important;font-size:12px!important;line-height:1.65!important;color:#edf2e5!important}
+#view-home .grid-4{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;
+}
+#view-home .stat-tile{padding:13px!important;min-height:84px!important}
+#view-home .stat-lbl{font-size:9px!important;letter-spacing:.04em!important}
+#view-home .stat-val{font-size:19px!important}
+#view-home>.glass-card{padding:16px!important;margin:12px 0!important}
+.view-section>.glass-card{padding:16px!important}
+.view-section .card-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin-bottom:14px!important;
+}
+.view-section .card-header>div:first-child{min-width:0!important}
+.view-section .card-header .card-title{font-size:14px!important;line-height:1.35!important}
+.view-section .card-header .card-sub{max-width:520px!important}
+.view-section .grid-3{gap:9px!important}
+.view-section .stat-tile{padding:13px 11px!important;min-width:0!important}
+.view-section .section-heading{margin:20px 2px 11px!important}
+.view-section .section-heading h2{font-size:16px!important}
+.nx-tracker-percent{
+  border:0!important;
+  background:conic-gradient(var(--accent-primary) var(--nx-pct,0%),#e4eadf 0)!important;
+  position:relative!important;isolation:isolate!important;
+  box-shadow:0 6px 14px rgba(34,73,45,.12)!important;
+}
+.nx-tracker-percent:before{
+  content:"";position:absolute;inset:4px;border-radius:50%;
+  background:var(--bg-card-strong);z-index:-1;
+  box-shadow:inset 0 2px 5px rgba(22,47,29,.08);
+}
+.nx-tracker-percent{color:var(--text-primary)!important}
+#view-study .timer-display{box-shadow:inset 0 3px 10px rgba(28,62,43,.07),0 10px 24px rgba(31,72,47,.08)!important}
+#view-hydration .hydration-card{border:1px solid #d5e8ef!important}
+#view-mindful .meditation-card{background:linear-gradient(145deg,#f0edf8,#fffdf7)!important}
+#view-discipline .glass-card{background:linear-gradient(145deg,#fff7ed,#fffdf8)!important}
+#view-social .glass-card{background:linear-gradient(145deg,#fff9f4,#fffdf8)!important}
+@media(max-width:540px){
+  .app-shell{padding-top:13px!important}
+  .scene-hero{min-height:190px!important;padding:18px!important;border-radius:22px!important}
+  #view-home .scene-hero{min-height:205px!important}
+  .view-section>.glass-card{padding:13px!important;border-radius:19px!important}
+  .view-section .card-header{align-items:flex-start!important;flex-direction:column!important}
+  .view-section .card-header>div:last-child{width:100%!important}
+  .view-section .card-header>div:last-child .btn{flex:1!important}
+  .view-section .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
