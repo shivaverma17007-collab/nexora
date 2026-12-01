@@ -53,13 +53,9 @@
       logo.className="nx-shell-logo";logo.src="./nexora-premium-logo.svg";logo.alt="";
       brand.prepend(logo);
     }
-    const sync=()=>{
-      const active=document.querySelector(".view-section.active");
-      const id=active?.id?.replace("view-","");
-      nav.querySelectorAll("[data-nav]").forEach(button=>button.classList.toggle("active",button.dataset.nav===id));
-    };
     nav.querySelector('[data-nav="home"]')?.classList.add("active");
     const player=$("miniPlayer");
+    if(player&&window.matchMedia&&window.matchMedia("(max-width: 600px)").matches)document.body.classList.add("nx-mini-dismissed");
     if(player&&!$("nxMiniCollapse")){
       const controls=player.lastElementChild;
       if(controls){
