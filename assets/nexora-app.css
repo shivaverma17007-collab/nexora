@@ -1036,3 +1036,40 @@ body{letter-spacing:-.008em}
   .nx-next-step{align-items:flex-start;flex-direction:column;gap:10px}
   .nx-next-step button{width:100%}
 }
+
+
+/* Shared screen introductions for modules without a photographic hero */
+.nx-screen-intro{
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:0 0 17px;padding:22px 22px 20px;
+  border:1px solid var(--nx-line);border-radius:24px;
+  background:linear-gradient(118deg,var(--nx-paper) 0%,var(--nx-paper-2) 100%);
+  box-shadow:var(--nx-shadow-soft)
+}
+.nx-screen-intro:after{
+  content:"";position:absolute;z-index:-1;right:-42px;top:-70px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(95,143,105,.16),rgba(95,143,105,0) 72%)
+}
+.nx-screen-intro-kicker{
+  display:block;margin:0 0 7px;color:var(--nx-green);font-size:.66rem;font-weight:800;
+  letter-spacing:.15em;text-transform:uppercase
+}
+.nx-screen-intro h1{
+  max-width:720px;margin:0;color:var(--nx-ink);
+  font:800 clamp(1.35rem,3vw,1.85rem)/1.17 "Plus Jakarta Sans",var(--nx-font);letter-spacing:-.045em
+}
+.nx-screen-intro p{max-width:640px;margin:8px 0 0;color:var(--nx-muted);font-size:.86rem;line-height:1.55}
+.nx-drawer-footer{
+  position:sticky;bottom:0;display:grid;gap:8px;margin-top:12px;padding:14px 10px 6px;
+  border-top:1px solid var(--nx-line);background:var(--nx-paper)
+}
+.nx-drawer-footer-label{padding:0 9px;color:var(--nx-muted);font-size:.62rem;font-weight:800;letter-spacing:.14em}
+.nx-drawer-profile-meta{display:flex;align-items:center;gap:9px;padding:2px 9px 5px;color:var(--nx-muted);font-size:.76rem}
+.nx-drawer-profile-mark{
+  width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:12px;
+  background:var(--nx-sage);color:var(--nx-green);font-size:.9rem;font-weight:800
+}
+.nx-drawer-footer .drawer-item{width:100%;margin:0}
+@media(max-width:760px){
+  .nx-screen-intro{padding:18px 17px;border-radius:20px}
+}

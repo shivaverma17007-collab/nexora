@@ -70,7 +70,7 @@
 
   function regroupDrawer() {
     const container = $("drawerLinks");
-    if (!container) return;
+    if (!container || container.dataset.nxGrouped === "1") return;
     const items = Array.from(container.querySelectorAll(".drawer-item"));
     if (!items.length) return;
     const groups = [
@@ -78,8 +78,7 @@
       {label:"FOCUS & WELLBEING",ids:["flow","hydration","mindful"]},
       {label:"LEARNING",ids:["quizzes","analytics"]},
       {label:"PERSONAL SPACE",ids:["journal"]},
-      {label:"COMMUNITY",ids:["social","leaderboard"]},
-      {label:"ACCOUNT",ids:["settings","help"]}
+      {label:"COMMUNITY",ids:["social","leaderboard"]}
     ];
     container.innerHTML = "";
     groups.forEach((group) => {
@@ -94,9 +93,20 @@
       existing.forEach((item) => section.appendChild(item));
       container.appendChild(section);
     });
+    const settingsItem = items.find((item) => item.dataset.drawer === "settings");
+    const footer = document.createElement("footer");
+    footer.className = "nx-drawer-footer";
+    footer.innerHTML = '<span class="nx-drawer-footer-label">YOUR ACCOUNT</span><div class="nx-drawer-profile-meta"><span class="nx-drawer-profile-mark" aria-hidden="true">N</span><span id="nxDrawerFooterUserLabel">Guest Explorer</span></div>';
+    if (settingsItem) footer.appendChild(settingsItem);
+    const userLabel = $("drawerUserLabel");
+    const footerLabel = footer.querySelector("#nxDrawerFooterUserLabel");
+    const syncUserLabel = () => { if (userLabel && footerLabel) footerLabel.textContent = userLabel.textContent || "Guest Explorer"; };
+    syncUserLabel();
+    if (userLabel && typeof MutationObserver === "function") new MutationObserver(syncUserLabel).observe(userLabel,{childList:true,characterData:true,subtree:true});
+    container.appendChild(footer);
     items.filter((item) => !container.contains(item)).forEach((item) => container.appendChild(item));
+    container.dataset.nxGrouped = "1";
   }
-
   function addHomeProgressShortcut() {
     const list = $("homeTrackersList");
     if (!list || $("nxHomeProgressShortcut")) return;

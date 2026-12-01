@@ -161,6 +161,25 @@
       button.onclick = function() { window.navigateTo && window.navigateTo("study"); };
     }
   }
+  function enhanceModuleIntros() {
+    const screens = [
+      {id:"flow", kicker:"NEXORA FLOW", title:"Your sound, your space.", copy:"Find a soundtrack for deep focus, quiet breaks, meditation and rest."},
+      {id:"hydration", kicker:"DAILY WELLBEING", title:"Build a steadier hydration rhythm.", copy:"Track today's intake, adjust your goal and see your recent consistency."},
+      {id:"social", kicker:"NEXORA COMMUNITY", title:"Grow alongside others.", copy:"Share an update, discover people and manage your community activity."},
+      {id:"leaderboard", kicker:"MILESTONES & REWARDS", title:"Celebrate the work you put in.", copy:"See your earned XP and the community leaderboard."},
+      {id:"quizzes", kicker:"LEARNING & PRACTICE", title:"Prepare with purpose.", copy:"Choose your exam, subject and practice mode using the live NEXORA quiz experience."},
+      {id:"journal", kicker:"PRIVATE SPACE", title:"Make room to reflect.", copy:"Capture a thought, name your mood and keep your personal entries in one place."},
+      {id:"settings", kicker:"YOUR NEXORA", title:"Make this space yours.", copy:"Manage your profile, account, appearance and backup preferences."}
+    ];
+    screens.forEach(function(item) {
+      const section = $("view-" + item.id);
+      if (!section || section.querySelector(".nx-screen-intro") || section.querySelector(".scene-hero")) return;
+      const intro = document.createElement("header");
+      intro.className = "nx-screen-intro";
+      intro.innerHTML = '<span class="nx-screen-intro-kicker">' + item.kicker + '</span><h1>' + item.title + '</h1><p>' + item.copy + '</p>';
+      section.insertBefore(intro, section.firstElementChild);
+    });
+  }
   function enhanceProgress() {
     const section = $("view-analytics");
     if (!section || section.querySelector(".nx-progress-intro")) return;
@@ -279,6 +298,7 @@
     addHelpView();
     renderHelpDrawerItem();
     addTopHelpButton();
+    enhanceModuleIntros();
     enhanceHome();
     enhanceProgress();
     enhanceTrackers();
