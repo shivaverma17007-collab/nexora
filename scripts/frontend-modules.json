@@ -18,7 +18,7 @@
     },
     {
       "path": "assets/nexora-navigation.js",
-      "role": "Drawer, route registry and view navigation",
+      "role": "Single owner for drawer, route registry, five-tab primary navigation and view switching",
       "requires": [
         "core"
       ]
@@ -143,7 +143,7 @@
     },
     {
       "path": "assets/nexora-evergreen.js",
-      "role": "Navigation bridge and progressive presentation enhancements",
+      "role": "Drawer grouping, hydration highlight, mini-player controls and small presentation bridges",
       "requires": [
         "core",
         "nova"

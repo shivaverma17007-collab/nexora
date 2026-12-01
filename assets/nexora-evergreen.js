@@ -6,66 +6,6 @@
   window.__NEXORA_EVERGREEN_V2__ = true;
 
   const $ = (id) => document.getElementById(id);
-  const navItems = [
-    {key:"home",label:"Home",path:"M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9 21v-6h6v6"},
-    {key:"tracking",label:"Trackers",path:"M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l6-6"},
-    {key:"study",label:"Study",path:"M12 8v4l2.5 1.5M9 2h6M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"},
-    {key:"flow",label:"Flow",path:"M8 5v14l11-7z"},
-    {key:"settings",label:"Settings",path:"M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H6v-2.6h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V5h2.6v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.5 1z"}
-  ];
-  function setActive(key) {
-    const nav = document.querySelector(".bottom-nav");
-    if (!nav) return;
-    nav.querySelectorAll(".nav-tab").forEach((button) => {
-      const active = button.dataset.nav === key;
-      button.classList.toggle("active", active);
-      if (active) button.setAttribute("aria-current","page");
-      else button.removeAttribute("aria-current");
-    });
-  }
-
-  function mountPrimaryNavigation() {
-    const nav = document.querySelector(".bottom-nav");
-    if (!nav || nav.dataset.nxEvergreen === "2") return;
-    nav.dataset.nxEvergreen = "2";
-    nav.setAttribute("aria-label","Primary navigation");
-    nav.innerHTML = navItems.map((item) =>
-      '<button class="nav-tab" type="button" data-nav="' + item.key + '" aria-label="' + item.label + '">' +
-        '<span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="' + item.path + '"/></svg></span>' +
-        '<span>' + item.label + '</span></button>'
-    ).join("");
-    setActive("home");
-
-    nav.addEventListener("click", (event) => {
-      const button = event.target.closest(".nav-tab");
-      if (!button) return;
-      event.preventDefault();
-      event.stopPropagation();
-      event.stopImmediatePropagation();
-      const key = button.dataset.nav;
-      if (typeof window.navigateTo === "function") window.navigateTo(key);
-    }, true);
-  }
-
-  function installRouteBridge() {
-    if (typeof window.navigateTo !== "function" || window.navigateTo.__nxEvergreenWrapped) return;
-    const original = window.navigateTo;
-    const wrapped = function(viewId) {
-      const actual = viewId === "profile" ? "settings" : viewId;
-      const result = original.apply(this,[actual].concat(Array.prototype.slice.call(arguments,1)));
-      const activeMap = {
-        home:"home", tracking:"tracking", study:"study", flow:"flow", settings:"settings",
-        analytics:null, quizzes:null, social:null, discipline:null, mindful:null,
-        hydration:null, journal:null, leaderboard:null, help:null
-      };
-      if (Object.prototype.hasOwnProperty.call(activeMap,actual)) setActive(activeMap[actual]);
-      return result;
-    };
-    wrapped.__nxEvergreenWrapped = true;
-    window.navigateTo = wrapped;
-    setActive("home");
-  }
-
   function regroupDrawer() {
     const container = $("drawerLinks");
     if (!container || container.dataset.nxGrouped === "1") return;
@@ -203,11 +143,9 @@
   }
 
   function boot() {
-    mountPrimaryNavigation();
     if (document.readyState === "complete") window.setTimeout(hideSplash, 220);
     else window.addEventListener("load",() => window.setTimeout(hideSplash,260),{once:true});
     window.setTimeout(hideSplash,2800);
-    installRouteBridge();
     regroupDrawer();
     addHomeProgressShortcut();
     decorateHydration();
