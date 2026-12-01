@@ -18,7 +18,28 @@
     {id:"social",label:"Social"},
     {id:"flow",label:"Flow"}
   ];
+  function addPageIntros(){
+    const pages={
+      tracking:["YOUR SYSTEMS","Track what moves you forward.","Keep every goal visible, simple and actionable."],
+      flow:["FIND YOUR FLOW","Sound for the moment you need.","Choose a soundscape, settle in and let the session unfold."],
+      hydration:["A SMALL DAILY RITUAL","Stay in balance.","Log water as you go and follow your own daily target."],
+      social:["GROW TOGETHER","A community built around progress.","Share meaningful milestones, find fellow learners and exchange feedback."],
+      leaderboard:["CONSISTENCY, CELEBRATED","Every small step counts.","Recognize the effort behind your progress."],
+      analytics:["LOOK BACK. MOVE FORWARD.","Your progress, clearly.","See the patterns behind your study, habits and daily effort."],
+      quizzes:["PRACTICE WITH PURPOSE","Prepare with intention.","Choose an exam, focus your practice and learn from every attempt."],
+      journal:["A MOMENT FOR YOU","Write. Reflect. Grow.","A private space to notice what is changing."],
+      settings:["YOUR NEXORA SPACE","Profile, account and preferences.","Manage your details, sign-in, appearance and personal data."]
+    };
+    Object.entries(pages).forEach(([id,copy])=>{
+      const section=$("view-"+id);
+      if(!section||section.querySelector(".nx-page-intro"))return;
+      const intro=document.createElement("header");intro.className="nx-page-intro";
+      intro.innerHTML='<span class="nx-page-eyebrow">'+copy[0]+'</span><h1>'+copy[1]+'</h1><p>'+copy[2]+'</p>';
+      section.prepend(intro);
+    });
+  }
   function mount(){
+    addPageIntros();
     const nav=document.querySelector(".bottom-nav");
     if(!nav)return;
     nav.innerHTML=items.map(item=>'<button type="button" class="nav-tab" data-nav="'+item.id+'" aria-label="'+item.label+'"><span class="nav-ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[item.id]+'</svg></span><span>'+item.label+'</span></button>').join("");
