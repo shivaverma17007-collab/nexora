@@ -1073,3 +1073,27 @@ body{letter-spacing:-.008em}
 @media(max-width:760px){
   .nx-screen-intro{padding:18px 17px;border-radius:20px}
 }
+
+
+/* Product screens use visual atmosphere rather than large decorative photos. */
+.hero-home-bg{
+  --nx-hero-image:
+    radial-gradient(ellipse at 83% 14%,rgba(230,190,116,.30),transparent 19rem),
+    radial-gradient(ellipse at 3% 100%,rgba(101,166,112,.24),transparent 22rem),
+    linear-gradient(118deg,#123a29 0%,#1d563b 55%,#2c6949 100%);
+}
+.hero-discipline-bg{
+  --nx-hero-image:
+    radial-gradient(ellipse at 82% 18%,rgba(218,178,105,.31),transparent 18rem),
+    linear-gradient(118deg,#1a3527 0%,#36563a 60%,#6d6b43 100%);
+}
+.hero-study-bg{
+  --nx-hero-image:
+    radial-gradient(ellipse at 85% 14%,rgba(183,211,167,.22),transparent 18rem),
+    linear-gradient(118deg,#163c32 0%,#245a4b 58%,#477c68 100%);
+}
+.hero-mindful-bg{
+  --nx-hero-image:
+    radial-gradient(ellipse at 84% 16%,rgba(214,225,190,.28),transparent 18rem),
+    linear-gradient(118deg,#1c4038 0%,#32695a 58%,#62836c 100%);
+}

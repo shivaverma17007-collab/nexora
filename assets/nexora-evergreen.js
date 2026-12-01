@@ -77,7 +77,7 @@
       {label:"YOUR DAY",ids:["home","tracking","discipline","study"]},
       {label:"FOCUS & WELLBEING",ids:["flow","hydration","mindful"]},
       {label:"LEARNING",ids:["quizzes","analytics"]},
-      {label:"PERSONAL SPACE",ids:["journal"]},
+      {label:"PERSONAL SPACE",ids:["journal","help"]},
       {label:"COMMUNITY",ids:["social","leaderboard"]}
     ];
     container.innerHTML = "";
