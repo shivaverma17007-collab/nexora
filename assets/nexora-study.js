@@ -6,6 +6,8 @@
     let timerMode = "Focus 25";
     let isStopwatch = false;
     let timerInterval = null;
+    let timerStartedAt = null;
+    let timerBaseSeconds = 0;
 
     function renderStudy() {
       const sel = document.getElementById("studySubjectSelect");
@@ -46,6 +48,8 @@
     function selectTimerPreset(label, mins, btn) {
       clearInterval(timerInterval);
       timerInterval = null;
+      timerStartedAt = null;
+      timerBaseSeconds = 0;
       isStopwatch = false;
       timerMode = label;
       timerSeconds = mins * 60;
@@ -60,6 +64,8 @@
     function selectStopwatchMode(btn) {
       clearInterval(timerInterval);
       timerInterval = null;
+      timerStartedAt = null;
+      timerBaseSeconds = 0;
       isStopwatch = true;
       timerMode = "Stopwatch";
       timerSeconds = 0;
@@ -94,29 +100,46 @@
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
+        if (timerStartedAt !== null) {
+          const elapsed = Math.max(0, Math.floor((Date.now() - timerStartedAt) / 1000));
+          timerSeconds = isStopwatch
+            ? timerBaseSeconds + elapsed
+            : Math.max(0, timerBaseSeconds - elapsed);
+        }
+        timerStartedAt = null;
+        timerBaseSeconds = timerSeconds;
+        updateTimerDisplay();
         btn.textContent = "▶ Resume";
         return;
       }
+
+      timerStartedAt = Date.now();
+      timerBaseSeconds = timerSeconds;
       btn.textContent = "⏸ Pause";
-      timerInterval = setInterval(() => {
-        if (isStopwatch) {
-          timerSeconds++;
-          updateTimerDisplay();
-        } else if (timerSeconds > 0) {
-          timerSeconds--;
-          updateTimerDisplay();
-        } else {
+      const tick = () => {
+        const elapsed = Math.max(0, Math.floor((Date.now() - timerStartedAt) / 1000));
+        timerSeconds = isStopwatch
+          ? timerBaseSeconds + elapsed
+          : Math.max(0, timerBaseSeconds - elapsed);
+        updateTimerDisplay();
+        if (!isStopwatch && timerSeconds <= 0) {
           clearInterval(timerInterval);
           timerInterval = null;
+          timerStartedAt = null;
+          timerBaseSeconds = 0;
           btn.textContent = "▶ Start";
           completeStudySessionNow();
         }
-      }, 1000);
+      };
+      tick();
+      if (timerStartedAt !== null) timerInterval = setInterval(tick, 250);
     }
 
     function resetStudyTimer() {
       clearInterval(timerInterval);
       timerInterval = null;
+      timerStartedAt = null;
+      timerBaseSeconds = 0;
       timerSeconds = isStopwatch ? 0 : timerTotalSeconds;
       document.getElementById("timerStartPauseBtn").textContent = "▶ Start";
       updateTimerDisplay();
