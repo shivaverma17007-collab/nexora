@@ -64,6 +64,7 @@ for (const file of [
   "assets/nexora-quiz-v2.js",
   "assets/nexora-redesign.js",
   "assets/nexora-evergreen.js",
+  "assets/nexora-shell.js",
   "sw.js"
 ]) checkJs(file, read(file));
 
@@ -71,7 +72,8 @@ for (const file of [
   "assets/nexora-core.css",
   "assets/nexora-polish.css",
   "assets/nexora-redesign.css",
-  "assets/nexora-evergreen.css"
+  "assets/nexora-evergreen.css",
+  "assets/nexora-studio.css"
 ]) {
   const css = read(file);
   checkCss(file, css);
