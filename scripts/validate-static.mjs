@@ -19,7 +19,7 @@ function checkCss(file, source) {
     if (comment) { if (c === "*" && next === "/") { comment = false; i++; } continue; }
     if (quote) {
       if (escape) { escape = false; continue; }
-      if (c === "\\\\") { escape = true; continue; }
+      if (c === "\\") { escape = true; continue; }
       if (c === quote) quote = "";
       continue;
     }
