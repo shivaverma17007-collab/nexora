@@ -84,7 +84,7 @@ html[data-theme="dark"]{
   --shadow-glow:0 8px 22px rgba(119,165,119,.13);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;scroll-behavior:smooth}
+html,body{width:100%!important;height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;scroll-behavior:smooth}
 body{
   background:var(--bg-base)!important;
   color:var(--text-primary)!important;
@@ -731,6 +731,33 @@ body{display:block!important;max-height:none!important}
 .nx-splash-track{position:relative;width:142px;height:4px;margin-top:23px;border-radius:99px;background:#ffffff26;overflow:hidden}
 .nx-splash-track span{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9dba9,#e4c88d);animation:nxSplashLoad 1.65s ease-in-out infinite}
 .nx-splash-status{position:relative;color:#d4e1c9;font-size:10px;letter-spacing:.06em}
+/* Fail-safe: a blocked/failed app script must never leave the loading layer over the app. */
+.nx-splash{animation:nxSplashFailsafe .48s ease 4s forwards}
+@keyframes nxSplashFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* Each workspace receives its own accent instead of inheriting one flat tint. */
+#view-home{--accent-primary:#285b3d;--accent-secondary:#78a16e}
+#view-tracking{--accent-primary:#31816c;--accent-secondary:#78b7a1}
+#view-discipline{--accent-primary:#bd7735;--accent-secondary:#e0ab61}
+#view-study{--accent-primary:#167e7a;--accent-secondary:#55aaa0}
+#view-hydration{--accent-primary:#347fb4;--accent-secondary:#73b6d6}
+#view-mindful{--accent-primary:#806bb5;--accent-secondary:#b29bd4}
+#view-flow{--accent-primary:#4b75ad;--accent-secondary:#81a7d8}
+#view-social{--accent-primary:#bd6871;--accent-secondary:#e39a8d}
+#view-leaderboard{--accent-primary:#a87932;--accent-secondary:#d7b36d}
+#view-analytics{--accent-primary:#4f815b;--accent-secondary:#8eae7d}
+#view-quizzes{--accent-primary:#416eae;--accent-secondary:#7b9dd1}
+#view-journal{--accent-primary:#ad7541;--accent-secondary:#d4a36c}
+#view-settings{--accent-primary:#285b3d;--accent-secondary:#78a16e}
+.view-section .btn-primary,.view-section .button-primary{
+  background:linear-gradient(125deg,var(--accent-primary),var(--accent-secondary))!important;
+  border-color:transparent!important;color:#fff!important;
+}
+.view-section .surface-card,.view-section .glass-card,.view-section .stat-tile{
+  border-color:color-mix(in srgb,var(--accent-primary) 19%,var(--border-subtle))!important;
+}
+.view-section .section-heading .eyebrow,.view-section .page-title-row .eyebrow{
+  color:var(--accent-primary)!important;
+}
 @keyframes nxSplashPulse{50%{transform:scale(1.12);opacity:.88}}
 @keyframes nxSplashFloat{50%{transform:translateY(-5px)}}
 @keyframes nxSplashLoad{0%{transform:translateX(-130%)}100%{transform:translateX(330%)}}
