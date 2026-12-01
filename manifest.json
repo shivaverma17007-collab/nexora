@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#09152c",
-  "theme_color": "#09152c",
+  "background_color": "#f4f1e7",
+  "theme_color": "#173f2c",
   "description": "Plan, focus, grow and find your flow.",
   "icons": [
     {
