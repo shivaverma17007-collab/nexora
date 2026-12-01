@@ -1,5 +1,5 @@
 /* NEXORA Rebuild v2 — versioned PWA cache */
-const CACHE = "nexora-modular-shell-v1-20261201";
+const CACHE = "nexora-modular-shell-v2-20261201";
 const CORE = [
   "./",
   "./index.html",
@@ -8,11 +8,10 @@ const CORE = [
   "./pages/features/personal-growth.html",
   "./pages/features/flow-wellbeing.html",
   "./pages/features/community-insights.html",
+  "./assets/nexora-app.css",
   "./scripts/bootstrap.js",
   "./manifest.json",
   "./assets/nexora.css",
-  "./assets/nexora-core.css",
-  "./assets/nexora-inline-extracted.css",
   "./assets/nexora-core.js",
   "./assets/nexora-tracking.js",
   "./assets/nexora-discipline.js",
@@ -25,11 +24,8 @@ const CORE = [
   "./assets/nexora-account.js",
   "./assets/nexora-nova.js",
   "./assets/nexora-init.js",
-  "./assets/nexora-polish.css",
   "./assets/nexora-polish.js",
-  "./assets/nexora-redesign.css",
   "./assets/nexora-redesign.js",
-  "./assets/nexora-evergreen.css",
   "./assets/nexora-evergreen.js",
   "./assets/nexora-inline-extracted.js",
   "./assets/nexora-welcome-art.svg",
