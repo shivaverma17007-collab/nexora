@@ -41,7 +41,7 @@ function checkLocalReference(owner, reference) {
 
 const html = read("index.html");
 for (const match of html.matchAll(/<(?:script|link|img|source)\b[^>]*?(?:src|href)=["']([^"']+)["'][^>]*>/gi)) {
-  checkLocalReference(file, match[1]);
+  checkLocalReference("index.html", match[1]);
 }
 for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<[/]script>/gi)) {
   if (match[1].trim()) checkJs("index.html inline script", match[1]);
@@ -76,7 +76,7 @@ for (const file of [
   const css = read(file);
   checkCss(file, css);
   for (const match of css.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/gi)) {
-    checkLocalReference("index.html", match[1]);
+    checkLocalReference(file, match[1]);
   }
 }
 
@@ -98,7 +98,7 @@ else {
 // This catches newly added, removed, renamed, or accidentally duplicated runtime assets.
 const runtimeScripts = [];
 const runtimeStylesheets = [];
-for (const match of html.matchAll(/<script\\b[^>]*?src=["']([^"']+)["'][^>]*>/gi)) {
+for (const match of html.matchAll(/<script\b[^>]*?src=["']([^"']+)["'][^>]*>/gi)) {
   const reference = match[1];
   checkLocalReference("index.html", reference);
   if (/^(https?:|data:|\/\/)/i.test(reference)) continue;
@@ -107,7 +107,7 @@ for (const match of html.matchAll(/<script\\b[^>]*?src=["']([^"']+)["'][^>]*>/gi
   else runtimeScripts.push(clean);
   if (exists(clean)) checkJs(clean, read(clean));
 }
-for (const match of html.matchAll(/<link\\b[^>]*?href=["']([^"']+)["'][^>]*>/gi)) {
+for (const match of html.matchAll(/<link\b[^>]*?href=["']([^"']+)["'][^>]*>/gi)) {
   const tag = match[0];
   if (!/rel=["']stylesheet["']/i.test(tag)) continue;
   const reference = match[1];
@@ -119,7 +119,7 @@ for (const match of html.matchAll(/<link\\b[^>]*?href=["']([^"']+)["'][^>]*>/gi)
   if (exists(clean)) {
     const css = read(clean);
     checkCss(clean, css);
-    for (const asset of css.matchAll(/url\\(\\s*["']?([^)"']+)["']?\\s*\\)/gi)) {
+    for (const asset of css.matchAll(/url\(\s*["']?([^)"']+)["']?\s*\)/gi)) {
       checkLocalReference(clean, asset[1]);
     }
   }
