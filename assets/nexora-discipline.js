@@ -10,7 +10,7 @@
 
       let streak = 0;
       for (let i = 0; i < 60; i++) {
-        const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        const d = dateStrOffset(-i);
         if (hist[d] === "done") streak++;
         else if (i > 0) break;
       }
@@ -52,8 +52,9 @@
       const calEl = document.getElementById("disciplineCalendar");
       let cells = "";
       for (let i = 13; i >= 0; i--) {
-        const dObj = new Date(Date.now() - i * 86400000);
-        const key = dObj.toISOString().slice(0, 10);
+        const dObj = new Date();
+        dObj.setDate(dObj.getDate() - i);
+        const key = dateStrOffset(-i);
         const st = hist[key] || "";
         cells += `<div class="cal-day ${st}">${dObj.getDate()}<span style="font-size:0.65rem;">${st === "done" ? "✓" : st === "missed" ? "×" : "•"}</span></div>`;
       }

@@ -12,7 +12,7 @@
 
       let html = "";
       for (let i = 6; i >= 0; i--) {
-        const key = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        const key = dateStrOffset(-i);
         const mins = state.study.history.filter(s => s.date === key).reduce((a, b) => a + (b.minutes || 0), 0);
         const pct = Math.min(100, Math.round((mins / 240) * 100));
         html += `

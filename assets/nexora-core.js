@@ -23,6 +23,7 @@
     window.nexoraSupabase = sb;
 
     const todayStr = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
+    const dateStrOffset = (daysFromToday = 0) => { const d = new Date(); d.setDate(d.getDate() + daysFromToday); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-"); };
 
     const DEFAULT_STATE = {
       profile: { name: "Seeker", goal: "SSC CGL — MEA ASO", theme: "light" },

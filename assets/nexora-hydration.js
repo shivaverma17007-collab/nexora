@@ -28,7 +28,7 @@
     }
 
     function saveHydroGoal() {
-      state.hydration.goalMl = Math.max(500, parseInt(document.getElementById("newHydroGoal").value || "3000", 10));
+      state.hydration.goalMl = Math.min(8000, Math.max(500, parseInt(document.getElementById("newHydroGoal").value || "3000", 10) || 3000));
       saveState();
       closeModal();
       renderHydration();
@@ -45,8 +45,7 @@
 
       let bars = "";
       for (let i = 6; i >= 0; i--) {
-        const d = new Date(Date.now() - i * 86400000);
-        const key = d.toISOString().slice(0, 10);
+        const key = dateStrOffset(-i);
         const val = state.hydration.logs[key] || 0;
         const w = Math.min(100, Math.round((val / goal) * 100));
         bars += `
