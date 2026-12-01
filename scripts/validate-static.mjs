@@ -71,25 +71,14 @@ for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<[/]script>/gi)) {
   if (match[1].trim()) checkJs("index.html inline script", match[1]);
 }
 
-for (const file of [
-  "assets/nexora-core.js",
-  "assets/nexora-tracking.js",
-  "assets/nexora-discipline.js",
-  "assets/nexora-study.js",
-  "assets/nexora-wellness.js",
-  "assets/nexora-flow.js",
-  "assets/nexora-hydration.js",
-  "assets/nexora-community.js",
-  "assets/nexora-insights.js",
-  "assets/nexora-account.js",
-  "assets/nexora-nova.js",
-  "assets/nexora-init.js",
-  "assets/nexora-polish.js",
-  "assets/nexora-quiz-v2.js",
-  "assets/nexora-redesign.js",
-  "assets/nexora-evergreen.js",
-  "sw.js"
-]) checkJs(file, read(file));
+// Validate every JavaScript file the runtime bootstrap actually loads.
+const runtimeFeatureScripts = [...bootstrap.matchAll(/["'](\.\/assets\/[^"']+\.js)["']/g)]
+  .map(match => match[1].slice(2));
+for (const file of new Set(runtimeFeatureScripts)) {
+  if (!exists(file)) errors.push("Missing runtime script: " + file);
+  else checkJs(file, read(file));
+}
+checkJs("sw.js", sw = read("sw.js"));
 
 for (const file of [
   "assets/nexora-core.css",
